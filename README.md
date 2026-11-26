@@ -1,11 +1,17 @@
-# open-journal-placeholder（公開ジャーナル本体）
+# Principle
 
-> **Note**: This repository name and title are placeholders pending final journal branding.
+*Reinventing the Architecture of Scientific Knowledge*
 
-An independent open-science journal repository for reproducible policy and clinical research.
+An independent open-science flagship journal dedicated to scientific methodology, Human & AI collaborative validation, reproducible evidence, and evolving knowledge infrastructure.
 
-## Structure
+## Portfolio Architecture
 
-- `docs/` — Public web portal (GitHub Pages root)
-- `articles/` — Published articles (HTML, PDF, citation metadata, and links to reproducible code)
-- `editorial/` — Public editorial charter, submission standards, and reproducibility policy
+- **Flagship Journal**: *Principle* (`yohsuketakasaki/principle`, Public)
+- **Editorial Office**: `yoh-pro/3817-yoh-editorial` (Private)
+- **Planned Specialty Journals (Stage 2)**: *Principle Medicine* / *Principle Policy*
+
+## Repository Structure
+
+- `docs/` — Public web portal (GitHub Pages root, Google Scholar Highwire metadata)
+- `articles/` — Published articles (HTML, print-ready PDF, BibTeX, Scientific Knowledge Units, and open validation records)
+- `editorial/` — Public editorial charter, AI governance, COI policy, and errata/versioning standards
