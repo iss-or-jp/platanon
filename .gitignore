@@ -1,0 +1,7 @@
+# macOS Finder metadata
+.DS_Store
+._*
+Icon*
+
+# Git 管理外ディレクトリ共通規約
+git-ignore-*/

@@ -1,0 +1,9 @@
+# AGENTS.md — open-journal-placeholder（公開ジャーナル本体）
+
+共通規則は `8800-repo-ops/AGENTS.md` と `8800-repo-ops/docs/conventions.md` に従う。
+
+## 重要：Public 公開専用リポジトリ
+
+- 本リポジトリは **`yohsuketakasaki` アカウント管理の Public リポジトリ**である。
+- **非公開データ・個人情報・認証情報・編集局の内部メモ・未公開ドラフトを絶対に含めない。**
+- 掲載する確定済み論文・公開資料は、研究ラボ（`yoh-jp/81-research`）および編集事務所（`yoh-pro/3817-yoh-editorial`）での検証・検品を通過したもののみとする。
