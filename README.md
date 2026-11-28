@@ -6,8 +6,8 @@ An independent open-science flagship journal dedicated to scientific methodology
 
 ## Portfolio Architecture
 
-- **Flagship Journal**: *Principle* (`yohsuketakasaki/principle`, Public)
-- **Editorial Office**: `yoh-pro/3817-yoh-editorial` (Private)
+- **Flagship Journal**: *Principle* (`iss-or-jp/principle`, Public / Published by ISS)
+- **Editorial Office**: `yoh-pro/3551-yoh-editorial` (Private)
 - **Planned Specialty Journals (Stage 2)**: *Principle Medicine* / *Principle Policy*
 
 ## Repository Structure
