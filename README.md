@@ -7,7 +7,7 @@ An independent open-science flagship journal dedicated to scientific methodology
 ## Portfolio Architecture
 
 - **Flagship Journal**: *Principle* (`iss-or-jp/principle`, Public / Published by ISS)
-- **Editorial Office**: `yoh-pro/3551-yoh-editorial` (Private)
+- **Editorial Office**: `iss-or-jp/principle-editorial` (Private)
 - **Planned Specialty Journals (Stage 2)**: *Principle Medicine* / *Principle Policy*
 
 ## Repository Structure
