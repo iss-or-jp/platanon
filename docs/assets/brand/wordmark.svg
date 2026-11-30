@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80">
+  <title>Principle</title>
+  <g transform="translate(8 8)">
+    <rect width="64" height="64" rx="9" fill="#0F172A"/>
+    <path d="M17 50V14h16a11 11 0 0 1 0 22H25m0 7h22m-22 7h15" fill="none" stroke="#F8F7F4" stroke-width="3"/>
+    <circle cx="47" cy="43" r="3" fill="#81DBD4"/>
+  </g>
+  <text x="90" y="57" font-family="Georgia, Liberation Serif, serif" font-size="52" font-weight="700" fill="#0F172A">Principle</text>
+</svg>

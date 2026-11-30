@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --ink: #0f172a;
+  --muted: #435368;
+  --paper: #f8f7f4;
+  --teal: #0f5c6e;
+  --rule: #cbd5e1;
+  --serif: Georgia, "Noto Serif CJK JP", "Yu Mincho", serif;
+  font: 100%/1.75 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; border-top: 5px solid var(--ink); }
+a { color: var(--teal); text-underline-offset: .22em; }
+a:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+.bar, .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; padding-block: 1.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font: 700 1.6rem var(--serif); }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; font-size: .9rem; }
+.hero { display: grid; grid-template-columns: 1.03fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2rem, 6vw, 5rem); border-top: 1px solid var(--rule); }
+.eyebrow { color: var(--teal); font: 700 .9rem/1.5 ui-monospace, monospace; letter-spacing: .11em; }
+h1, h2 { font-family: var(--serif); line-height: 1.28; }
+h1 { font-size: clamp(3.4rem, 8vw, 7.25rem); letter-spacing: -.06em; margin: .15em 0 .23em; }
+h2 { font-size: clamp(1.55rem, 3.2vw, 2.65rem); margin: 0 0 .45em; }
+.lead { font-size: clamp(1.25rem, 2.25vw, 1.8rem); font-weight: 700; font-family: var(--serif); }
+.hero p { max-width: 32em; }
+.button { display: inline-block; background: var(--teal); color: white; padding: .65rem 1.15rem; text-decoration: none; font-weight: 650; }
+.section { border-top: 1px solid var(--rule); padding-block: clamp(2rem, 5vw, 4rem); }
+.columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem; }
+.columns article { border-top: 3px solid var(--teal); }
+h3 { font-size: 1.1rem; }
+.muted, .footer { color: var(--muted); }
+.footer { border-top: 1px solid var(--rule); font-size: .9rem; }
+.prose { max-width: 48rem; }
+.prose h1 { font-size: clamp(2.25rem, 6vw, 4rem); letter-spacing: -.035em; }
+.prose h2 { margin-top: 1.65em; font-size: 1.5rem; }
+@media (max-width: 48rem) {
+  .hero, .columns { grid-template-columns: 1fr; }
+  .hero img { width: min(100%, 29rem); }
+}
