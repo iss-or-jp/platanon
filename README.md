@@ -1,4 +1,4 @@
-# Principle
+# PLATANON
 
 *Reinventing the Architecture of Scientific Knowledge*
 
@@ -6,8 +6,8 @@ An independent open-science flagship journal dedicated to scientific methodology
 
 ## Portfolio Architecture
 
-- **Flagship Journal**: *Principle* (`iss-or-jp/principle`, Public / Published by ISS)
-- **Editorial Office**: `iss-or-jp/principle-editorial` (Private)
+- **Flagship Journal**: *PLATANON* (`iss-or-jp/platanon`, Public / Published by ISS)
+- **Editorial Office**: `iss-or-jp/platanon-editorial` (Private)
 - **Planned Specialty Journals (Stage 2)**: *Principle Medicine* / *Principle Policy*
 
 ## Repository Structure
@@ -18,7 +18,7 @@ An independent open-science flagship journal dedicated to scientific methodology
 
 ## Local preview
 
-Run `python3 -m http.server --bind 127.0.0.1 --directory docs 8000` from this repository, then open `http://127.0.0.1:8000/`. The static landing page and editorial overview also work under a GitHub Pages project path such as `/principle/`.
+Run `python3 -m http.server --bind 127.0.0.1 --directory docs 8000` from this repository, then open `http://127.0.0.1:8000/`. The static landing page and editorial overview also work under a GitHub Pages project path such as `/platanon/`.
 
 - `docs/assets/brand/` — logo mark and evidence illustration
 - `docs/editorial/` — opening-phase editorial overview
