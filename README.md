@@ -13,8 +13,13 @@ An independent, Diamond Open Access, AI-native journal dedicated to scientific m
 
 - `docs/` — Public web portal (GitHub Pages root for `platanon.org`, English & Japanese)
 - `articles/` — Published articles (HTML, print-ready PDF, BibTeX, Scientific Knowledge Units, and open validation records)
-- `editorial/` — Public editorial charter, AI governance, COI policy, and versioning/retraction standards
+- `docs/spec/` and `docs/ja/spec/` — Paper-as-Code design specification (HTML, PDF and shared JSON)
+- `docs/editorial/` and `docs/ja/editorial/` — Public editorial charter, AI governance, COI policy, and versioning/retraction standards
 
 ## Local Preview
 
 Run `python3 -m http.server --bind 127.0.0.1 --directory docs 8000` from this repository, then open `http://127.0.0.1:8000/` (English) or `http://127.0.0.1:8000/ja/` (Japanese).
+
+## Musubi Relay 0.1
+
+[Paper-as-Code v0.3](https://platanon.org/spec/#relay) defines the exchange of study claims with CAUSALIUM. The [contract](docs/spec/relay/README.md), [JSON Schema](docs/spec/relay/relay.schema.json) and [synthetic example](docs/spec/relay/example.json) describe the format. The [research feed](docs/spec/relay/feed.json) contains only released research records. A missing estimate or a withdrawn claim must never be interpreted as a zero effect.

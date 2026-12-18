@@ -594,3 +594,54 @@ code {
   }
   .tier-steps, .ci-grid { grid-template-columns: 1fr 1fr; gap: 10pt; }
 }
+
+/* Keep the mechanism index light and the release steps in reading order. */
+.innov-card, .ci-step, .mini-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ci-grid { grid-template-columns: 1fr; gap: 0; }
+.ci-step { display: grid; grid-template-columns: 7rem 1fr 2fr; gap: 16px; }
+.ci-step > * { margin: 0; }
+.tier-step, .diff-line > span, .split-grid > * { min-width: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 760px) {
+  .ci-step { display: block; }
+}
+
+@media print {
+  .skip, .innov-id, .mini-card .tag { display: none !important; }
+  .w { padding: 0; }
+  .band, .hero { padding: 10pt 0; }
+  #architecture, #package, #review-tiers { break-before: page; }
+  .sec-head, .innov-grid, .hero h1 { margin-bottom: 9pt; }
+  .sec-head h2 { font-size: 17pt; margin-bottom: 5pt; }
+  .sec-head p, .lead, .innov-card p, .tier-step p, .ci-step p, .mini-card p, .ai-strip p {
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  .innov-grid, .asset-cards { grid-template-columns: 1fr 1fr; gap: 6pt 14pt; }
+  .innov-card, .mini-card, .ci-step, .tier-step { padding: 7pt; break-inside: avoid; }
+  .innov-card h3, .tier-step h3, .ci-step h3, .mini-card h3 { font-size: 12pt; margin-bottom: 4pt; }
+  .diagram-frame, .ai-strip { padding: 8pt; }
+  .ai-strip { margin-top: 8pt; }
+  .diff-lines, .tree-box pre { font-size: 10pt; line-height: 1.4; }
+  .tree-box pre { white-space: pre-wrap; }
+  #architecture .diagram-frame { padding: 3pt; }
+  #diff .diff-lines { padding: 4pt 0; }
+  .split-grid { grid-template-columns: 1fr; gap: 12pt; }
+  .ft { padding: 10pt 0; }
+}
+
+#relay .w { max-width: 880px; }
+#relay h3 { margin: 1.4em 0 .35em; font-size: 1.25em; }
+#relay p + p { margin-top: .8em; }
+#relay a { text-decoration: underline; text-underline-offset: .2em; }
+#relay .relay-links { padding-block: .8em; border-block: 1px solid var(--line); }
+@media print {
+  #relay { break-before: page; font-size: 10.5pt; }
+  #relay h3 { margin-top: 1em; }
+}

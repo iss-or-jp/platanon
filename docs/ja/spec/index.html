@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paper-as-Code 仕様 v0.2 — PLATANON</title>
-  <meta name="description" content="PLATANON Paper-as-Code 仕様 v0.2：Quarto 1文1行原稿、主張とコードの数値結合、検証前ハッシュ封印、3系列AI監査と記名人間裁定、HTML・PDF・JSONの自動ビルド規格。">
-  <meta property="og:title" content="Paper-as-Code 仕様 v0.2 — PLATANON">
-  <meta property="og:description" content="論文をソフトウェアのように透明に検証・ビルド・公開する PLATANON の仕組みを、図解と実例でわかりやすく解説します。">
+  <title>Paper-as-Code 仕様 v0.3 — PLATANON</title>
+  <meta name="description" content="PLATANONの創刊前仕様。論文の数値を解析結果と照合し、指摘から修正までを記録する手順を紹介します。">
+  <meta property="og:title" content="Paper-as-Code 仕様 v0.3 — PLATANON">
+  <meta property="og:description" content="PLATANONの創刊前仕様。論文の数値を解析結果と照合し、指摘から修正までを記録する手順を紹介します。">
   <meta property="og:type" content="website">
   <link rel="icon" href="../../assets/brand/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
       <a class="hd-brand" href="../" aria-label="PLATANON トップ">
         <img src="../../assets/brand/wordmark.svg" alt="PLATANON" width="142" height="30">
       </a>
-      <p class="hd-sub">PAPER-AS-CODE 仕様 v0.2</p>
+      <p class="hd-sub">PAPER-AS-CODE 仕様 v0.3</p>
       <nav class="hd-nav" aria-label="ナビゲーション">
         <a class="hd-lang" href="../../spec/" lang="en">EN</a>
         <a class="hd-link" href="../editorial/">編集方針</a>
@@ -43,12 +43,12 @@
   <main id="main">
     <section class="hero">
       <div class="w hero-inner">
-        <p class="kicker">SPECIFICATION v0.2 · CHARTER v0.3 準拠 · 2026-12-18</p>
+        <p class="kicker">SPECIFICATION v0.3 · CHARTER v0.3 準拠 · 2026-12-18</p>
         <h1>PLATANON の論文ができるまで</h1>
-        <p class="lead">PLATANON の論文は、Quarto 原稿・元データ・図表生成コード・挿絵・検証履歴を1つの構造化パッケージとして管理し、読者向け HTML、印刷用 PDF、機械可読 JSON を自動生成します。</p>
+        <p class="lead">創刊前の設計仕様です。本文の主張と、データ、解析コード、検証記録をどう結びつけるかを示します。全工程の実装と通しの検証は完了していません。</p>
         <div class="format-bar">
-          <a class="btn btn-primary" href="platanon-paper-as-code-v0.2-ja.pdf">印刷用 PDF（v0.2）</a>
-          <a class="btn btn-ghost" href="../../spec/paper-as-code-v0.2.json">機械可読 JSON（v0.2）</a>
+          <a class="btn btn-primary" href="platanon-paper-as-code-v0.3-ja.pdf">印刷用 PDF（v0.3）</a>
+          <a class="btn btn-ghost" href="../../spec/paper-as-code-v0.3.json">機械可読 JSON（v0.3）</a>
           <a class="btn btn-ghost" href="../editorial/">編集憲章 v0.3</a>
         </div>
         <nav class="toc" aria-label="目次">
@@ -59,6 +59,7 @@
           <a href="#package">5. 論文の中身</a>
           <a href="#review-tiers">6. レビューと4区分</a>
           <a href="#pipeline">7. 共有自動ビルド</a>
+          <a href="#relay">8. Musubi Relay</a>
         </nav>
       </div>
     </section>
@@ -68,34 +69,10 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">01 — はじめに</p>
-          <h2>Git を知らなくても大丈夫。「正直なタイムマシン」です。</h2>
-          <p>これまでの学術論文は、完成した PDF だけが公開され、「どの指摘で、どこをどう直したのか」「グラフの数字が本当に元データと一致するのか」が外から見えませんでした。Git は、すべての変更を時刻・理由つきで残す透明な記録帳です。</p>
+          <h2>原稿をGitで管理する理由</h2>
+          <p>Gitでは、原稿の変更をコミットという単位で記録します。下の例では、年齢層についての指摘に番号（Issue #12）を付け、修正案から元の議論をたどれるようにします。</p>
         </div>
-        <div class="compare-grid">
-          <div class="card card-alert">
-            <p class="card-kicker">これまでの論文制作</p>
-            <h3>完成ファイルだけ残り、過程が消える</h3>
-            <p>ファイルを上書きし合い、グラフは静止画を貼り付け、査読のやり取りは密室に閉じ込められます。</p>
-            <div class="file-pile">論文_v2_修正.docx<br>論文_最終_査読者2反映.docx<br>論文_最終_本当に最終_v4.pdf</div>
-            <ul>
-              <li>どの指摘でどの1文が変わったのか、読者にはたどれない</li>
-              <li>表やグラフの数値が、元データからズレても気づきにくい</li>
-              <li>公開後にこっそり書き換えられても痕跡が残らない</li>
-            </ul>
-          </div>
-          <div class="card card-accent">
-            <p class="card-kicker">PLATANON（Paper-as-Code）</p>
-            <h3>ひとつの正本から、過程ごと公開する</h3>
-            <p>本文もデータも図のコードも1つの倉庫で管理します。読者は Git を触らずに美しい HTML・PDF を読め、根拠もそのまま確かめられます。</p>
-            <div class="git-chain">v0.1-wp  ──▶  Issue #12（指摘）  ──▶  PR 差分  ──▶  v1.0（HTML＋PDF）</div>
-            <ul>
-              <li>1文ごとの修正が「どの指摘への対応か」と永続リンクで結ばれる</li>
-              <li>グラフや表は元データから自動生成され、転記ミスが起きない</li>
-              <li>読者はボタン1つで「完成版」「差分」「再現コード」を行き来できる</li>
-            </ul>
-          </div>
         </div>
-      </div>
     </section>
 
     <!-- Chapter 2: 中核となる6つの仕組み + 比較 -->
@@ -103,100 +80,43 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">02 — 中核となる6つの仕組み</p>
-          <h2>検証可能な出版を支える、6つの標準機構。</h2>
-          <p>JOSS・Quarto・Manubot・eLife が切り拓いた公開査読と再現ビルドを土台に、数値照合・事前封印・3系列監査・既存学術インフラ互換の6機構を統合しています。</p>
+          <h2>読者が確かめられること</h2>
+          <p>機械で照合する項目と、資料を読んで判断する項目を分けて記録します。</p>
         </div>
         <div class="innov-grid">
           <div class="innov-card">
             <p class="innov-id">仕組み 01</p>
-            <h3>主張とコードの自動結合</h3>
-            <p>本文の主要数値と <code>sku.yaml</code> を、解析コードが出力する <code>metrics.json</code> と自動照合。データと本文が1桁でもズレればビルドが止まり、転記ミスを根絶します。</p>
+            <h3>本文の数値を照合する</h3>
+              <p>本文や claims/sku.yaml に登録した数値が解析出力 build/metrics.json と合わなければ、ビルドを止めます。解析自体が誤っていても、値は一致し得ます。</p>
           </div>
           <div class="innov-card">
             <p class="innov-id">仕組み 02</p>
-            <h3>検証前のハッシュ封印</h3>
-            <p>レビュー前に原稿・データ・評価基準・モデル選定理由を <code>envelope.sha256</code> で封印（査読の事前登録）。後出しの基準変更を構造的に防ぎます。</p>
+            <h3>検証前の記録</h3>
+              <p>原稿、データ、評価基準を、検証前に reviews/envelope.sha256 に記録したハッシュ値と照合します。ハッシュ値だけでは記録時刻を証明できません。</p>
           </div>
           <div class="innov-card">
             <p class="innov-id">仕組み 03</p>
-            <h3>3系列反証AI監査 × 人間裁定</h3>
-            <p>再現性担当A・反証担当B・独立監査Cの3系列分離と記名人間裁定、さらに <code>AI-Reviewed</code> を含む4段階昇格を標準プロトコル化しています。</p>
+            <h3>誰が何を調べたか</h3>
+              <p>モデルAは方法を、別系列のBはほかの説明が成り立つかを調べます。第3系列のCは自分の所見を記録してから両者の回答を読みます。人による裁定は別に記録します。</p>
           </div>
           <div class="innov-card">
             <p class="innov-id">仕組み 04</p>
-            <h3>意味レベルの主張差分と訂正伝播</h3>
-            <p><code>sku.yaml</code> の構造差分から誤字（<code>v1.1</code>）と結論変更（<code>v2.0</code>）を自動分類し、訂正・撤回を下流の知識グラフ（CAUSALIUM 等）へ伝播できます。</p>
+            <h3>結論に関わる変更</h3>
+              <p>主張ごとの記録（SKU）を前の版と比べ、結論への影響を確認します。数字が1桁変わるだけで、結論が変わることもあります。</p>
           </div>
           <div class="innov-card">
             <p class="innov-id">仕組み 05</p>
-            <h3>既存学術インフラとの完全互換</h3>
-            <p>1回のビルドで Scholar（Highwire）HTML・A4 PDF・W3C PROV JSON・CRediT・DOI/ORCID、さらに RO-Crate / JATS XML（段階導入）を出力し既存索引へ直結します。</p>
+            <h3>公開形式</h3>
+              <p>本文のHTML・PDFに、解析と検証の経緯を記したJSONを添える設計です。RO-CrateとJATSへの対応は段階的に進めます。</p>
           </div>
           <div class="innov-card">
             <p class="innov-id">仕組み 06</p>
-            <h3>公開後の反証・追試クレジット</h3>
-            <p>公開後の追試や反証を永続ID付き Challenge Issue として該当主張（SKU）へ接続し、検証に貢献した研究者にも引用可能なクレジットを付与します。</p>
+            <h3>追試の記録</h3>
+              <p>追試や異議を寄せた人の名前と検証内容を、対象の主張に紐づけて記録します（Challenge Issue）。</p>
           </div>
         </div>
 
-        <div class="bench-wrap">
-          <table class="bench-table">
-            <thead>
-              <tr>
-                <th>機能・国際標準</th>
-                <th>JOSS</th>
-                <th>Quarto / Manubot</th>
-                <th>eLife</th>
-                <th class="col-platanon">PLATANON v0.2</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1文1行の Git 行差分（Diff）</td>
-                <td>一部</td>
-                <td>対応</td>
-                <td>なし</td>
-                <td class="col-platanon">標準必須</td>
-              </tr>
-              <tr>
-                <td>データ＋コード → 図(SVG)・表の自動生成</td>
-                <td>なし</td>
-                <td>対応</td>
-                <td>一部（ERA）</td>
-                <td class="col-platanon">対応 ＋ 配色規定自動監査</td>
-              </tr>
-              <tr>
-                <td>主張と数値の自動回帰テスト（Claim-to-Code）</td>
-                <td>なし</td>
-                <td>手動</td>
-                <td>なし</td>
-                <td class="col-platanon">不一致でビルド自動停止</td>
-              </tr>
-              <tr>
-                <td>1指摘＝1 Issue ＋ PR 差分追跡</td>
-                <td>対応</td>
-                <td>一部</td>
-                <td>なし</td>
-                <td class="col-platanon">AI・人間・読者異議を統合</td>
-              </tr>
-              <tr>
-                <td>3系列反証AI監査 ＋ 4段階昇格</td>
-                <td>なし</td>
-                <td>なし</td>
-                <td>なし</td>
-                <td class="col-platanon">標準規格（Charter v0.3）</td>
-              </tr>
-              <tr>
-                <td>Scholar / DOI / W3C PROV / RO-Crate</td>
-                <td>一部</td>
-                <td>一部</td>
-                <td>対応</td>
-                <td class="col-platanon">Dual-Native 自動出力</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
-      </div>
     </section>
 
     <!-- Chapter 3: SVG Diagram -->
@@ -204,12 +124,12 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">03 — 全体の流れ</p>
-          <h2>元データと本文から、読者向け HTML・PDF まで自動でつながる。</h2>
-          <p>著者は決まったフォルダに本文・データ・図のコード・挿絵を置きます。レビューは Issue と差分（PR）で可視化され、共有の自動ビルドが検査から公開版生成までを一貫して行います。</p>
+          <h2>原稿から公開まで</h2>
+          <p>図は編集者が指摘を裁定する場合の例です。実施する検証の範囲は公開区分によって異なります。</p>
         </div>
         <div class="diagram-frame">
-          <img loading="lazy" src="../../assets/brand/platanon-architecture-ja.svg" alt="PLATANON Paper-as-Code アーキテクチャ v0.2 インフォグラフィック：Git論文ソース、事前ハッシュ封印と3系列反証AI監査＋記名人間裁定、共有自動ビルド、人間向けHTML/PDF・AI向けJSON、4段階昇格、反証還流ループ" width="1200" height="675">
-          <p class="diagram-cap">図1 — PLATANON Paper-as-Code アーキテクチャ v0.2：ひとつの論文リポジトリから人間向け HTML・PDF と機械可読記録を同時生成し、公開後の追試・反証が永続IDで還流する全体像。</p>
+          <a href="../../assets/brand/platanon-architecture-ja.svg" aria-label="図を原寸で開く"><img src="../../assets/brand/platanon-architecture-ja.svg" alt="原稿、検証、組版、公開と訂正の流れ" width="1200" height="675"></a>
+          <p class="diagram-cap">図1　工程1〜4でファイルを作成し、工程5で承認済みの版を公開します。訂正は該当する主張に紐づけます。</p>
         </div>
       </div>
     </section>
@@ -219,8 +139,8 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">04 — 1文1行ルール</p>
-          <h2>なぜ「1文ごとに改行」するのか？</h2>
-          <p>PLATANON の原稿（<code>manuscript.qmd</code>）では、1文ごとに改行して書きます。読者が見る HTML や PDF では普通の段落として美しく組まれますが、裏の Git 差分では<strong>「修正したその1文だけ」</strong>が赤と緑でくっきり浮かび上がります。</p>
+          <h2>一文の変更を追う</h2>
+          <p>原稿は1文ずつ改行し、Gitで変更箇所を探しやすくします。架空のコホート研究を例にします。一方の年齢層で推定の幅が広くても、それだけで年齢層による違いがあるとは言えません。</p>
         </div>
         <div class="diff-box" aria-label="レビュー指摘による修正差分の構造例">
           <div class="diff-bar">
@@ -228,10 +148,10 @@
             <span class="diff-badge">差分の構造例</span>
           </div>
           <div class="diff-lines">
-            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>事前規定の変量効果モデルにより、4地域の前向きコホートを統合した。</span></div>
-            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>本介入は全年齢層で主要評価項目を一様に改善した。</span></div>
-            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>本介入は高齢者層で主要評価項目を改善したが、若年層での推定値は不確実であった。</span></div>
-            <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>重み付けと感度分析はすべて figures/fig01_forest.py で再現できる。</span></div>
+            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>事前規定の変量効果モデルにより、4地域の前向きコホート研究で得た発生率比を統合した。</span></div>
+            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>どの年齢層でも曝露群の発生率は同程度に低かった。</span></div>
+            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>高齢層では非曝露群に比べて曝露群の発生率が低く、若年層では発生率比の信頼区間が広かった。</span></div>
+            <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>重み付けと感度分析はすべて figures/fig01_main.py で再現できる。</span></div>
           </div>
         </div>
       </div>
@@ -242,8 +162,8 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">05 — 論文の中身</p>
-          <h2>図や表はデータから自動生成。イラストはきれいにはめ込み。</h2>
-          <p>どの論文も同じフォルダ構造にそろえることで、共著者・査読者・AI監査ツールの全員が迷わず中身を確かめられます。</p>
+          <h2>論文ごとのファイル構成</h2>
+          <p>公開データを使う場合の例です。データとコードの利用条件は各論文に明記します。</p>
         </div>
         <div class="split-grid">
           <div class="tree-box">
@@ -252,39 +172,37 @@
 ├─ manuscript.qmd       <span class="cm"># 本文（1文1行）</span>
 ├─ references.bib       <span class="cm"># 参考文献（DOI/URL付）</span>
 ├─ claims/
+│  ├─ relay.json
 │  └─ sku.yaml          <span class="cm"># 構造化主張（SKU）</span>
 ├─ data/
 │  ├─ dataset.csv       <span class="cm"># 公開データ</span>
-│  └─ manifest.sha256   <span class="cm"># 改ざん検知ハッシュ</span>
+│  └─ manifest.sha256   <span class="cm"># 照合用ハッシュ</span>
 ├─ figures/
 │  ├─ fig01_main.py     <span class="cm"># データ→図(SVG)生成</span>
 │  └─ tab01_summary.py  <span class="cm"># データ→表生成</span>
 ├─ assets/
-│  └─ illus01.jpg       <span class="cm"># はめ込み用イラスト</span>
+│  └─ illus01.jpg       <span class="cm"># 挿絵</span>
 └─ reviews/
+   ├─ envelope.sha256
    ├─ review_record.json
    └─ validation_report.md</pre>
           </div>
           <div class="asset-cards">
             <div class="mini-card">
-              <p class="tag">データ図・グラフ</p>
-              <h3>データ＋コード → SVG</h3>
-              <p>ビルド時に元データから図を自動生成。PLATANON 公式カラー規定への準拠も自動検査します。</p>
+              <h3>データから描く図</h3>
+              <p>解析スクリプトからSVG図と照合用の推定値を出力します。</p>
             </div>
             <div class="mini-card">
-              <p class="tag">概念図・フロー図</p>
-              <h3>テキスト SVG / Mermaid</h3>
-              <p>図の構造をテキストで保存するため、矢印や要素の変更履歴まで Git 差分で追えます。</p>
+              <h3>SVGとMermaid</h3>
+              <p>図のラベルや矢印の変更をテキストで追えます。</p>
             </div>
             <div class="mini-card">
-              <p class="tag">表（テーブル）</p>
-              <h3>CSV から自動レンダリング</h3>
-              <p>元データから自動で組版するため、手打ちの転記ミスや数値の食い違いが起きません。</p>
+              <h3>CSVから作る表</h3>
+              <p>列ごとに単位と丸め方を確かめます。</p>
             </div>
             <div class="mini-card">
-              <p class="tag">イラスト・写真</p>
-              <h3>assets/ にはめ込み分離</h3>
-              <p>美術挿絵や写真は <code>assets/</code> に分けて管理し、本文の差分を汚さずレイアウト時に美しく配置します。</p>
+              <h3>画像の保存先</h3>
+              <p>assets/ に保存し、画像ごとに出典とライセンスを記載します。</p>
             </div>
           </div>
         </div>
@@ -295,34 +213,30 @@
     <section id="review-tiers" class="band band-alt">
       <div class="w">
         <div class="sec-head">
-          <p class="sec-num">06 — レビューと4段階ステータス</p>
-          <h2>1つの指摘に1つの Issue。4段階で透明に昇格する。</h2>
-          <p>編集憲章 v0.3 に沿い、AI（モデルA/B・監査C）・人間査読者・公開後の読者からの指摘はすべて番号付き Issue として残ります。検証の層が積み上がるたびに、過去の記録を消さずにステータスを昇格できます。</p>
+          <p class="sec-num">06 — レビューと4つの公開区分</p>
+          <h2>この版はどこまで検証されたか</h2>
+          <p>指摘を1件ずつIssueに記録します。版番号は改訂の履歴を、公開区分は受けた検証を示します。検証を重ねても誤りは残り得ます。</p>
         </div>
         <div class="tier-steps">
           <div class="tier-step t1">
             <p class="tier-num">TIER 4</p>
-            <h3>Working Paper</h3>
-            <p>適用範囲と未検証領域を明示した初期公開稿。外部からの批判・追試を歓迎します。</p>
-            <span class="tier-tag">v0.1-wp</span>
+            <h3>Working Paper / Method Note</h3>
+              <p>対象範囲と仮定、未検証の点を明記した公開稿または方法ノート。</p>
           </div>
           <div class="tier-step t2">
             <p class="tier-num">TIER 3</p>
             <h3>AI-Reviewed</h3>
-            <p>複数モデル独立レビュー(A/B)＋監査(C)の全記録を公開。<em>人間査読未実施</em>を永続明示します。</p>
-            <span class="tier-tag">v1.0-ai</span>
+              <p>3系列のモデルを用い、工程0〜3の全記録を公開。AI-Reviewed Only — 人間査読未実施。</p>
           </div>
           <div class="tier-step t3">
             <p class="tier-num">TIER 2</p>
             <h3>Human–AI Validated</h3>
-            <p>記名人間が一次資料で個別裁定し、PR 差分で修正を追跡できる協働検証済み論文。</p>
-            <span class="tier-tag">v1.0</span>
+              <p>工程5まで実施。記名編集者が一次資料で指摘を裁定し、著者が改訂。</p>
           </div>
           <div class="tier-step t4">
             <p class="tier-num">TIER 1</p>
             <h3>Peer-Reviewed</h3>
-            <p>独立した人間の専門査読者2名以上と利益相反のない編集判断を完了した正式査読論文。</p>
-            <span class="tier-tag">v1.1 / v2.0</span>
+              <p>独立した専門家2名以上による査読と、利益相反のない編集判断。</p>
           </div>
         </div>
       </div>
@@ -333,49 +247,72 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">07 — 共有自動ビルド</p>
-          <h2>4つの自動工程で、すべての論文を同じ品質へ。</h2>
-          <p>論文ごとに手作業で組版せず、共通の自動ビルド（GitHub Actions）を通すことで、配色・書誌・検証記録の品質を一定に保ちます。</p>
+          <h2>公開までの5工程</h2>
+          <p>ビルドでファイルを検査し、公開版を作成します。公開前に編集者が変更内容を確認します。</p>
         </div>
         <div class="ci-grid">
           <div class="ci-step">
             <p class="num">STAGE 01</p>
-            <h3>図と表を自動生成</h3>
-            <p>データのハッシュを照合し、隔離環境でスクリプトを実行して図（SVG）と表を生成します。</p>
+            <h3>図表の生成</h3>
+              <p>入力のハッシュを照合し、隔離環境で図表と照合用の数値を生成します。</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 02</p>
-            <h3>編集・スキーマ監査</h3>
-            <p><code>check_editorial.py</code>（配色規定・書誌・未完表記）と <code>review_record.json</code> を自動検査します。</p>
+            <h3>照合と検査</h3>
+              <p>登録した数値、引用、配色、検証記録を検査します。</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 03</p>
-            <h3>HTML・PDF を組版</h3>
-            <p>Scholar メタデータと検証バー付きの Web 論文と、印刷・保存用の A4 PDF を同時に生成します。</p>
+            <h3>主張の比較</h3>
+              <p>主張の差分から改訂区分の候補を出し、結論への影響を確認します。</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 04</p>
-            <h3>確認と公開</h3>
-            <p>PR 上で差分をプレビューし、承認済みリリースタグで公開許可ファイルのみを <code>platanon.org</code> へ配信します。</p>
+            <h3>組版</h3>
+              <p>HTML、A4判PDF、JSONを作成します。</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 05</p>
+            <h3>公開</h3>
+              <p>承認済みのファイルだけを公開し、訂正を関連先に通知します。</p>
           </div>
         </div>
 
         <div class="ai-strip">
           <div>
             <h3>機械可読仕様（JSON）</h3>
-            <p>フォルダ規約、ラベル体系、4区分ステータス、配色トークン、ビルド工程をまとめた構造化 JSON 仕様を公開しています。</p>
+              <p>ファイル構成、検証の仕組み、配色、ビルド工程を収録しています。</p>
           </div>
           <div class="format-bar" style="margin-bottom:0">
-            <a class="btn btn-primary" href="../../spec/paper-as-code-v0.2.json">JSON 仕様（v0.2）</a>
-            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.2-ja.pdf">印刷用 PDF（v0.2）</a>
+            <a class="btn btn-primary" href="../../spec/paper-as-code-v0.3.json">JSON 仕様（v0.3）</a>
+            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.3-ja.pdf">印刷用 PDF（v0.3）</a>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="band band-alt" id="relay">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">08 — Musubi Relay 0.1</p>
+          <h2>論文の主張をCAUSALIUMへ</h2>
+          <p>論文のどの主張が、どの集団について、何と何を比べたのか。Musubi Relay は、その条件と推定値をCAUSALIUMへ渡すための交換規格案です。</p>
+        </div>
+        <h3>主張を記録する</h3>
+        <p>論文の claims/relay.json に、主張ID（SKU）、論文の版、表や節の位置を記します。仮説、観察された関連、因果効果の推定を区別し、因果推定には識別方法と仮定を添えます。</p>
+        <h3>架空の植物実験で試す</h3>
+        <p>水を1 L増やすと草丈が2 cm伸び、草丈が1 cm伸びるごとに質量が3 g増えると仮定します。線形性や交絡がないことなどを仮定した経路の試算は6 gです。最初の値を1.5 cmに訂正すると、試算は4.5 gに変わります。</p>
+        <p>これは経路に沿った試算です。別の経路を含む総効果とは限りません。関連しか示されていない場合や、中間の単位が合わない場合は計算しません。</p>
+        <h3>訂正と撤回を反映する</h3>
+        <p>履歴は追記式です。受信側は主張ごとの最新版で再計算し、撤回した主張を除きます。架空例と研究用の配信データは別ファイルです。</p>
+        <p class="relay-links"><a href="../../spec/relay/README.md">交換規格（日本語）</a> · <a href="../../spec/relay/relay.schema.json">JSON Schema</a> · <a href="../../spec/relay/example.json">架空例</a> · <a href="../../spec/relay/feed.json">研究用フィード</a></p>
+        <p>v0.3の変更点は交換規格の追加と、検証区分・ビルド工程の整理です。 <a href="https://github.com/iss-or-jp/platanon/tree/9fa0023180539ddce4abcb1ea4f3dc8f47eb0db4/docs/ja/spec/">v0.2</a></p>
       </div>
     </section>
   </main>
 
   <footer class="ft">
     <div class="w ft-i">
-      <p class="ft-brand">PLATANON — Paper-as-Code 仕様 v0.2 <span>/ Published by ISS · CC BY 4.0</span></p>
+      <p class="ft-brand">PLATANON — Paper-as-Code 仕様 v0.3 <span>/ Published by ISS · CC BY 4.0</span></p>
       <div class="ft-links">
         <a href="../">トップ</a>
         <a href="../editorial/">編集憲章</a>

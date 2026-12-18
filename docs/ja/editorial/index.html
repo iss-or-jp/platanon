@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>編集憲章・ポリシー — PLATANON</title>
-  <meta name="description" content="PLATANONの編集憲章、検証ステータス3区分、AIガバナンス、7段階Human–AI協働検証プロトコル、Diamond Open Access、セマンティックバージョニング・撤回規定。">
+  <meta name="description" content="PLATANONの編集憲章、検証ステータス4区分、AIガバナンス、7段階Human–AI協働検証プロトコル、Diamond Open Access、セマンティックバージョニング・撤回規定。">
   <meta property="og:title" content="編集憲章・ポリシー — PLATANON">
   <meta property="og:description" content="透明なガバナンス、複数モデルAI監査と記名人間裁定、Diamond Open Access、サイレント修正禁止の版管理規定。">
   <meta property="og:type" content="website">
@@ -48,7 +48,7 @@
         <img class="hero-emblem" src="../../assets/brand/emblem-black.svg" alt="PLATANON エンブレム" width="180" height="120">
         <p class="kicker">CHARTER v0.3 · PROTOCOL v0.1 · 更新 2026-12-18（創刊前基準版）</p>
         <h1>編集憲章・ポリシー</h1>
-        <p class="lead">PLATANON は、科学の方法論、再現性、透明な Human–AI 協働検証を扱う独立・Diamond Open Access 学術誌です。本憲章は、主張の検証・ステータス表示・ライセンス・版管理・訂正および撤回の基準を定めます。</p>
+        <p class="lead">PLATANON は、研究方法と再現性、人とAIによる検証を扱う独立学術誌です。購読料と掲載料は無料です（Diamond Open Access）。本憲章は、主張の検証・ステータス表示・ライセンス・版管理・訂正および撤回の基準を定めます。</p>
         <nav id="contents" tabindex="-1" class="toc" aria-label="条項一覧">
           <a href="#mission">Ⅰ. 理念とスコープ</a>
           <a href="#tiers">Ⅱ. 公開ステータス4区分</a>
@@ -83,10 +83,10 @@
           <p class="sec-num">第1条</p>
           <h2>理念とスコープ</h2>
           <p>PLATANON が発行するすべての出版物および構造化された科学的知識単位（Scientific Knowledge Unit：SKU）は、<strong>観察・実証・反証可能性・再現性・透明性・自己修正</strong>の6つを最高規範とします。</p>
-          <p>科学の前進は、新規性と同じだけ厳密な検証に支えられます。PLATANON は、新規発見だけでなく、<strong>追試・再現・反証・否定的（ヌル）結果・方法論的訂正</strong>を同等の科学的貢献として評価・掲載します。</p>
+          <p>科学の前進は、新規性と同じだけ厳密な検証に支えられます。PLATANON は、新規発見だけでなく、<strong>追試・再現・反証・仮説に反する結果や明確な差が認められない結果・方法論的訂正</strong>を同等の科学的貢献として評価・掲載します。</p>
           <div class="callout">
-            <p class="callout-title">創刊期スコープ（Phase 1）</p>
-            <p>創刊期はフラッグシップ誌としての実績づくりに集中し、創刊宣言・方法ノート・実証論文から刊行を始めます。一般からの外部投稿受付は、独立した編集体制が整うまで休止します。</p>
+            <p class="callout-title">創刊期の掲載方針</p>
+            <p>創刊期には創刊宣言、方法ノート、実証論文を刊行します。独立した編集体制が整うまで、一般投稿の受付は休止します。</p>
           </div>
         </section>
 
@@ -94,21 +94,21 @@
         <section id="tiers" class="sec">
           <p class="sec-num">第2条</p>
           <h2 id="tiers-title">公開ステータスと検証の4区分</h2>
-          <p>すべての記事に、種別・セマンティックバージョン・検証ステータス・独立した人間による専門査読の有無を明示します。PLATANON は <strong>AIのみによる査読（<code>AI-Reviewed</code>）</strong> を独立した公開検証区分として認める一方、読者を誤認させないため以下の4区分を相互排他的に厳格分離します。</p>
+          <p>記事の各版に、記事種別、版番号、次の4区分のいずれかと、独立した専門家による査読の有無を明記します。</p>
           <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tiers-title">
             <table>
               <thead>
                 <tr>
                   <th scope="col">ステータス区分</th>
                   <th scope="col">最低要件</th>
-                  <th scope="col">読者への保証と適用境界</th>
+                  <th scope="col">区分の意味と限界</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>1. Peer-Reviewed<br><span class="muted">（独立人間査読済み）</span></strong></td>
                   <td>独立した人間の専門査読者2名以上による評価と、利益相反のない編集判断（任意で公開AI検証記録を併設）。</td>
-                  <td>国際標準の外部専門家による独立人間査読を完了していること。</td>
+                  <td>外部の専門家が査読したことを示します。結論の正しさは保証しません。</td>
                 </tr>
                 <tr>
                   <td><strong>2. Human–AI Validated<br><span class="muted">（人・AI協働検証済み）</span></strong></td>
@@ -118,7 +118,7 @@
                 <tr>
                   <td><strong>3. AI-Reviewed<br><span class="muted">（AI単独査読済み）</span></strong></td>
                   <td>計画固定（Stage 0）、機械検査（Stage 1）、異なる複数モデル系列 A・B による独立レビュー（Stage 2）、第3系列 C による監査（Stage 3）、および全プロンプト・モデル版・SHA-256・全出力（不利な指摘・空回答・失敗実行を含む）の完全公開。</td>
-                  <td>記事冒頭・メタデータに <strong>「AI-Reviewed Only — 人間査読未実施」</strong> を永続表示。単一モデルの承認は不可（3系列未満は <em>AI-Reviewed (Partial Trial)</em>）。医療・臨床・政策の直接的判断根拠として単独使用しないこと。</td>
+                  <td>記事冒頭・メタデータに <strong>「AI-Reviewed Only — 人間査読未実施」</strong> を永続表示。単一モデルの承認は不可（3系列未満は <em>AI-Reviewed (Partial Trial)</em> と表記し、通常の要件を満たさない旨を明示）。医療・臨床・政策の直接的判断根拠として単独使用しないこと。</td>
                 </tr>
                 <tr>
                   <td><strong>4. Working Paper / Method Note</strong></td>
@@ -129,8 +129,8 @@
             </table>
           </div>
           <div class="callout">
-            <p class="callout-title">段階的昇格（Progressive Validation）と AI-Reviewed の必須セーフガード</p>
-            <p>記事は検証層が積み上がるたびに、旧記録を上書きせず履歴付きで <code>Working Paper</code> → <code>AI-Reviewed</code> → <code>Human–AI Validated</code> → <code>Peer-Reviewed</code> へ昇格できます。逆に公開後に重大な反証や欠陥が見つかれば <code>EXPRESSION OF CONCERN</code> または <code>RETRACTED</code> を掲示します。<code>AI-Reviewed</code> は複数モデルによる公開の批判的検証記録であり、人間査読の代替でも真実の証明でもなく、科学的・倫理的最終責任は常に記名された人間の著者が負います。</p>
+            <p class="callout-title">区分の更新と責任の所在</p>
+            <p>追加の検証で別の区分の要件を満たした場合は、以前の記録を残して区分を更新します。重大な疑義には第7条に従って対応します。AIの検証記録は指摘の内容を示すもので、論文の責任は記名した著者と編集者が負います。</p>
           </div>
         </section>
 
@@ -138,11 +138,11 @@
         <section id="ai-governance" class="sec">
           <p class="sec-num">第3条</p>
           <h2>AIガバナンスと4つの厳禁事項</h2>
-          <p>科学の信頼性は「AIを使わなかったこと」ではなく、<strong>「利用可能な最善の手段と一次根拠を用いて、主張がどれだけ厳密に検証されたか」</strong>によって担保されます。PLATANON は検証・コード実行・引用照合・反証検討における規律あるAI活用、ならびに第2条に基づく透明な <code>AI-Reviewed</code> 運用を認める一方、以下の4項目を厳禁とします。</p>
+          <p>著者と編集者は、引用の照合、コードの実行、別の説明の検討にAIを利用できます。次の禁止事項は、すべての公開区分に適用します。</p>
           <ul class="rule-list">
             <li><strong>AI利用の隠蔽</strong> — 執筆・分析・査読のどの工程でAIを用いたか、人間が確認した範囲とともに必ず開示する。</li>
-            <li><strong>無検証のAI生成原稿・捏造の掲載（Verification Debt の蓄積）</strong> — 著者が一次資料で確認していないAI生成文・捏造引用・未検証計算を、検証済み事実であるかのように本文へ掲載することを禁じる。</li>
-            <li><strong>AI間の合意のみによる真実認定（Epistemic Autophagy）</strong> — 複数AIの一致を科学的真実の証明や人間査読と同等とみなさない。<code>AI-Reviewed</code> は多数決ではなく論点・欠陥・失敗実行を可視化する公開監査である。</li>
+            <li><strong>無検証のAI生成原稿・捏造の掲載</strong> — 著者が一次資料で確認していないAI生成文・捏造引用・未検証計算を、検証済み事実であるかのように本文へ掲載することを禁じる。</li>
+            <li><strong>AI間の合意のみによる真実認定</strong> — 複数AIの一致を科学的真実の証明や人間査読と同等とみなさない。<code>AI-Reviewed</code> は多数決ではなく論点・欠陥・失敗実行を可視化する公開監査である。</li>
             <li><strong>最終責任のAIへの転嫁</strong> — <code>AI-Reviewed</code> を含む全4区分において、科学的・方法論的・倫理的な最終責任は常に記名された人間の著者および編集者が負う。</li>
           </ul>
         </section>
@@ -151,7 +151,7 @@
         <section id="protocol" class="sec">
           <p class="sec-num">第4条</p>
           <h2 id="protocol-title">7段階 Human–AI 協働検証プロトコル</h2>
-          <p>PLATANON は結論だけでなく、その結論を検証・修正した全過程を同時に刊行します。将来AIモデルが入れ替わっても、第三者が原稿ハッシュ・一次根拠・出力・異議・人間の裁定をたどれるよう、以下の7段階で実施します。</p>
+          <p>以下は検証全体の手順です。各版で実施した工程と、省略した工程があればその理由を示します。AIが互いの出力を見ずに評価しても、同じ誤りを犯す可能性は残ります。</p>
           <div class="table-wrap" tabindex="0" role="region" aria-labelledby="protocol-title">
             <table>
               <thead>
@@ -175,7 +175,7 @@
                 <tr>
                   <td><strong>2. 独立AIレビュー</strong></td>
                   <td>モデル A・B<br><span class="muted">（異なる系列）</span></td>
-                  <td>同一ハッシュの原稿とルーブリックを用い、互いの出力を見ずに独立評価（アンカリング防止）。Aは方法・再現性、Bは反証・代替説明を重点確認。</td>
+                  <td>同一ハッシュの原稿とルーブリックを用い、互いの出力を見ずに独立評価。Aは方法・再現性、Bは反証・代替説明を重点確認。</td>
                 </tr>
                 <tr>
                   <td><strong>3. 別AIによる監査</strong></td>
@@ -201,23 +201,23 @@
             </table>
           </div>
 
-          <h3>公開レビューが保証する3つの検証</h3>
+          <h3>公開記録から確認できること</h3>
           <ol class="num-list">
             <li><strong>履歴の追跡（Traceability）</strong> — 第三者がすべての公開入力、モデル出力（不利な出力・空回答・失敗実行を含む）、記名人間の裁定を対応づけられること。</li>
             <li><strong>指摘の独立検証（Independent Verification）</strong> — 第三者が一次資料を直接確かめ、AI指摘と人間裁定の妥当性を判定できること。</li>
             <li><strong>AIの再実行（Re-execution）</strong> — モデル版・条件・入力が入手可能な場合に再実行して結果の安定性を測れること（同一文面の再現は保証しない）。</li>
           </ol>
-          <p class="fine-note"><strong>各段階と公開ステータス4区分の対応：</strong> Stages 0–3 と全公開記録の完了により <code>AI-Reviewed</code>（人間査読未実施を明示）、Stage 4（記名人間による裁定）および Stage 5 の完了により <code>Human–AI Validated</code>、独立した人間の専門査読者2名以上と利益相反のない編集判断の完了により <code>Peer-Reviewed</code> となります。創刊期の試行で3系列を確保できない場合は「部分試行（Partial Trial）」と明示し、欠けた工程と理由を公開します。原稿はプロンプト注入を防ぐため指示ではなく検証対象データとして分離します。</p>
+          <p class="fine-note"><strong>各段階と公開ステータス4区分の対応：</strong> Stages 0–3 と全公開記録の完了により <code>AI-Reviewed</code>（人間査読未実施を明示）、Stage 4（記名人間による裁定）および Stage 5 の完了により <code>Human–AI Validated</code>、独立した人間の専門査読者2名以上と利益相反のない編集判断の完了により <code>Peer-Reviewed</code> となります。創刊期の試行で3系列を確保できない場合は「部分試行（Partial Trial）」と明示し、欠けた工程と理由を公開します。原稿はプロンプト注入のリスクを減らすため指示ではなく検証対象データとして分離します。</p>
         </section>
 
         <!-- V -->
         <section id="ethics" class="sec">
           <p class="sec-num">第5条</p>
           <h2>研究倫理・利益相反・創刊期ガバナンス</h2>
-          <p>すべての記事で、研究資金源、金銭的・非金銭的な利益相反（COI）、適用される倫理審査・同意、データおよびコードの利用条件を開示します。個人情報、守秘義務のある臨床・機関データ、認証情報は公開リポジトリへ一切含めません。</p>
+          <p>すべての記事で、研究資金源、金銭的・非金銭的な利益相反（COI）、適用される倫理審査・同意、データおよびコードの利用条件を開示します。個人情報、守秘義務のある臨床・機関データ、認証情報は公開リポジトリに含めません。検証記録をすべて公開できない場合、第2条の AI-Reviewed の要件は満たせません。</p>
           <div class="callout">
             <p class="callout-title">創刊期・単独運営の透明性ルール</p>
-            <p>創刊初期は、発行・編集・制作を創設者（高崎洋介）が兼務します。創設者が著者を兼ねる原稿では、両方の役割と、自己確認の範囲・独立査読の有無を記事上に明示します。自己論文に対する重大な異議が生じた場合は、状況を暫定表示したうえで、外部の独立助言を得られるまで最終判断を保留します。</p>
+            <p>創刊初期は、発行・編集・制作を創設者（高崎洋介）が兼務します。創設者が著者を兼ねる原稿では、両方の役割と、自己確認の範囲・独立査読の有無を記事上に明示します。創設者自身は独立した編集判断を担当できません。利益相反のない独立編集者を確保できるまで、Peer-Reviewed と表示しません。創設者自身の論文に対する重大な異議が生じた場合は、状況を暫定表示したうえで、外部の独立助言を得られるまで最終判断を保留します。</p>
           </div>
         </section>
 
@@ -302,7 +302,7 @@
           <p class="sec-num">第8条</p>
           <h2 id="publisher-title">発行主体・奥付・改訂履歴</h2>
           <p><strong>PLATANON</strong> は、<strong>一般社団法人 持続可能社会推進機構（ISS / Institute for Sustainable Society）</strong>が独立オープンサイエンス事業として発行します。</p>
-          <p>編集・訂正・異議申立ての専用窓口は、創刊号（Volume I）刊行時の正式な奥付（Colophon）にて公開します。それまでの間、本憲章を創刊号の公開ガバナンス基準とします。</p>
+          <p>訂正と異議申立ては<a href="https://github.com/iss-or-jp/platanon/issues/new">公開のGitHub Issues</a>で受け付けます。該当ページのURL、版、箇所、根拠を記載してください。投稿は公開されます。個人情報や未公開の資料は送らないでください。</p>
 
           <h3>本文書の改訂履歴</h3>
           <div class="table-wrap" tabindex="0" role="region" aria-labelledby="publisher-title">

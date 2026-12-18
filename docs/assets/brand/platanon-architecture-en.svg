@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="arch-en-title arch-en-desc">
-  <title id="arch-en-title">PLATANON Paper-as-Code Architecture v0.2</title>
+  <title id="arch-en-title">PLATANON Paper-as-Code Architecture v0.3</title>
   <desc id="arch-en-desc">Four-pillar modern infographic showing Paper-as-Code source, Frozen Envelope and 3-family adversarial AI audit with human adjudication, shared automated CI build, dual-native academic outputs, progressive validation tiers, and living counter-evidence feedback loop.</desc>
   <defs>
     <marker id="arw-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -16,7 +16,7 @@
 
   <!-- Top Editorial Header -->
   <text x="48" y="60" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="3">PLATANON · PAPER-AS-CODE ARCHITECTURE</text>
-  <text x="1152" y="60" text-anchor="end" fill="#556660" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" letter-spacing="2">SPEC v0.2 · CHARTER v0.3</text>
+  <text x="1152" y="60" text-anchor="end" fill="#556660" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" letter-spacing="2">SPEC v0.3 · CHARTER v0.3</text>
   <line x1="48" y1="76" x2="1152" y2="76" stroke="#193831" stroke-width="1.2"/>
 
   <!-- PILLAR 1: SOURCE -->
@@ -35,7 +35,7 @@
     <g transform="translate(20, 142)">
       <rect width="204" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
       <text x="14" y="22" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="11.8">data/*.csv + figures/*.py</text>
-      <text x="14" y="40" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Deterministic SVG &amp; tables</text>
+      <text x="14" y="40" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Scripts for SVG &amp; tables</text>
     </g>
     <g transform="translate(20, 204)">
       <rect width="204" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
@@ -45,7 +45,7 @@
     <g transform="translate(20, 266)">
       <rect width="204" height="44" fill="#FFFFFF" stroke="#C3CEC7" stroke-dasharray="4 3"/>
       <text x="14" y="20" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="13">assets/*</text>
-      <text x="14" y="36" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Embedded fine-art plates</text>
+      <text x="14" y="36" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Illustrations and photos</text>
     </g>
 
     <!-- Bottom highlight -->
@@ -61,7 +61,7 @@
   <g transform="translate(334, 102)">
     <rect width="256" height="392" fill="#FFFFFF" stroke="#C3CEC7" stroke-width="1"/>
     <rect width="256" height="4" fill="#395E51"/>
-    <text x="20" y="34" fill="#395E51" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.4">02 · SEAL &amp; AUDIT</text>
+    <text x="20" y="34" fill="#395E51" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.4">02 · RECORD &amp; AUDIT</text>
     <text x="20" y="58" fill="#182421" font-family="Cormorant Garamond, Georgia, serif" font-size="22">Adversarial Validation</text>
 
     <!-- Frozen Envelope -->
@@ -118,7 +118,7 @@
     <g transform="translate(20, 232)">
       <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>
       <text x="14" y="24" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.4">STAGE 3 · DIFF CLASS</text>
-      <text x="14" y="44" fill="#182421" font-family="Newsreader, Georgia, serif" font-size="13">Auto-tag v1.1 vs v2.0 SKU diff</text>
+      <text x="14" y="44" fill="#182421" font-family="Newsreader, Georgia, serif" font-size="13">Flag changes for review</text>
     </g>
     <g transform="translate(20, 306)">
       <rect width="196" height="58" fill="#EAF1EE" stroke="#193831"/>
@@ -135,7 +135,7 @@
     <rect width="242" height="392" fill="#FFFFFF" stroke="#193831" stroke-width="1.5"/>
     <rect width="242" height="4" fill="#182421"/>
     <text x="20" y="34" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.4">04 · PLATANON.ORG</text>
-    <text x="20" y="58" fill="#182421" font-family="Cormorant Garamond, Georgia, serif" font-size="22">Dual-Native Output</text>
+    <text x="20" y="58" fill="#182421" font-family="Cormorant Garamond, Georgia, serif" font-size="22">Stage 5 · Release</text>
 
     <g transform="translate(20, 84)">
       <rect width="202" height="68" fill="#193831"/>
@@ -149,7 +149,7 @@
     </g>
     <g transform="translate(20, 248)">
       <rect width="202" height="64" fill="#F3F2EC" stroke="#C3CEC7"/>
-      <text x="16" y="26" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.4">ACADEMIC INTEROP</text>
+      <text x="16" y="26" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.4">PLANNED LINKS</text>
       <text x="14" y="48" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="11.5">DOI · ORCID · CRediT · RO-Crate</text>
     </g>
     <g transform="translate(20, 328)">
@@ -165,7 +165,7 @@
 
   <!-- Progressive Validation Footer Strip -->
   <line x1="48" y1="572" x2="1152" y2="572" stroke="#C3CEC7" stroke-width="1"/>
-  <text x="48" y="606" fill="#556660" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="2">PROGRESSIVE TIERS</text>
+  <text x="48" y="606" fill="#556660" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="2">EXAMPLE PATH</text>
 
   <g transform="translate(238, 586)">
     <rect width="205" height="34" fill="#FFFFFF" stroke="#C3CEC7"/>
