@@ -28,6 +28,8 @@
     .ph-cap h3 { font-size: clamp(20px, 2vw, 28px); line-height: 1.45; }
     .trip-overlay h3 { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.4; }
     .coming-card h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.5; }
+    .arch-head h2 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.5; }
+    .arch-list h3 { font-size: 19px; line-height: 1.45; }
   </style>
   <link rel="alternate" hreflang="en" href="../">
 </head>
@@ -176,6 +178,67 @@
           </div>
         </div>
       </figure>
+    </section>
+
+    <!-- 5.5 Architecture & Innovations: Paper-as-Code -->
+    <section class="arch" id="architecture" aria-labelledby="arch-title">
+      <div class="w">
+        <div class="arch-head">
+          <div>
+            <p class="kicker">ARCHITECTURE — PAPER-AS-CODE</p>
+            <h2 id="arch-title">論文を、ソフトウェアのように<br>検証可能に。</h2>
+          </div>
+          <p>PLATANON は、本文・元データ・図表を作るコード・レビュー差分を1つの透明な Git パッケージに統合し、人間向けの美しい HTML・印刷用 PDF と、AI・第三者が検証できる機械可読記録を自動ビルドします。</p>
+        </div>
+        <ol class="arch-list">
+          <li>
+            <span class="arch-num">01</span>
+            <div>
+              <h3>Paper-as-Code と 1文1行の差分</h3>
+              <p>本文は1文1行の Quarto 形式で管理し、修正箇所を行単位で可視化。グラフや表はデータとコードから自動生成し、挿絵はきれいにはめ込みます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="arch-num">02</span>
+            <div>
+              <h3>主張とコードの自動結合（Claim-to-Code）</h3>
+              <p>本文の主要数値と構造化主張（SKU）を解析コードの出力と自動照合。データと本文が1桁でもズレればビルドが停止し、転記ミスを根絶します。</p>
+            </div>
+          </li>
+          <li>
+            <span class="arch-num">03</span>
+            <div>
+              <h3>3系列反証AI監査と4段階ステータス</h3>
+              <p>再現性A・反証B・独立監査Cの3系列分離と記名人間裁定を採用。明示された <em>AI-Reviewed</em> を含む4区分で、検証の到達範囲を一切混ぜません。</p>
+            </div>
+          </li>
+          <li>
+            <span class="arch-num">04</span>
+            <div>
+              <h3>検証前のハッシュ封印（Frozen Envelope）</h3>
+              <p>レビュー開始前に原稿・データ・評価基準・モデル選定理由を暗号学的に封印（査読の事前登録）。後出しの基準変更を構造的に防ぎます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="arch-num">05</span>
+            <div>
+              <h3>意味レベルの主張差分と訂正伝播</h3>
+              <p>構造差分から誤字修正（<code>v1.1</code>）と結論変更（<code>v2.0</code>）を自動分類し、訂正・撤回を下流の知識グラフ（CAUSALIUM 等）へ伝播できます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="arch-num">06</span>
+            <div>
+              <h3>既存学術インフラ互換と反証クレジット</h3>
+              <p>Scholar HTML・A4 PDF・W3C PROV JSON・DOI/ORCID・RO-Crate/JATS を一括出力。公開後の追試・反証にも永続IDと引用可能なクレジットを付与します。</p>
+            </div>
+          </li>
+        </ol>
+        <div class="arch-actions">
+          <a class="more" href="spec/">Paper-as-Code 仕様（v0.2）を図解で見る</a>
+          <a class="more" href="editorial/">編集憲章・ポリシー（v0.3）を読む</a>
+        </div>
+      </div>
     </section>
 
     <!-- 6. Full-bleed Panorama II -->
