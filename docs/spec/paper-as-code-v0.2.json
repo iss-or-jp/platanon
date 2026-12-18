@@ -1,0 +1,87 @@
+{
+  "schema_version": "0.2.0",
+  "id": "platanon-paper-as-code-spec",
+  "title": "PLATANON Paper-as-Code Specification",
+  "version": "0.2",
+  "status": "pre-launch-baseline",
+  "updated": "2026-12-18",
+  "publisher": "ISS (Institute for Sustainable Society)",
+  "canonical_url": "https://platanon.org/spec/",
+  "charter_url": "https://platanon.org/editorial/",
+  "charter_version": "v0.3",
+  "license": "CC BY 4.0",
+  "benchmark_lineage": [
+    { "project": "JOSS", "adopted": "GitHub Issue/PR open review and automated DOI publication" },
+    { "project": "Quarto / Manubot", "adopted": "Text-first reproducible multi-format build from Markdown and code" },
+    { "project": "eLife", "adopted": "Open peer review reports and versioned publication records" },
+    { "project": "RO-Crate / W3C PROV / JATS / COAR Notify", "adopted": "Interoperable packaging, provenance, XML exchange, and correction signaling" }
+  ],
+  "original_innovations": [
+    {
+      "id": "INV-01",
+      "name": "Claim-to-Code Binding",
+      "summary": "Headline statistics in prose and claims/sku.yaml are checked automatically against code-generated build/metrics.json via numeric regression tests; drift halts the build."
+    },
+    {
+      "id": "INV-02",
+      "name": "Frozen Pre-Review Envelope",
+      "summary": "Manuscript hash, data hash, evaluation rubric, and model rationale are cryptographically sealed in reviews/envelope.sha256 before review begins."
+    },
+    {
+      "id": "INV-03",
+      "name": "3-Family Adversarial AI Audit + Named Human Adjudication",
+      "summary": "Independent models A (reproducibility) and B (refutation) plus blind-first third-family auditor C, paired with named human rulings and four mutually exclusive progressive tiers."
+    },
+    {
+      "id": "INV-04",
+      "name": "Semantic Claim Diff & Correction Propagation",
+      "summary": "Distinguishes typographical edits (v1.1) from effect-size or conclusion changes (v2.0) via structured SKU diffs and propagates notices to downstream knowledge graphs."
+    },
+    {
+      "id": "INV-05",
+      "name": "Dual-Native Academic Interoperability",
+      "summary": "Single build emits Highwire Scholar HTML, archival A4 PDF, W3C PROV JSON, CRediT metadata, and staged RO-Crate / JATS XML so articles plug directly into existing academic indexing."
+    },
+    {
+      "id": "INV-06",
+      "name": "Living Counter-Evidence & Open Challenge Credits",
+      "summary": "Post-publication replications and refutations attach to specific SKU IDs as permanent Challenge Issues, crediting independent verifiers alongside original authors."
+    }
+  ],
+  "package_structure": {
+    "root": "articles/<article-id>/",
+    "files": [
+      { "path": "paper.yaml", "format": "YAML", "role": "Metadata (ID, type, 4-tier status, version, DOI, CRediT, COI)" },
+      { "path": "manuscript.qmd", "format": "Quarto Markdown (1 sentence/line)", "role": "Primary manuscript prose" },
+      { "path": "references.bib", "format": "BibTeX", "role": "References with mandatory DOI/PMID/arXiv/ISBN/URL" },
+      { "path": "claims/sku.yaml", "format": "YAML", "role": "Structured Scientific Knowledge Units (SKU)" },
+      { "path": "data/*.csv", "format": "CSV / TSV", "role": "Public empirical datasets" },
+      { "path": "data/manifest.sha256", "format": "SHA-256 text", "role": "Input cryptographic integrity manifest" },
+      { "path": "figures/fig*.py", "format": "Python / R / Vega-Lite", "role": "Deterministic figure scripts outputting SVG + build/metrics.json" },
+      { "path": "figures/tab*.py", "format": "Python / R", "role": "Deterministic table generators" },
+      { "path": "assets/*", "format": "JPG / PNG / WebP / SVG", "role": "Embedded editorial illustrations and photography" },
+      { "path": "reviews/envelope.sha256", "format": "SHA-256 text", "role": "Frozen pre-review envelope" },
+      { "path": "reviews/review_record.json", "format": "JSON (W3C PROV-aligned)", "role": "Complete multi-model and human adjudication record" },
+      { "path": "reviews/validation_report.md", "format": "Markdown", "role": "Human-readable open validation summary" }
+    ]
+  },
+  "palette_ssot": {
+    "name": "Botanical Dual Contrast (Warm Archival Paper)",
+    "paper": "#F3F2EC",
+    "surface": "#EBE8DF",
+    "ink": "#182421",
+    "muted": "#556660",
+    "rule": "#C3CEC7",
+    "accent_primary": "#193831",
+    "accent_secondary": "#395E51",
+    "semantic_alert": "#B84A27",
+    "max_chromatic_hues": 2
+  },
+  "shared_ci_pipeline": [
+    { "stage": 1, "name": "Seal & Compute", "detail": "Verify SHA-256 manifest; execute figure/table scripts in isolated runner to emit SVG, tables, and build/metrics.json." },
+    { "stage": 2, "name": "Claim-to-Code & Editorial Audit", "detail": "Run numeric regression checks against metrics.json, check_editorial.py (palette SSOT, citations), and review_record schema validation." },
+    { "stage": 3, "name": "Semantic Diff Classification", "detail": "Inspect structured SKU diffs to distinguish minor (v1.1) from major conclusion-affecting revisions (v2.0)." },
+    { "stage": 4, "name": "Dual-Native Render", "detail": "Compile Highwire Scholar HTML, archival A4 PDF, W3C PROV JSON, and staged RO-Crate / JATS XML." },
+    { "stage": 5, "name": "Verified Release & Propagation", "detail": "Post PR diff preview; on approved release tag, publish cleared package to platanon.org and signal linked SKU updates." }
+  ]
+}

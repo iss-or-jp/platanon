@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paper-as-Code Specification v0.1 — PLATANON</title>
-  <meta name="description" content="A visual guide to PLATANON’s Paper-as-Code specification: how scientific papers, data-driven figures, transparent reviews, and print-ready PDF/HTML are built together in Git—explained from first principles.">
-  <meta property="og:title" content="Paper-as-Code Specification v0.1 — PLATANON">
+  <title>Paper-as-Code Specification v0.2 — PLATANON</title>
+  <meta name="description" content="PLATANON’s world-class Paper-as-Code specification v0.2: Claim-to-Code binding, Frozen Pre-Review Envelopes, 3-family adversarial AI audit, Semantic Claim Diffs, and Dual-Native academic interoperability—explained from first principles.">
+  <meta property="og:title" content="Paper-as-Code Specification v0.2 — PLATANON">
   <meta property="og:description" content="Papers built like open software: human-readable HTML &amp; PDF, machine-readable JSON, data-generated figures, and line-by-line review diffs.">
   <meta property="og:type" content="website">
   <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
@@ -22,7 +22,7 @@
       <a class="hd-brand" href="../" aria-label="PLATANON Home">
         <img src="../assets/brand/wordmark.svg" alt="PLATANON" width="142" height="30">
       </a>
-      <p class="hd-sub">PAPER-AS-CODE SPECIFICATION v0.1</p>
+      <p class="hd-sub">PAPER-AS-CODE SPECIFICATION v0.2</p>
       <nav class="hd-nav" aria-label="Header Navigation">
         <a class="hd-lang" href="../ja/spec/" lang="ja">JP</a>
         <a class="hd-link" href="../editorial/">Editorial</a>
@@ -33,21 +33,22 @@
   <main id="main">
     <section class="hero">
       <div class="w hero-inner">
-        <p class="kicker">SPECIFICATION v0.1 · ALIGNED WITH CHARTER v0.3 · 2026-12-18</p>
+        <p class="kicker">SPECIFICATION v0.2 · ALIGNED WITH CHARTER v0.3 · 2026-12-18</p>
         <h1>How a PLATANON Paper Works</h1>
-        <p class="lead">Every PLATANON article is built as an open, verifiable package—combining plain-text prose, data-generated figures, embedded artwork, and transparent review diffs—then automatically compiled into clean HTML and print-ready PDF for readers. No Git background required to understand how it works.</p>
+        <p class="lead">Building on the best of JOSS, Quarto, eLife, and W3C open standards—and adding six original breakthroughs—every PLATANON article is compiled from verifiable prose, data-bound metrics, and transparent review diffs into clean HTML, archival PDF, and machine-readable JSON. No Git background required.</p>
         <div class="format-bar">
-          <a class="btn btn-primary" href="platanon-paper-as-code-v0.1.pdf">Download Print PDF</a>
-          <a class="btn btn-ghost" href="paper-as-code-v0.1.json">AI / Machine JSON Spec</a>
+          <a class="btn btn-primary" href="platanon-paper-as-code-v0.2.pdf">Download Print PDF (v0.2)</a>
+          <a class="btn btn-ghost" href="paper-as-code-v0.2.json">AI / Machine JSON (v0.2)</a>
           <a class="btn btn-ghost" href="../editorial/">Editorial Charter v0.3</a>
         </div>
         <nav class="toc" aria-label="Specification Sections">
           <a href="#what-is-git">1. What Is Git?</a>
-          <a href="#architecture">2. How It Flows</a>
-          <a href="#diff">3. Line-by-Line Diffs</a>
-          <a href="#package">4. Inside One Paper</a>
-          <a href="#review-tiers">5. Reviews &amp; Tiers</a>
-          <a href="#pipeline">6. Shared Auto-Build</a>
+          <a href="#innovations">2. Six Breakthroughs</a>
+          <a href="#architecture">3. How It Flows</a>
+          <a href="#diff">4. Line-by-Line Diffs</a>
+          <a href="#package">5. Inside One Paper</a>
+          <a href="#review-tiers">6. Reviews &amp; Tiers</a>
+          <a href="#pipeline">7. Shared Auto-Build</a>
         </nav>
       </div>
     </section>
@@ -87,11 +88,112 @@
       </div>
     </section>
 
-    <!-- Chapter 2: Full Flow Visual SVG -->
-    <section id="architecture" class="band band-alt">
+    <!-- Chapter 2: Six Original Breakthroughs + Global Benchmark -->
+    <section id="innovations" class="band band-alt">
       <div class="w">
         <div class="sec-head">
-          <p class="sec-num">02 — SYSTEM ARCHITECTURE</p>
+          <p class="sec-num">02 — SIX ORIGINAL BREAKTHROUGHS</p>
+          <h2>Beyond existing open-science platforms—built for academic adoption.</h2>
+          <p>Pioneers like JOSS, Quarto, Manubot, and eLife each solved one piece of modern publishing. PLATANON unites their proven foundations with six original mechanisms designed to earn trust from both working scientists and existing university indexing systems.</p>
+        </div>
+        <div class="innov-grid">
+          <div class="innov-card">
+            <p class="innov-id">INNOVATION 01</p>
+            <h3>Claim-to-Code Binding</h3>
+            <p>Headline statistics in prose and <code>sku.yaml</code> are checked against code-generated <code>metrics.json</code> via numeric regression tests. If data and text drift, the build halts automatically.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">INNOVATION 02</p>
+            <h3>Frozen Pre-Review Envelope</h3>
+            <p>Before review starts, manuscript hashes, data hashes, rubric, and model selection are sealed in <code>envelope.sha256</code>—preventing post-hoc goal-post shifting or anchoring.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">INNOVATION 03</p>
+            <h3>3-Family Adversarial AI Audit</h3>
+            <p>Independent models A (reproducibility) &amp; B (refutation) plus blind-first auditor C, paired with named human rulings and four clear progressive tiers including labeled <code>AI-Reviewed</code>.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">INNOVATION 04</p>
+            <h3>Semantic Claim Diff &amp; Propagation</h3>
+            <p>Structured SKU diffs automatically distinguish typos (<code>v1.1</code>) from conclusion changes (<code>v2.0</code>) and emit machine-readable correction notices to downstream knowledge graphs.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">INNOVATION 05</p>
+            <h3>Dual-Native Academic Interop</h3>
+            <p>One build outputs Highwire Scholar HTML, archival A4 PDF, W3C PROV JSON, CRediT roles, DOI/ORCID, and staged RO-Crate / JATS XML—plugging straight into existing libraries and indexes.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">INNOVATION 06</p>
+            <h3>Open Challenge Credits</h3>
+            <p>Post-publication replications and refutations attach to specific SKU IDs as permanent Challenge Issues, crediting independent verifiers on equal footing with original authors.</p>
+          </div>
+        </div>
+
+        <div class="bench-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Capability / Standard</th>
+                <th>JOSS</th>
+                <th>Quarto / Manubot</th>
+                <th>eLife</th>
+                <th class="col-platanon">PLATANON v0.2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1-sentence-per-line Git Diff</td>
+                <td>Partial</td>
+                <td>Yes</td>
+                <td>No</td>
+                <td class="col-platanon">Required Standard</td>
+              </tr>
+              <tr>
+                <td>Data + Code → Auto SVG &amp; Tables</td>
+                <td>No</td>
+                <td>Yes</td>
+                <td>Partial (ERA)</td>
+                <td class="col-platanon">Yes + SSOT Color Audit</td>
+              </tr>
+              <tr>
+                <td>Claim-to-Code Numeric Regression</td>
+                <td>No</td>
+                <td>Manual</td>
+                <td>No</td>
+                <td class="col-platanon">Automated Build Gate</td>
+              </tr>
+              <tr>
+                <td>1 Critique = 1 Issue + PR Trace</td>
+                <td>Yes</td>
+                <td>Partial</td>
+                <td>No</td>
+                <td class="col-platanon">AI + Human + Reader Unified</td>
+              </tr>
+              <tr>
+                <td>3-Family AI Audit &amp; 4 Progressive Tiers</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td class="col-platanon">Native Standard (Charter v0.3)</td>
+              </tr>
+              <tr>
+                <td>Scholar / DOI / W3C PROV / RO-Crate</td>
+                <td>Partial</td>
+                <td>Partial</td>
+                <td>Yes</td>
+                <td class="col-platanon">Dual-Native Auto Output</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Full Flow Visual SVG -->
+    <section id="architecture" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">03 — SYSTEM ARCHITECTURE</p>
           <h2>From raw evidence to finished journal article—automatically.</h2>
           <p>Authors maintain a clean source folder. Reviews happen as tracked Issues and Pull Requests. A shared build pipeline checks every rule and compiles the reader editions automatically.</p>
         </div>
@@ -169,11 +271,11 @@
       </div>
     </section>
 
-    <!-- Chapter 3: One sentence per line Diff -->
-    <section id="diff" class="band">
+    <!-- Chapter 4: One sentence per line Diff -->
+    <section id="diff" class="band band-alt">
       <div class="w">
         <div class="sec-head">
-          <p class="sec-num">03 — SEMANTIC LINE BREAKS</p>
+          <p class="sec-num">04 — SEMANTIC LINE BREAKS</p>
           <h2>Why one sentence per line changes everything.</h2>
           <p>In PLATANON manuscripts (<code>manuscript.qmd</code>), authors start each sentence on its own line. In the finished HTML and PDF, paragraphs flow normally—but in Git, editing a single number or qualification highlights <em>only that exact sentence</em>.</p>
         </div>
@@ -192,11 +294,11 @@
       </div>
     </section>
 
-    <!-- Chapter 4: Folder & 4 Asset Types -->
-    <section id="package" class="band band-alt">
+    <!-- Chapter 5: Folder & 4 Asset Types -->
+    <section id="package" class="band">
       <div class="w">
         <div class="sec-head">
-          <p class="sec-num">04 — INSIDE ONE PAPER</p>
+          <p class="sec-num">05 — INSIDE ONE PAPER</p>
           <h2>Charts built from data. Artwork embedded cleanly.</h2>
           <p>Every element sits in a predictable folder so both human co-authors and automated verification tools know exactly where to look.</p>
         </div>
@@ -246,11 +348,11 @@
       </div>
     </section>
 
-    <!-- Chapter 5: Reviews & 4 Verification Tiers -->
-    <section id="review-tiers" class="band">
+    <!-- Chapter 6: Reviews & 4 Verification Tiers -->
+    <section id="review-tiers" class="band band-alt">
       <div class="w">
         <div class="sec-head">
-          <p class="sec-num">05 — TRANSPARENT REVIEW &amp; PROGRESSIVE VALIDATION</p>
+          <p class="sec-num">06 — TRANSPARENT REVIEW &amp; PROGRESSIVE VALIDATION</p>
           <h2>One critique, one Issue. Four clear verification tiers.</h2>
           <p>Aligned with Charter v0.3, every critique (AI Model A/B, Audit Model C, human reviewer, or post-publication reader challenge) receives a permanent Issue ID. Articles advance through four mutually exclusive tiers without overwriting prior history.</p>
         </div>
@@ -283,11 +385,11 @@
       </div>
     </section>
 
-    <!-- Chapter 6: Shared Auto-Build & AI Spec -->
-    <section id="pipeline" class="band band-alt">
+    <!-- Chapter 7: Shared Auto-Build & AI Spec -->
+    <section id="pipeline" class="band">
       <div class="w">
         <div class="sec-head">
-          <p class="sec-num">06 — SHARED AUTOMATED BUILD</p>
+          <p class="sec-num">07 — SHARED AUTOMATED BUILD</p>
           <h2>Four automated stages from commit to platanon.org.</h2>
           <p>Every paper shares one reusable build workflow—guaranteeing consistent typography, strict color governance, and clean separation between private drafting and public release.</p>
         </div>
@@ -320,8 +422,8 @@
             <p>The entire Paper-as-Code specification—directory schema, label taxonomy, verification tiers, and SSOT palette tokens—is published as a single machine-readable JSON document.</p>
           </div>
           <div class="format-bar" style="margin-bottom:0">
-            <a class="btn btn-primary" href="paper-as-code-v0.1.json">Open JSON Spec</a>
-            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.1.pdf">Download PDF</a>
+            <a class="btn btn-primary" href="paper-as-code-v0.2.json">Open JSON Spec (v0.2)</a>
+            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.2.pdf">Download PDF (v0.2)</a>
           </div>
         </div>
       </div>
@@ -330,7 +432,7 @@
 
   <footer class="ft">
     <div class="w ft-i">
-      <p class="ft-brand">PLATANON — Paper-as-Code Specification v0.1 <span>/ Published by ISS · CC BY 4.0</span></p>
+      <p class="ft-brand">PLATANON — Paper-as-Code Specification v0.2 <span>/ Published by ISS · CC BY 4.0</span></p>
       <div class="ft-links">
         <a href="../">Home</a>
         <a href="../editorial/">Editorial Charter</a>
