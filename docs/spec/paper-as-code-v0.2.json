@@ -16,7 +16,7 @@
     { "project": "eLife", "adopted": "Open peer review reports and versioned publication records" },
     { "project": "RO-Crate / W3C PROV / JATS / COAR Notify", "adopted": "Interoperable packaging, provenance, XML exchange, and correction signaling" }
   ],
-  "original_innovations": [
+  "core_mechanisms": [
     {
       "id": "INV-01",
       "name": "Claim-to-Code Binding",
@@ -65,7 +65,7 @@
       { "path": "reviews/validation_report.md", "format": "Markdown", "role": "Human-readable open validation summary" }
     ]
   },
-  "palette_ssot": {
+  "color_palette": {
     "name": "Botanical Dual Contrast (Warm Archival Paper)",
     "paper": "#F3F2EC",
     "surface": "#EBE8DF",
@@ -79,7 +79,7 @@
   },
   "shared_ci_pipeline": [
     { "stage": 1, "name": "Seal & Compute", "detail": "Verify SHA-256 manifest; execute figure/table scripts in isolated runner to emit SVG, tables, and build/metrics.json." },
-    { "stage": 2, "name": "Claim-to-Code & Editorial Audit", "detail": "Run numeric regression checks against metrics.json, check_editorial.py (palette SSOT, citations), and review_record schema validation." },
+    { "stage": 2, "name": "Claim-to-Code & Editorial Audit", "detail": "Run numeric regression checks against metrics.json, check_editorial.py (palette standard, citations), and review_record schema validation." },
     { "stage": 3, "name": "Semantic Diff Classification", "detail": "Inspect structured SKU diffs to distinguish minor (v1.1) from major conclusion-affecting revisions (v2.0)." },
     { "stage": 4, "name": "Dual-Native Render", "detail": "Compile Highwire Scholar HTML, archival A4 PDF, W3C PROV JSON, and staged RO-Crate / JATS XML." },
     { "stage": 5, "name": "Verified Release & Propagation", "detail": "Post PR diff preview; on approved release tag, publish cleared package to platanon.org and signal linked SKU updates." }

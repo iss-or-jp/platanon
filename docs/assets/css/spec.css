@@ -1,5 +1,4 @@
-/* PLATANON — Paper-as-Code Visual Guide & Specification
-   Unified with PLATANON Botanical Dual Contrast + Warm Archival Paper SSOT */
+/* PLATANON — Paper-as-Code Specification */
 :root {
   --paper: #f3f2ec;
   --surface: #ebe8df;
@@ -445,7 +444,7 @@ code {
   color: var(--mute);
 }
 
-/* AI / Machine-readable strip */
+/* Mechanisms & Benchmark */
 .innov-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

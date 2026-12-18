@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paper-as-Code 仕様 v0.2 — PLATANON</title>
-  <meta name="description" content="JOSS・Quarto・eLifeの到達点を統合し、6つの革新的オリジナル機能（Claim-to-Code結合・事前ハッシュ封印・3系列反証AI監査・主張差分伝播・既存学術インフラ完全互換・反証クレジット）を備えた PLATANON Paper-as-Code 仕様 v0.2。">
+  <meta name="description" content="PLATANON Paper-as-Code 仕様 v0.2：Quarto 1文1行原稿、主張とコードの数値結合、検証前ハッシュ封印、3系列AI監査と記名人間裁定、HTML・PDF・JSONの自動ビルド規格。">
   <meta property="og:title" content="Paper-as-Code 仕様 v0.2 — PLATANON">
   <meta property="og:description" content="論文をソフトウェアのように透明に検証・ビルド・公開する PLATANON の仕組みを、図解と実例でわかりやすく解説します。">
   <meta property="og:type" content="website">
@@ -45,15 +45,15 @@
       <div class="w hero-inner">
         <p class="kicker">SPECIFICATION v0.2 · CHARTER v0.3 準拠 · 2026-12-18</p>
         <h1>PLATANON の論文ができるまで</h1>
-        <p class="lead">JOSS・Quarto・eLife・W3C 国際標準の到達点に、PLATANON 独自の6つの革新的仕様を統合。本文・データ結合数値・図表コード・挿絵・レビュー履歴から、美しい HTML・印刷用 PDF・AI向け JSON を自動生成します。Git を知らない方でも最初から理解できるよう図解しました。</p>
+        <p class="lead">PLATANON の論文は、Quarto 原稿・元データ・図表生成コード・挿絵・検証履歴を1つの構造化パッケージとして管理し、読者向け HTML、印刷用 PDF、機械可読 JSON を自動生成します。</p>
         <div class="format-bar">
           <a class="btn btn-primary" href="platanon-paper-as-code-v0.2-ja.pdf">印刷用 PDF（v0.2）</a>
-          <a class="btn btn-ghost" href="../../spec/paper-as-code-v0.2.json">AI・機械可読 JSON（v0.2）</a>
+          <a class="btn btn-ghost" href="../../spec/paper-as-code-v0.2.json">機械可読 JSON（v0.2）</a>
           <a class="btn btn-ghost" href="../editorial/">編集憲章 v0.3</a>
         </div>
         <nav class="toc" aria-label="目次">
-          <a href="#what-is-git">1. Gitって何？</a>
-          <a href="#innovations">2. 6つの革新</a>
+          <a href="#what-is-git">1. Git を使う理由</a>
+          <a href="#innovations">2. 6つの仕組み</a>
           <a href="#architecture">3. 全体の流れ</a>
           <a href="#diff">4. 1文1行の差分</a>
           <a href="#package">5. 論文の中身</a>
@@ -98,42 +98,42 @@
       </div>
     </section>
 
-    <!-- Chapter 2: 6つの革新的オリジナル機能 + 国際比較 -->
+    <!-- Chapter 2: 中核となる6つの仕組み + 比較 -->
     <section id="innovations" class="band band-alt">
       <div class="w">
         <div class="sec-head">
-          <p class="sec-num">02 — 6つの革新的オリジナル機能</p>
-          <h2>既存の先端事例を束ね、さらにその先へ。</h2>
-          <p>JOSS・Quarto・Manubot・eLife はそれぞれ次世代出版の一部を切り拓きました。PLATANON はそれらの実証済み技術を土台に、学術界と大学評価インフラの双方から信頼される6つの独自機構を標準化します。</p>
+          <p class="sec-num">02 — 中核となる6つの仕組み</p>
+          <h2>検証可能な出版を支える、6つの標準機構。</h2>
+          <p>JOSS・Quarto・Manubot・eLife が切り拓いた公開査読と再現ビルドを土台に、数値照合・事前封印・3系列監査・既存学術インフラ互換の6機構を統合しています。</p>
         </div>
         <div class="innov-grid">
           <div class="innov-card">
-            <p class="innov-id">革新 01</p>
+            <p class="innov-id">仕組み 01</p>
             <h3>主張とコードの自動結合</h3>
             <p>本文の主要数値と <code>sku.yaml</code> を、解析コードが出力する <code>metrics.json</code> と自動照合。データと本文が1桁でもズレればビルドが止まり、転記ミスを根絶します。</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">革新 02</p>
+            <p class="innov-id">仕組み 02</p>
             <h3>検証前のハッシュ封印</h3>
             <p>レビュー前に原稿・データ・評価基準・モデル選定理由を <code>envelope.sha256</code> で封印（査読の事前登録）。後出しの基準変更を構造的に防ぎます。</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">革新 03</p>
+            <p class="innov-id">仕組み 03</p>
             <h3>3系列反証AI監査 × 人間裁定</h3>
             <p>再現性担当A・反証担当B・独立監査Cの3系列分離と記名人間裁定、さらに <code>AI-Reviewed</code> を含む4段階昇格を標準プロトコル化しています。</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">革新 04</p>
+            <p class="innov-id">仕組み 04</p>
             <h3>意味レベルの主張差分と訂正伝播</h3>
             <p><code>sku.yaml</code> の構造差分から誤字（<code>v1.1</code>）と結論変更（<code>v2.0</code>）を自動分類し、訂正・撤回を下流の知識グラフ（CAUSALIUM 等）へ伝播できます。</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">革新 05</p>
+            <p class="innov-id">仕組み 05</p>
             <h3>既存学術インフラとの完全互換</h3>
             <p>1回のビルドで Scholar（Highwire）HTML・A4 PDF・W3C PROV JSON・CRediT・DOI/ORCID、さらに RO-Crate / JATS XML（段階導入）を出力し既存索引へ直結します。</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">革新 06</p>
+            <p class="innov-id">仕組み 06</p>
             <h3>公開後の反証・追試クレジット</h3>
             <p>公開後の追試や反証を永続ID付き Challenge Issue として該当主張（SKU）へ接続し、検証に貢献した研究者にも引用可能なクレジットを付与します。</p>
           </div>
@@ -163,7 +163,7 @@
                 <td>なし</td>
                 <td>対応</td>
                 <td>一部（ERA）</td>
-                <td class="col-platanon">対応 ＋ SSOT配色自動監査</td>
+                <td class="col-platanon">対応 ＋ 配色規定自動監査</td>
               </tr>
               <tr>
                 <td>主張と数値の自動回帰テスト（Claim-to-Code）</td>
@@ -222,15 +222,15 @@
           <h2>なぜ「1文ごとに改行」するのか？</h2>
           <p>PLATANON の原稿（<code>manuscript.qmd</code>）では、1文ごとに改行して書きます。読者が見る HTML や PDF では普通の段落として美しく組まれますが、裏の Git 差分では<strong>「修正したその1文だけ」</strong>が赤と緑でくっきり浮かび上がります。</p>
         </div>
-        <div class="diff-box" aria-label="指摘 Issue #12 による修正差分の実例">
+        <div class="diff-box" aria-label="レビュー指摘による修正差分の構造例">
           <div class="diff-bar">
-            <span>manuscript.qmd · コミット a84c91f · Fixes #12（AI監査・人間裁定の反映）</span>
-            <span class="diff-badge">行単位で変更を追跡</span>
+            <span>manuscript.qmd · 構造例 · Fixes #12（検証・人間裁定の反映）</span>
+            <span class="diff-badge">差分の構造例</span>
           </div>
           <div class="diff-lines">
-            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>4地域の成人182,400人を対象とした14の前向きコホートを統合した。</span></div>
-            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>本介入は全年齢層で収縮期血圧を 4.8 mmHg 低下させた。</span></div>
-            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>本介入は50歳以上の成人で収縮期血圧を 4.2 mmHg（95% CI: 3.1–5.3）低下させたが、50歳未満の効果は不確実であった。</span></div>
+            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>事前規定の変量効果モデルにより、4地域の前向きコホートを統合した。</span></div>
+            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>本介入は全年齢層で主要評価項目を一様に改善した。</span></div>
+            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>本介入は高齢者層で主要評価項目を改善したが、若年層での推定値は不確実であった。</span></div>
             <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>重み付けと感度分析はすべて figures/fig01_forest.py で再現できる。</span></div>
           </div>
         </div>
@@ -269,7 +269,7 @@
             <div class="mini-card">
               <p class="tag">データ図・グラフ</p>
               <h3>データ＋コード → SVG</h3>
-              <p>ビルド時に元データから図を自動生成。PLATANON 公式カラーパレット（SSOT）への準拠も自動検査します。</p>
+              <p>ビルド時に元データから図を自動生成。PLATANON 公式カラー規定への準拠も自動検査します。</p>
             </div>
             <div class="mini-card">
               <p class="tag">概念図・フロー図</p>
@@ -345,7 +345,7 @@
           <div class="ci-step">
             <p class="num">STAGE 02</p>
             <h3>編集・スキーマ監査</h3>
-            <p><code>check_editorial.py</code>（配色SSOT・書誌・未完表記）と <code>review_record.json</code> を自動検査します。</p>
+            <p><code>check_editorial.py</code>（配色規定・書誌・未完表記）と <code>review_record.json</code> を自動検査します。</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 03</p>
@@ -361,8 +361,8 @@
 
         <div class="ai-strip">
           <div>
-            <h3>AIエージェント・開発者向け仕様</h3>
-            <p>フォルダ規約、ラベル体系、4区分ステータス、SSOT カラーパレット、ビルド工程をまとめた機械可読 JSON 仕様を公開しています。</p>
+            <h3>機械可読仕様（JSON）</h3>
+            <p>フォルダ規約、ラベル体系、4区分ステータス、配色トークン、ビルド工程をまとめた構造化 JSON 仕様を公開しています。</p>
           </div>
           <div class="format-bar" style="margin-bottom:0">
             <a class="btn btn-primary" href="../../spec/paper-as-code-v0.2.json">JSON 仕様（v0.2）</a>

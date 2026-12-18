@@ -106,7 +106,7 @@
     <g transform="translate(20, 158)">
       <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>
       <text x="14" y="24" fill="#193831" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">STAGE 2 · 自動監査</text>
-      <text x="14" y="44" fill="#182421" font-family="Shippori Mincho, serif" font-size="12.5">数値一致・配色SSOT・書誌</text>
+      <text x="14" y="44" fill="#182421" font-family="Shippori Mincho, serif" font-size="12.5">数値一致・配色規定・書誌</text>
     </g>
     <g transform="translate(20, 232)">
       <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>

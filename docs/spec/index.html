@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paper-as-Code Specification v0.2 — PLATANON</title>
-  <meta name="description" content="PLATANON’s world-class Paper-as-Code specification v0.2: Claim-to-Code binding, Frozen Pre-Review Envelopes, 3-family adversarial AI audit, Semantic Claim Diffs, and Dual-Native academic interoperability—explained from first principles.">
+  <meta name="description" content="PLATANON Paper-as-Code Specification v0.2: plain-text Quarto manuscripts, Claim-to-Code checks, pre-review hash envelopes, three-family AI audit with human adjudication, and automated HTML, PDF, and JSON builds.">
   <meta property="og:title" content="Paper-as-Code Specification v0.2 — PLATANON">
   <meta property="og:description" content="Papers built like open software: human-readable HTML &amp; PDF, machine-readable JSON, data-generated figures, and line-by-line review diffs.">
   <meta property="og:type" content="website">
@@ -35,20 +35,20 @@
       <div class="w hero-inner">
         <p class="kicker">SPECIFICATION v0.2 · ALIGNED WITH CHARTER v0.3 · 2026-12-18</p>
         <h1>How a PLATANON Paper Works</h1>
-        <p class="lead">Building on the best of JOSS, Quarto, eLife, and W3C open standards—and adding six original breakthroughs—every PLATANON article is compiled from verifiable prose, data-bound metrics, and transparent review diffs into clean HTML, archival PDF, and machine-readable JSON. No Git background required.</p>
+        <p class="lead">Every PLATANON article is maintained as a structured text-and-code package—combining Quarto prose, data-bound metrics, automated figures, and tracked review diffs—then compiled into reader HTML, archival PDF, and machine-readable JSON.</p>
         <div class="format-bar">
-          <a class="btn btn-primary" href="platanon-paper-as-code-v0.2.pdf">Download Print PDF (v0.2)</a>
-          <a class="btn btn-ghost" href="paper-as-code-v0.2.json">AI / Machine JSON (v0.2)</a>
+          <a class="btn btn-primary" href="platanon-paper-as-code-v0.2.pdf">Print PDF (v0.2)</a>
+          <a class="btn btn-ghost" href="paper-as-code-v0.2.json">Machine-Readable JSON (v0.2)</a>
           <a class="btn btn-ghost" href="../editorial/">Editorial Charter v0.3</a>
         </div>
         <nav class="toc" aria-label="Specification Sections">
-          <a href="#what-is-git">1. What Is Git?</a>
-          <a href="#innovations">2. Six Breakthroughs</a>
-          <a href="#architecture">3. How It Flows</a>
+          <a href="#what-is-git">1. Why Git?</a>
+          <a href="#innovations">2. Core Mechanisms</a>
+          <a href="#architecture">3. System Flow</a>
           <a href="#diff">4. Line-by-Line Diffs</a>
-          <a href="#package">5. Inside One Paper</a>
+          <a href="#package">5. Package Layout</a>
           <a href="#review-tiers">6. Reviews &amp; Tiers</a>
-          <a href="#pipeline">7. Shared Auto-Build</a>
+          <a href="#pipeline">7. Shared Build</a>
         </nav>
       </div>
     </section>
@@ -88,42 +88,42 @@
       </div>
     </section>
 
-    <!-- Chapter 2: Six Original Breakthroughs + Global Benchmark -->
+    <!-- Chapter 2: Core Mechanisms & Comparison -->
     <section id="innovations" class="band band-alt">
       <div class="w">
         <div class="sec-head">
-          <p class="sec-num">02 — SIX ORIGINAL BREAKTHROUGHS</p>
-          <h2>Beyond existing open-science platforms—built for academic adoption.</h2>
-          <p>Pioneers like JOSS, Quarto, Manubot, and eLife each solved one piece of modern publishing. PLATANON unites their proven foundations with six original mechanisms designed to earn trust from both working scientists and existing university indexing systems.</p>
+          <p class="sec-num">02 — CORE MECHANISMS</p>
+          <h2>Six mechanisms designed for verifiable publishing.</h2>
+          <p>JOSS, Quarto, Manubot, and eLife established open review, reproducible builds, and versioned records. PLATANON combines those foundations with six verification and interoperability mechanisms.</p>
         </div>
         <div class="innov-grid">
           <div class="innov-card">
-            <p class="innov-id">INNOVATION 01</p>
+            <p class="innov-id">MECHANISM 01</p>
             <h3>Claim-to-Code Binding</h3>
             <p>Headline statistics in prose and <code>sku.yaml</code> are checked against code-generated <code>metrics.json</code> via numeric regression tests. If data and text drift, the build halts automatically.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">INNOVATION 02</p>
+            <p class="innov-id">MECHANISM 02</p>
             <h3>Frozen Pre-Review Envelope</h3>
             <p>Before review starts, manuscript hashes, data hashes, rubric, and model selection are sealed in <code>envelope.sha256</code>—preventing post-hoc goal-post shifting or anchoring.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">INNOVATION 03</p>
+            <p class="innov-id">MECHANISM 03</p>
             <h3>3-Family Adversarial AI Audit</h3>
             <p>Independent models A (reproducibility) &amp; B (refutation) plus blind-first auditor C, paired with named human rulings and four clear progressive tiers including labeled <code>AI-Reviewed</code>.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">INNOVATION 04</p>
+            <p class="innov-id">MECHANISM 04</p>
             <h3>Semantic Claim Diff &amp; Propagation</h3>
             <p>Structured SKU diffs automatically distinguish typos (<code>v1.1</code>) from conclusion changes (<code>v2.0</code>) and emit machine-readable correction notices to downstream knowledge graphs.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">INNOVATION 05</p>
+            <p class="innov-id">MECHANISM 05</p>
             <h3>Dual-Native Academic Interop</h3>
             <p>One build outputs Highwire Scholar HTML, archival A4 PDF, W3C PROV JSON, CRediT roles, DOI/ORCID, and staged RO-Crate / JATS XML—plugging straight into existing libraries and indexes.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">INNOVATION 06</p>
+            <p class="innov-id">MECHANISM 06</p>
             <h3>Open Challenge Credits</h3>
             <p>Post-publication replications and refutations attach to specific SKU IDs as permanent Challenge Issues, crediting independent verifiers on equal footing with original authors.</p>
           </div>
@@ -153,7 +153,7 @@
                 <td>No</td>
                 <td>Yes</td>
                 <td>Partial (ERA)</td>
-                <td class="col-platanon">Yes + SSOT Color Audit</td>
+                <td class="col-platanon">Yes + Palette Audit</td>
               </tr>
               <tr>
                 <td>Claim-to-Code Numeric Regression</td>
@@ -212,16 +212,16 @@
           <h2>Why one sentence per line changes everything.</h2>
           <p>In PLATANON manuscripts (<code>manuscript.qmd</code>), authors start each sentence on its own line. In the finished HTML and PDF, paragraphs flow normally—but in Git, editing a single number or qualification highlights <em>only that exact sentence</em>.</p>
         </div>
-        <div class="diff-box" aria-label="Example Git diff linked to Review Issue 12">
+        <div class="diff-box" aria-label="Illustrative Git diff linked to a review issue">
           <div class="diff-bar">
-            <span>manuscript.qmd · Commit a84c91f · Fixes #12 (Model B / Human Adjudication)</span>
-            <span class="diff-badge">LINE-LEVEL TRACEABILITY</span>
+            <span>manuscript.qmd · Illustrative Example · Fixes #12 (Review &amp; Human Adjudication)</span>
+            <span class="diff-badge">ILLUSTRATIVE DIFF</span>
           </div>
           <div class="diff-lines">
-            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>We pooled fourteen prospective cohorts covering 182,400 adults across four regions.</span></div>
-            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>The intervention reduced systolic blood pressure by 4.8 mmHg across all subgroups.</span></div>
-            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>The intervention reduced systolic blood pressure by 4.2 mmHg (95% CI: 3.1–5.3) in adults over 50; effects below age 50 remained uncertain.</span></div>
-            <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>All cohort weights and sensitivity checks are reproduced in figures/fig01_forest.py.</span></div>
+            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>We pooled prospective cohorts across four regions under a pre-specified random-effects model.</span></div>
+            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>The intervention reduced the primary endpoint uniformly across all age subgroups.</span></div>
+            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>The intervention reduced the primary endpoint in older adults, while subgroup estimates in younger adults remained imprecise.</span></div>
+            <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>Cohort weights and sensitivity checks are reproduced in figures/fig01_forest.py.</span></div>
           </div>
         </div>
       </div>
@@ -259,7 +259,7 @@
             <div class="mini-card">
               <p class="tag">DATA CHARTS</p>
               <h3>Code + CSV → SVG</h3>
-              <p>Charts are compiled from raw data during build. Colors are audited automatically against the PLATANON palette SSOT.</p>
+              <p>Charts are compiled from raw data during build. Colors are audited automatically against the journal color palette standard.</p>
             </div>
             <div class="mini-card">
               <p class="tag">CONCEPT DIAGRAMS</p>
@@ -335,7 +335,7 @@
           <div class="ci-step">
             <p class="num">STAGE 02</p>
             <h3>Editorial &amp; Schema Audit</h3>
-            <p>Runs <code>check_editorial.py</code> (SSOT palette, citations, placeholders) and validates <code>review_record.json</code>.</p>
+            <p>Runs <code>check_editorial.py</code> (palette standard, citations, placeholders) and validates <code>review_record.json</code>.</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 03</p>
@@ -351,12 +351,12 @@
 
         <div class="ai-strip">
           <div>
-            <h3>For AI Agents &amp; Developers</h3>
-            <p>The entire Paper-as-Code specification—directory schema, label taxonomy, verification tiers, and SSOT palette tokens—is published as a single machine-readable JSON document.</p>
+            <h3>Machine-Readable Specification</h3>
+            <p>The directory schema, Issue label taxonomy, verification tiers, and color palette tokens are published as a structured JSON document for automated tools and pipelines.</p>
           </div>
           <div class="format-bar" style="margin-bottom:0">
-            <a class="btn btn-primary" href="paper-as-code-v0.2.json">Open JSON Spec (v0.2)</a>
-            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.2.pdf">Download PDF (v0.2)</a>
+            <a class="btn btn-primary" href="paper-as-code-v0.2.json">JSON Specification (v0.2)</a>
+            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.2.pdf">Print PDF (v0.2)</a>
           </div>
         </div>
       </div>

@@ -1,8 +1,4 @@
-/* PLATANON — Launch Teaser LP (English Editorial + Photographic Overlays)
-   References: LP43 (framing, 2:1 pair, warm neutral), LP45 (quiet overlays on dark photography),
-               LP46 (expanding circular iris, narrow essay column, full-bleed panoramas),
-               LP47 (minimal tracked labels, fine rules)
-   Palette: PLATANON Official SSOT (Botanical Dual Contrast) */
+/* PLATANON — Launch Teaser */
 :root {
   --forest-dark: #0e1411;
   --paper: #f3f2ec;
@@ -485,7 +481,7 @@ a { color: inherit; }
   color: rgba(246, 245, 240, .78);
 }
 
-/* 5.5 Architecture & Innovations (Paper-as-Code on LP) */
+/* Architecture */
 .arch {
   position: relative;
   z-index: 2;
