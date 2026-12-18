@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "id": "platanon-paper-as-code-spec",
+  "title": "PLATANON Paper-as-Code Specification",
+  "version": "0.1",
+  "status": "pre-launch-baseline",
+  "updated": "2026-12-18",
+  "publisher": "ISS (Institute for Sustainable Society)",
+  "canonical_url": "https://platanon.org/spec/",
+  "charter_url": "https://platanon.org/editorial/",
+  "charter_version": "v0.3",
+  "license": "CC BY 4.0",
+  "design_principles": [
+    "Text-first source files so every editorial and analytical change is legible in Git diff.",
+    "One sentence per line (Semantic Line Breaks) in Quarto (.qmd) manuscripts.",
+    "Data-driven figures and tables built automatically from raw data and code.",
+    "Non-programmatic art and photography isolated in assets/ and embedded cleanly.",
+    "One critique equals one Issue; every author revision links via Pull Request and commit diff.",
+    "Shared CI pipeline builds human-readable HTML and print-ready PDF from verified sources."
+  ],
+  "package_structure": {
+    "root": "articles/<article-id>/",
+    "files": [
+      { "path": "paper.yaml", "format": "YAML", "role": "Article metadata (ID, type, status tier, version, DOI, license)" },
+      { "path": "manuscript.qmd", "format": "Quarto Markdown (1 sentence/line)", "role": "Primary manuscript text" },
+      { "path": "references.bib", "format": "BibTeX", "role": "Structured references with DOI/PMID/arXiv/ISBN/URL" },
+      { "path": "claims/sku.yaml", "format": "YAML", "role": "Structured Scientific Knowledge Units (SKU)" },
+      { "path": "data/*.csv", "format": "CSV / TSV", "role": "Public empirical data" },
+      { "path": "data/manifest.sha256", "format": "SHA-256 text", "role": "Cryptographic integrity manifest for inputs" },
+      { "path": "figures/fig*.py", "format": "Python / R / Vega-Lite", "role": "Deterministic figure build scripts outputting SVG" },
+      { "path": "figures/tab*.py", "format": "Python / R", "role": "Deterministic table build scripts" },
+      { "path": "assets/*", "format": "JPG / PNG / WebP / SVG", "role": "Embedded editorial illustrations and photography" },
+      { "path": "reviews/review_record.json", "format": "JSON (W3C PROV-aligned)", "role": "Machine-readable validation and adjudication record" },
+      { "path": "reviews/validation_report.md", "format": "Markdown", "role": "Human-readable open validation summary" }
+    ]
+  },
+  "palette_ssot": {
+    "name": "Botanical Dual Contrast (Warm Archival Paper)",
+    "paper": "#F3F2EC",
+    "surface": "#EBE8DF",
+    "ink": "#182421",
+    "muted": "#556660",
+    "rule": "#C3CEC7",
+    "accent_primary": "#193831",
+    "accent_secondary": "#395E51",
+    "semantic_alert": "#B84A27",
+    "max_chromatic_hues": 2
+  },
+  "review_tracking": {
+    "issue_labels": {
+      "source": ["review:model-a", "review:model-b", "audit:model-c", "review:human", "challenge:reader"],
+      "severity": ["severity:major", "severity:minor", "severity:note"],
+      "adjudication": ["status:accepted", "status:rejected", "status:deferred", "status:resolved"]
+    },
+    "pr_linkage": "Commits and Pull Requests reference critique IDs using 'Fixes #<issue-number>'."
+  },
+  "verification_tiers": [
+    {
+      "tier": 4,
+      "name": "Working Paper / Method Note",
+      "tag_example": "v0.1-wp",
+      "requirements": "check_editorial.py --stage draft; explicit scope and unverified boundaries."
+    },
+    {
+      "tier": 3,
+      "name": "AI-Reviewed",
+      "tag_example": "v1.0-ai",
+      "requirements": "Stages 0-3 complete; distinct model families A/B + audit C; full public outputs; permanent 'No Human Peer Review' badge."
+    },
+    {
+      "tier": 2,
+      "name": "Human-AI Validated",
+      "tag_example": "v1.0",
+      "requirements": "Stages 0-5 complete including named human adjudication against primary sources and revision diff; check_editorial.py --stage release ERROR 0."
+    },
+    {
+      "tier": 1,
+      "name": "Peer-Reviewed",
+      "tag_example": "v1.1 / v2.0",
+      "requirements": "At least two independent human domain reviewers plus a conflict-free editorial decision."
+    }
+  ],
+  "shared_ci_pipeline": [
+    { "stage": 1, "name": "Data to Figures & Tables", "detail": "Verify SHA-256 manifest; execute figure/table scripts in isolated environment to produce SVG/tables." },
+    { "stage": 2, "name": "Automated Editorial & Schema Audit", "detail": "Run check_editorial.py (palette SSOT, citations, legacy names, placeholders) and validate review_record.json." },
+    { "stage": 3, "name": "Human-Readable Build", "detail": "Render reader HTML (Highwire Scholar metadata + verification bar + diff links) and print-ready A4 PDF." },
+    { "stage": 4, "name": "Preview & Verified Release", "detail": "Post diff preview on PR; on approved release tag, export public package to iss-or-jp/platanon/docs/articles/<id>/." }
+  ]
+}

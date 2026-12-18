@@ -535,6 +535,12 @@ a { color: inherit; }
   font-style: italic;
   color: var(--mute);
 }
+.coming-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+}
 
 /* Footer */
 .ft {

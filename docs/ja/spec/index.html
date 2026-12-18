@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper-as-Code 仕様 v0.1 — PLATANON</title>
+  <meta name="description" content="Gitを知らない方でも最初から理解できる PLATANON の Paper-as-Code 仕様ガイド。本文・データから自動生成する図表・はめ込みイラスト・Issue/PRレビュー差分・HTML/PDF自動ビルドの仕組みを図解します。">
+  <meta property="og:title" content="Paper-as-Code 仕様 v0.1 — PLATANON">
+  <meta property="og:description" content="論文をソフトウェアのように透明に検証・ビルド・公開する PLATANON の仕組みを、図解と実例でわかりやすく解説します。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/spec.css">
+  <link rel="stylesheet" href="../../assets/css/reading.css">
+  <style>
+    :root {
+      --display: "Shippori Mincho", "Cormorant Garamond", serif;
+      --body: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+    }
+    body { font-size: 16px; line-height: 2; }
+    .hero h1 { font-size: clamp(28px, 3.8vw, 44px); line-height: 1.4; }
+    .sec-head h2 { font-size: clamp(23px, 2.5vw, 32px); line-height: 1.45; }
+    .card h3, .mini-card h3, .tier-step h3, .ci-step h3, .ai-strip h3 { font-size: 19px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <header class="hd">
+    <div class="w hd-i">
+      <a class="hd-brand" href="../" aria-label="PLATANON トップ">
+        <img src="../../assets/brand/wordmark.svg" alt="PLATANON" width="142" height="30">
+      </a>
+      <p class="hd-sub">PAPER-AS-CODE 仕様 v0.1</p>
+      <nav class="hd-nav" aria-label="ナビゲーション">
+        <a class="hd-lang" href="../../spec/" lang="en">EN</a>
+        <a class="hd-link" href="../editorial/">編集方針</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="w hero-inner">
+        <p class="kicker">SPECIFICATION v0.1 · CHARTER v0.3 準拠 · 2026-12-18</p>
+        <h1>PLATANON の論文ができるまで</h1>
+        <p class="lead">PLATANON では、本文・元データ・図表を作るコード・挿絵・レビュー履歴をひとつの透明なパッケージにまとめ、共有の自動仕組みで美しい HTML と印刷用 PDF を生成します。Git を知らない方でも、最初から直感的に理解できるよう図解しました。</p>
+        <div class="format-bar">
+          <a class="btn btn-primary" href="platanon-paper-as-code-v0.1-ja.pdf">印刷用 PDF を開く</a>
+          <a class="btn btn-ghost" href="../../spec/paper-as-code-v0.1.json">AI・機械可読 JSON 仕様</a>
+          <a class="btn btn-ghost" href="../editorial/">編集憲章 v0.3</a>
+        </div>
+        <nav class="toc" aria-label="目次">
+          <a href="#what-is-git">1. Gitって何？</a>
+          <a href="#architecture">2. 全体の流れ</a>
+          <a href="#diff">3. 1文1行の差分</a>
+          <a href="#package">4. 論文の中身</a>
+          <a href="#review-tiers">5. レビューと4区分</a>
+          <a href="#pipeline">6. 共有自動ビルド</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section id="what-is-git" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">01 — はじめに</p>
+          <h2>Git を知らなくても大丈夫。「正直なタイムマシン」です。</h2>
+          <p>これまでの学術論文は、完成した PDF だけが公開され、「どの指摘で、どこをどう直したのか」「グラフの数字が本当に元データと一致するのか」が外から見えませんでした。Git は、すべての変更を時刻・理由つきで残す透明な記録帳です。</p>
+        </div>
+        <div class="compare-grid">
+          <div class="card card-alert">
+            <p class="card-kicker">これまでの論文制作</p>
+            <h3>完成ファイルだけ残り、過程が消える</h3>
+            <p>ファイルを上書きし合い、グラフは静止画を貼り付け、査読のやり取りは密室に閉じ込められます。</p>
+            <div class="file-pile">論文_v2_修正.docx<br>論文_最終_査読者2反映.docx<br>論文_最終_本当に最終_v4.pdf</div>
+            <ul>
+              <li>どの指摘でどの1文が変わったのか、読者にはたどれない</li>
+              <li>表やグラフの数値が、元データからズレても気づきにくい</li>
+              <li>公開後にこっそり書き換えられても痕跡が残らない</li>
+            </ul>
+          </div>
+          <div class="card card-accent">
+            <p class="card-kicker">PLATANON（Paper-as-Code）</p>
+            <h3>ひとつの正本から、過程ごと公開する</h3>
+            <p>本文もデータも図のコードも1つの倉庫で管理します。読者は Git を触らずに美しい HTML・PDF を読め、根拠もそのまま確かめられます。</p>
+            <div class="git-chain">v0.1-wp  ──▶  Issue #12（指摘）  ──▶  PR 差分  ──▶  v1.0（HTML＋PDF）</div>
+            <ul>
+              <li>1文ごとの修正が「どの指摘への対応か」と永続リンクで結ばれる</li>
+              <li>グラフや表は元データから自動生成され、転記ミスが起きない</li>
+              <li>読者はボタン1つで「完成版」「差分」「再現コード」を行き来できる</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: SVG Diagram -->
+    <section id="architecture" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">02 — 全体の流れ</p>
+          <h2>元データと本文から、読者向け HTML・PDF まで自動でつながる。</h2>
+          <p>著者は決まったフォルダに本文・データ・図のコード・挿絵を置きます。レビューは Issue と差分（PR）で可視化され、共有の自動ビルドが検査から公開版生成までを一貫して行います。</p>
+        </div>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 1080 340" role="img" aria-label="全体構成図：論文ソースからオープンレビュー、共有自動ビルドを経て、platanon.org の人間向けHTML・印刷PDF・AI向けJSONが出力される流れ。">
+            <defs>
+              <marker id="arr-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#193831"/>
+              </marker>
+            </defs>
+            <!-- Column 1 -->
+            <rect x="16" y="28" width="230" height="284" fill="#F3F2EC" stroke="#193831" stroke-width="1.5"/>
+            <rect x="16" y="28" width="230" height="36" fill="#193831"/>
+            <text x="131" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">1. 論文ソース</text>
+            <rect x="34" y="82" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="131" y="106" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">manuscript.qmd（1文1行）</text>
+            <rect x="34" y="132" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="131" y="156" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">データ（CSV）＋図表コード</text>
+            <rect x="34" y="182" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="131" y="206" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">assets/（はめ込み挿絵）</text>
+            <rect x="34" y="232" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="131" y="256" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">構造化主張 SKU ＋ 文献</text>
+            <text x="131" y="296" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="13">すべて履歴管理</text>
+
+            <line x1="246" y1="170" x2="294" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr-ja)"/>
+
+            <!-- Column 2 -->
+            <rect x="298" y="28" width="224" height="284" fill="#F3F2EC" stroke="#395E51" stroke-width="1.5"/>
+            <rect x="298" y="28" width="224" height="36" fill="#395E51"/>
+            <text x="410" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">2. オープン検証</text>
+            <rect x="316" y="86" width="188" height="58" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="410" y="110" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13.5">GitHub Issue</text>
+            <text x="410" y="131" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">1つの指摘 ＝ 1つの番号</text>
+            <rect x="316" y="160" width="188" height="58" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="410" y="184" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13.5">Pull Request 差分</text>
+            <text x="410" y="205" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">1行単位で修正前後を可視化</text>
+            <rect x="316" y="234" width="188" height="44" fill="#EAF1EE" stroke="#193831"/>
+            <text x="410" y="261" text-anchor="middle" fill="#193831" font-family="Shippori Mincho, serif" font-size="13">複数AI監査 ＋ 人間裁定</text>
+
+            <line x1="522" y1="170" x2="570" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr-ja)"/>
+
+            <!-- Column 3 -->
+            <rect x="574" y="28" width="224" height="284" fill="#F3F2EC" stroke="#193831" stroke-width="1.5"/>
+            <rect x="574" y="28" width="224" height="36" fill="#193831"/>
+            <text x="686" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">3. 共有自動ビルド</text>
+            <rect x="592" y="84" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="686" y="110" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">データから図(SVG)・表を生成</text>
+            <rect x="592" y="140" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="686" y="166" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">配色SSOT・書誌を自動監査</text>
+            <rect x="592" y="196" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
+            <text x="686" y="222" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">HTML と印刷用 PDF を生成</text>
+            <text x="686" y="274" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">手作業コピペをゼロに</text>
+
+            <line x1="798" y1="170" x2="846" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr-ja)"/>
+
+            <!-- Column 4 -->
+            <rect x="850" y="28" width="214" height="284" fill="#FFFFFF" stroke="#193831" stroke-width="1.8"/>
+            <rect x="850" y="28" width="214" height="36" fill="#182421"/>
+            <text x="957" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">4. PLATANON.ORG</text>
+            <rect x="868" y="86" width="178" height="50" fill="#EAF1EE" stroke="#193831"/>
+            <text x="957" y="109" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="13" font-weight="500">人間向け HTML</text>
+            <text x="957" y="126" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">Web論文 ＋ 差分リンク</text>
+            <rect x="868" y="152" width="178" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
+            <text x="957" y="175" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="13" font-weight="500">印刷・保存用 PDF</text>
+            <text x="957" y="192" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">組版済み A4 論文</text>
+            <rect x="868" y="218" width="178" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
+            <text x="957" y="241" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="13" font-weight="500">AI・機械可読 JSON</text>
+            <text x="957" y="258" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">SKU ＋ 検証履歴</text>
+          </svg>
+          <p class="diagram-cap">図1 — ひとつの論文リポジトリから、人間向けの美しい読み物と、AI・第三者が検証できる記録を同時に生み出します。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Diff -->
+    <section id="diff" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">03 — 1文1行ルール</p>
+          <h2>なぜ「1文ごとに改行」するのか？</h2>
+          <p>PLATANON の原稿（<code>manuscript.qmd</code>）では、1文ごとに改行して書きます。読者が見る HTML や PDF では普通の段落として美しく組まれますが、裏の Git 差分では<strong>「修正したその1文だけ」</strong>が赤と緑でくっきり浮かび上がります。</p>
+        </div>
+        <div class="diff-box" aria-label="指摘 Issue #12 による修正差分の実例">
+          <div class="diff-bar">
+            <span>manuscript.qmd · コミット a84c91f · Fixes #12（AI監査・人間裁定の反映）</span>
+            <span class="diff-badge">行単位で変更を追跡</span>
+          </div>
+          <div class="diff-lines">
+            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>4地域の成人182,400人を対象とした14の前向きコホートを統合した。</span></div>
+            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>本介入は全年齢層で収縮期血圧を 4.8 mmHg 低下させた。</span></div>
+            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>本介入は50歳以上の成人で収縮期血圧を 4.2 mmHg（95% CI: 3.1–5.3）低下させたが、50歳未満の効果は不確実であった。</span></div>
+            <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>重み付けと感度分析はすべて figures/fig01_forest.py で再現できる。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Folder & Assets -->
+    <section id="package" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">04 — 論文の中身</p>
+          <h2>図や表はデータから自動生成。イラストはきれいにはめ込み。</h2>
+          <p>どの論文も同じフォルダ構造にそろえることで、共著者・査読者・AI監査ツールの全員が迷わず中身を確かめられます。</p>
+        </div>
+        <div class="split-grid">
+          <div class="tree-box">
+<pre>articles/PLA-2026-001/
+├─ paper.yaml           <span class="cm"># 記事ID・区分・版・DOI</span>
+├─ manuscript.qmd       <span class="cm"># 本文（1文1行）</span>
+├─ references.bib       <span class="cm"># 参考文献（DOI/URL付）</span>
+├─ claims/
+│  └─ sku.yaml          <span class="cm"># 構造化主張（SKU）</span>
+├─ data/
+│  ├─ dataset.csv       <span class="cm"># 公開データ</span>
+│  └─ manifest.sha256   <span class="cm"># 改ざん検知ハッシュ</span>
+├─ figures/
+│  ├─ fig01_main.py     <span class="cm"># データ→図(SVG)生成</span>
+│  └─ tab01_summary.py  <span class="cm"># データ→表生成</span>
+├─ assets/
+│  └─ illus01.jpg       <span class="cm"># はめ込み用イラスト</span>
+└─ reviews/
+   ├─ review_record.json
+   └─ validation_report.md</pre>
+          </div>
+          <div class="asset-cards">
+            <div class="mini-card">
+              <p class="tag">データ図・グラフ</p>
+              <h3>データ＋コード → SVG</h3>
+              <p>ビルド時に元データから図を自動生成。PLATANON 公式カラーパレット（SSOT）への準拠も自動検査します。</p>
+            </div>
+            <div class="mini-card">
+              <p class="tag">概念図・フロー図</p>
+              <h3>テキスト SVG / Mermaid</h3>
+              <p>図の構造をテキストで保存するため、矢印や要素の変更履歴まで Git 差分で追えます。</p>
+            </div>
+            <div class="mini-card">
+              <p class="tag">表（テーブル）</p>
+              <h3>CSV から自動レンダリング</h3>
+              <p>元データから自動で組版するため、手打ちの転記ミスや数値の食い違いが起きません。</p>
+            </div>
+            <div class="mini-card">
+              <p class="tag">イラスト・写真</p>
+              <h3>assets/ にはめ込み分離</h3>
+              <p>美術挿絵や写真は <code>assets/</code> に分けて管理し、本文の差分を汚さずレイアウト時に美しく配置します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Review & 4 Tiers -->
+    <section id="review-tiers" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">05 — レビューと4段階ステータス</p>
+          <h2>1つの指摘に1つの Issue。4段階で透明に昇格する。</h2>
+          <p>編集憲章 v0.3 に沿い、AI（モデルA/B・監査C）・人間査読者・公開後の読者からの指摘はすべて番号付き Issue として残ります。検証の層が積み上がるたびに、過去の記録を消さずにステータスを昇格できます。</p>
+        </div>
+        <div class="tier-steps">
+          <div class="tier-step t1">
+            <p class="tier-num">TIER 4</p>
+            <h3>Working Paper</h3>
+            <p>適用範囲と未検証領域を明示した初期公開稿。外部からの批判・追試を歓迎します。</p>
+            <span class="tier-tag">v0.1-wp</span>
+          </div>
+          <div class="tier-step t2">
+            <p class="tier-num">TIER 3</p>
+            <h3>AI-Reviewed</h3>
+            <p>複数モデル独立レビュー(A/B)＋監査(C)の全記録を公開。<em>人間査読未実施</em>を永続明示します。</p>
+            <span class="tier-tag">v1.0-ai</span>
+          </div>
+          <div class="tier-step t3">
+            <p class="tier-num">TIER 2</p>
+            <h3>Human–AI Validated</h3>
+            <p>記名人間が一次資料で個別裁定し、PR 差分で修正を追跡できる協働検証済み論文。</p>
+            <span class="tier-tag">v1.0</span>
+          </div>
+          <div class="tier-step t4">
+            <p class="tier-num">TIER 1</p>
+            <h3>Peer-Reviewed</h3>
+            <p>独立した人間の専門査読者2名以上と利益相反のない編集判断を完了した正式査読論文。</p>
+            <span class="tier-tag">v1.1 / v2.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Shared CI & AI Spec -->
+    <section id="pipeline" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">06 — 共有自動ビルド</p>
+          <h2>4つの自動工程で、すべての論文を同じ品質へ。</h2>
+          <p>論文ごとに手作業で組版せず、共通の自動ビルド（GitHub Actions）を通すことで、配色・書誌・検証記録の品質を一定に保ちます。</p>
+        </div>
+        <div class="ci-grid">
+          <div class="ci-step">
+            <p class="num">STAGE 01</p>
+            <h3>図と表を自動生成</h3>
+            <p>データのハッシュを照合し、隔離環境でスクリプトを実行して図（SVG）と表を生成します。</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 02</p>
+            <h3>編集・スキーマ監査</h3>
+            <p><code>check_editorial.py</code>（配色SSOT・書誌・未完表記）と <code>review_record.json</code> を自動検査します。</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 03</p>
+            <h3>HTML・PDF を組版</h3>
+            <p>Scholar メタデータと検証バー付きの Web 論文と、印刷・保存用の A4 PDF を同時に生成します。</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 04</p>
+            <h3>確認と公開</h3>
+            <p>PR 上で差分をプレビューし、承認済みリリースタグで公開許可ファイルのみを <code>platanon.org</code> へ配信します。</p>
+          </div>
+        </div>
+
+        <div class="ai-strip">
+          <div>
+            <h3>AIエージェント・開発者向け仕様</h3>
+            <p>フォルダ規約、ラベル体系、4区分ステータス、SSOT カラーパレット、ビルド工程をまとめた機械可読 JSON 仕様を公開しています。</p>
+          </div>
+          <div class="format-bar" style="margin-bottom:0">
+            <a class="btn btn-primary" href="../../spec/paper-as-code-v0.1.json">JSON 仕様を開く</a>
+            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.1-ja.pdf">印刷用 PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="w ft-i">
+      <p class="ft-brand">PLATANON — Paper-as-Code 仕様 v0.1 <span>/ Published by ISS · CC BY 4.0</span></p>
+      <div class="ft-links">
+        <a href="../">トップ</a>
+        <a href="../editorial/">編集憲章</a>
+        <a href="../../spec/" lang="en">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
