@@ -198,75 +198,8 @@
           <p>Authors maintain a clean source folder. Reviews happen as tracked Issues and Pull Requests. A shared build pipeline checks every rule and compiles the reader editions automatically.</p>
         </div>
         <div class="diagram-frame">
-          <svg viewBox="0 0 1080 340" role="img" aria-label="Architecture diagram: Source Package flows through Issue and PR Review into the Shared Auto-Build Pipeline and outputs Human HTML, Print PDF, and Machine JSON.">
-            <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#193831"/>
-              </marker>
-            </defs>
-            <!-- Column 1: Source -->
-            <rect x="16" y="28" width="230" height="284" fill="#F3F2EC" stroke="#193831" stroke-width="1.5"/>
-            <rect x="16" y="28" width="230" height="36" fill="#193831"/>
-            <text x="131" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="2">1. PAPER SOURCE</text>
-            <rect x="34" y="82" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="131" y="106" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="14">manuscript.qmd (1 line/sent)</text>
-            <rect x="34" y="132" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="131" y="156" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="14">data/*.csv + figures/*.py</text>
-            <rect x="34" y="182" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="131" y="206" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="14">assets/* (Illustrations)</text>
-            <rect x="34" y="232" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="131" y="256" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="14">claims/sku.yaml + .bib</text>
-            <text x="131" y="296" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="13" letter-spacing="1">TEXT-FIRST &amp; VERSIONED</text>
-
-            <!-- Arrow 1 -->
-            <line x1="246" y1="170" x2="294" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr)"/>
-
-            <!-- Column 2: Review -->
-            <rect x="298" y="28" width="224" height="284" fill="#F3F2EC" stroke="#395E51" stroke-width="1.5"/>
-            <rect x="298" y="28" width="224" height="36" fill="#395E51"/>
-            <text x="410" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="2">2. OPEN REVIEW</text>
-            <rect x="316" y="86" width="188" height="58" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="410" y="110" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="14">GitHub Issues</text>
-            <text x="410" y="131" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="13">1 Critique = 1 Issue ID</text>
-            <rect x="316" y="160" width="188" height="58" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="410" y="184" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="14">Pull Request Diff</text>
-            <text x="410" y="205" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="13">Line-by-Line Revision Trace</text>
-            <rect x="316" y="234" width="188" height="44" fill="#EAF1EE" stroke="#193831"/>
-            <text x="410" y="261" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="13" letter-spacing="1">AI (A/B/C) + HUMAN RULING</text>
-
-            <!-- Arrow 2 -->
-            <line x1="522" y1="170" x2="570" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr)"/>
-
-            <!-- Column 3: Shared Build -->
-            <rect x="574" y="28" width="224" height="284" fill="#F3F2EC" stroke="#193831" stroke-width="1.5"/>
-            <rect x="574" y="28" width="224" height="36" fill="#193831"/>
-            <text x="686" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="2">3. SHARED CI BUILD</text>
-            <rect x="592" y="84" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="686" y="110" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="13.5">Build SVG Figures &amp; Tables</text>
-            <rect x="592" y="140" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="686" y="166" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="13.5">Palette &amp; Citation Audit</text>
-            <rect x="592" y="196" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="686" y="222" text-anchor="middle" fill="#182421" font-family="Newsreader, serif" font-size="13.5">Render HTML &amp; Print PDF</text>
-            <text x="686" y="274" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="13" letter-spacing="1">ZERO MANUAL COPY-PASTE</text>
-
-            <!-- Arrow 3 -->
-            <line x1="798" y1="170" x2="846" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr)"/>
-
-            <!-- Column 4: Outputs -->
-            <rect x="850" y="28" width="214" height="284" fill="#FFFFFF" stroke="#193831" stroke-width="1.8"/>
-            <rect x="850" y="28" width="214" height="36" fill="#182421"/>
-            <text x="957" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="2">4. PLATANON.ORG</text>
-            <rect x="868" y="86" width="178" height="50" fill="#EAF1EE" stroke="#193831"/>
-            <text x="957" y="109" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="13" font-weight="500">HUMAN HTML</text>
-            <text x="957" y="126" text-anchor="middle" fill="#556660" font-family="Newsreader, serif" font-size="13">Web article + Diff links</text>
-            <rect x="868" y="152" width="178" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
-            <text x="957" y="175" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="13" font-weight="500">PRINT PDF</text>
-            <text x="957" y="192" text-anchor="middle" fill="#556660" font-family="Newsreader, serif" font-size="13">Typeset A4 archival edition</text>
-            <rect x="868" y="218" width="178" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
-            <text x="957" y="241" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="13" font-weight="500">AI / MACHINE JSON</text>
-            <text x="957" y="258" text-anchor="middle" fill="#556660" font-family="Newsreader, serif" font-size="13">SKU + Validation Record</text>
-          </svg>
-          <p class="diagram-cap">Figure 1 — One unified repository feeds both human-friendly reading formats and machine-verifiable provenance.</p>
+          <img loading="lazy" src="../assets/brand/platanon-architecture-en.svg" alt="PLATANON Paper-as-Code Architecture v0.2 infographic: Git source, Frozen Envelope and 3-family AI audit with human adjudication, shared CI build, dual-native outputs, progressive tiers, and living counter-evidence loop" width="1200" height="675">
+          <p class="diagram-cap">Figure 1 — PLATANON Paper-as-Code Architecture v0.2: one unified repository feeds both human-friendly reading formats and machine-verifiable provenance, with post-publication counter-evidence looping back into living records.</p>
         </div>
       </div>
     </section>

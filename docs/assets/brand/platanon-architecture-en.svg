@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="arch-en-title arch-en-desc">
+  <title id="arch-en-title">PLATANON Paper-as-Code Architecture v0.2</title>
+  <desc id="arch-en-desc">Four-pillar modern infographic showing Paper-as-Code source, Frozen Envelope and 3-family adversarial AI audit with human adjudication, shared automated CI build, dual-native academic outputs, progressive validation tiers, and living counter-evidence feedback loop.</desc>
+  <defs>
+    <marker id="arw-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#193831"/>
+    </marker>
+    <marker id="arw-alert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B84A27"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="675" fill="#F3F2EC"/>
+  <rect x="20" y="20" width="1160" height="635" fill="none" stroke="#C3CEC7" stroke-width="1"/>
+
+  <!-- Top Editorial Header -->
+  <text x="48" y="60" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="3">PLATANON · PAPER-AS-CODE ARCHITECTURE</text>
+  <text x="1152" y="60" text-anchor="end" fill="#556660" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" letter-spacing="2">SPEC v0.2 · CHARTER v0.3</text>
+  <line x1="48" y1="76" x2="1152" y2="76" stroke="#193831" stroke-width="1.2"/>
+
+  <!-- PILLAR 1: SOURCE -->
+  <g transform="translate(48, 102)">
+    <rect width="244" height="392" fill="#FFFFFF" stroke="#C3CEC7" stroke-width="1"/>
+    <rect width="244" height="4" fill="#193831"/>
+    <text x="20" y="34" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.4">01 · GIT SOURCE</text>
+    <text x="20" y="58" fill="#182421" font-family="Cormorant Garamond, Georgia, serif" font-size="22">Text-First Package</text>
+
+    <!-- Items -->
+    <g transform="translate(20, 80)">
+      <rect width="204" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="22" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="13">manuscript.qmd</text>
+      <text x="14" y="40" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">1 sentence / line · clean diff</text>
+    </g>
+    <g transform="translate(20, 142)">
+      <rect width="204" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="22" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="11.8">data/*.csv + figures/*.py</text>
+      <text x="14" y="40" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Deterministic SVG &amp; tables</text>
+    </g>
+    <g transform="translate(20, 204)">
+      <rect width="204" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="22" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="13">claims/sku.yaml + .bib</text>
+      <text x="14" y="40" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Structured claims &amp; DOIs</text>
+    </g>
+    <g transform="translate(20, 266)">
+      <rect width="204" height="44" fill="#FFFFFF" stroke="#C3CEC7" stroke-dasharray="4 3"/>
+      <text x="14" y="20" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="13">assets/*</text>
+      <text x="14" y="36" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Embedded fine-art plates</text>
+    </g>
+
+    <!-- Bottom highlight -->
+    <rect x="20" y="328" width="204" height="44" fill="#EAF1EE" stroke="#193831"/>
+    <text x="122" y="347" text-anchor="middle" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.4">CLAIM-TO-CODE BINDING</text>
+    <text x="122" y="363" text-anchor="middle" fill="#395E51" font-family="Newsreader, Georgia, serif" font-size="11.5">Auto numeric regression gate</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="292" y1="298" x2="328" y2="298" stroke="#193831" stroke-width="1.6" marker-end="url(#arw-dark)"/>
+
+  <!-- PILLAR 2: SEAL & AUDIT -->
+  <g transform="translate(334, 102)">
+    <rect width="256" height="392" fill="#FFFFFF" stroke="#C3CEC7" stroke-width="1"/>
+    <rect width="256" height="4" fill="#395E51"/>
+    <text x="20" y="34" fill="#395E51" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.4">02 · SEAL &amp; AUDIT</text>
+    <text x="20" y="58" fill="#182421" font-family="Cormorant Garamond, Georgia, serif" font-size="22">Adversarial Validation</text>
+
+    <!-- Frozen Envelope -->
+    <rect x="20" y="80" width="216" height="44" fill="#EBE8DF" stroke="#193831"/>
+    <text x="128" y="99" text-anchor="middle" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.4">FROZEN ENVELOPE</text>
+    <text x="128" y="115" text-anchor="middle" fill="#556660" font-family="ui-monospace, Menlo, monospace" font-size="11">envelope.sha256 (Pre-Review)</text>
+
+    <!-- 3-Family Triangle -->
+    <rect x="20" y="140" width="102" height="54" fill="#F3F2EC" stroke="#395E51"/>
+    <text x="71" y="163" text-anchor="middle" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500">MODEL A</text>
+    <text x="71" y="181" text-anchor="middle" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Reproducibility</text>
+
+    <rect x="134" y="140" width="102" height="54" fill="#F3F2EC" stroke="#395E51"/>
+    <text x="185" y="163" text-anchor="middle" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500">MODEL B</text>
+    <text x="185" y="181" text-anchor="middle" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12">Refutation</text>
+
+    <line x1="71" y1="194" x2="108" y2="218" stroke="#395E51" stroke-width="1.2"/>
+    <line x1="185" y1="194" x2="148" y2="218" stroke="#395E51" stroke-width="1.2"/>
+
+    <rect x="44" y="218" width="168" height="46" fill="#EAF1EE" stroke="#193831"/>
+    <text x="128" y="238" text-anchor="middle" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500">AUDIT MODEL C</text>
+    <text x="128" y="255" text-anchor="middle" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="11.5">Blind-first 3rd family check</text>
+
+    <line x1="128" y1="264" x2="128" y2="282" stroke="#193831" stroke-width="1.4" marker-end="url(#arw-dark)"/>
+
+    <!-- Named Human Adjudication -->
+    <rect x="20" y="286" width="216" height="46" fill="#193831"/>
+    <text x="128" y="306" text-anchor="middle" fill="#F3F2EC" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.2">HUMAN ADJUDICATION</text>
+    <text x="128" y="323" text-anchor="middle" fill="#C3CEC7" font-family="Newsreader, Georgia, serif" font-size="11.5">Named ruling against sources</text>
+
+    <text x="128" y="362" text-anchor="middle" fill="#556660" font-family="ui-monospace, Menlo, monospace" font-size="11.5">1 Critique = 1 Issue · PR Diff</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="590" y1="298" x2="626" y2="298" stroke="#193831" stroke-width="1.6" marker-end="url(#arw-dark)"/>
+
+  <!-- PILLAR 3: SHARED CI -->
+  <g transform="translate(632, 102)">
+    <rect width="236" height="392" fill="#FFFFFF" stroke="#C3CEC7" stroke-width="1"/>
+    <rect width="236" height="4" fill="#193831"/>
+    <text x="20" y="34" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.4">03 · SHARED CI</text>
+    <text x="20" y="58" fill="#182421" font-family="Cormorant Garamond, Georgia, serif" font-size="22">Automated Pipeline</text>
+
+    <g transform="translate(20, 84)">
+      <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="24" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.4">STAGE 1 · COMPUTE</text>
+      <text x="14" y="44" fill="#182421" font-family="Newsreader, Georgia, serif" font-size="13">Build SVG, tables &amp; metrics</text>
+    </g>
+    <g transform="translate(20, 158)">
+      <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="24" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.4">STAGE 2 · AUDIT</text>
+      <text x="14" y="44" fill="#182421" font-family="Newsreader, Georgia, serif" font-size="12">Numeric, SSOT &amp; citation check</text>
+    </g>
+    <g transform="translate(20, 232)">
+      <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="24" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.4">STAGE 3 · DIFF CLASS</text>
+      <text x="14" y="44" fill="#182421" font-family="Newsreader, Georgia, serif" font-size="13">Auto-tag v1.1 vs v2.0 SKU diff</text>
+    </g>
+    <g transform="translate(20, 306)">
+      <rect width="196" height="58" fill="#EAF1EE" stroke="#193831"/>
+      <text x="14" y="24" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.4">STAGE 4 · RENDER</text>
+      <text x="14" y="44" fill="#182421" font-family="Newsreader, Georgia, serif" font-size="13">Compile HTML, PDF &amp; JSON</text>
+    </g>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="868" y1="298" x2="904" y2="298" stroke="#193831" stroke-width="1.6" marker-end="url(#arw-dark)"/>
+
+  <!-- PILLAR 4: OUTPUTS -->
+  <g transform="translate(910, 102)">
+    <rect width="242" height="392" fill="#FFFFFF" stroke="#193831" stroke-width="1.5"/>
+    <rect width="242" height="4" fill="#182421"/>
+    <text x="20" y="34" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.4">04 · PLATANON.ORG</text>
+    <text x="20" y="58" fill="#182421" font-family="Cormorant Garamond, Georgia, serif" font-size="22">Dual-Native Output</text>
+
+    <g transform="translate(20, 84)">
+      <rect width="202" height="68" fill="#193831"/>
+      <text x="16" y="28" fill="#F3F2EC" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.8">HUMAN HTML + PDF</text>
+      <text x="16" y="50" fill="#C3CEC7" font-family="Newsreader, Georgia, serif" font-size="12.5">Highwire Scholar · A4 archival</text>
+    </g>
+    <g transform="translate(20, 168)">
+      <rect width="202" height="64" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="16" y="26" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.4">AI / MACHINE JSON</text>
+      <text x="16" y="48" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="12.5">W3C PROV · SKU · SHA-256</text>
+    </g>
+    <g transform="translate(20, 248)">
+      <rect width="202" height="64" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="16" y="26" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.4">ACADEMIC INTEROP</text>
+      <text x="14" y="48" fill="#556660" font-family="Newsreader, Georgia, serif" font-size="11.5">DOI · ORCID · CRediT · RO-Crate</text>
+    </g>
+    <g transform="translate(20, 328)">
+      <rect width="202" height="44" fill="#FBF0EC" stroke="#B84A27"/>
+      <text x="101" y="27" text-anchor="middle" fill="#B84A27" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">CORRECTION PROPAGATION</text>
+    </g>
+  </g>
+
+  <!-- Bottom Living Feedback Loop -->
+  <path d="M 1031 494 L 1031 536 L 462 536 L 462 498" fill="none" stroke="#B84A27" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arw-alert)"/>
+  <rect x="556" y="522" width="416" height="26" fill="#F3F2EC"/>
+  <text x="764" y="539" text-anchor="middle" fill="#B84A27" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.6">LIVING COUNTER-EVIDENCE &amp; CHALLENGE CREDITS</text>
+
+  <!-- Progressive Validation Footer Strip -->
+  <line x1="48" y1="572" x2="1152" y2="572" stroke="#C3CEC7" stroke-width="1"/>
+  <text x="48" y="606" fill="#556660" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="2">PROGRESSIVE TIERS</text>
+
+  <g transform="translate(238, 586)">
+    <rect width="205" height="34" fill="#FFFFFF" stroke="#C3CEC7"/>
+    <text x="102" y="22" text-anchor="middle" fill="#556660" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12">4 · Working Paper</text>
+  </g>
+  <text x="456" y="608" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="14">→</text>
+  <g transform="translate(470, 586)">
+    <rect width="205" height="34" fill="#EBE8DF" stroke="#556660"/>
+    <text x="102" y="22" text-anchor="middle" fill="#182421" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12">3 · AI-Reviewed (Labeled)</text>
+  </g>
+  <text x="688" y="608" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="14">→</text>
+  <g transform="translate(702, 586)">
+    <rect width="212" height="34" fill="#EAF1EE" stroke="#395E51"/>
+    <text x="106" y="22" text-anchor="middle" fill="#193831" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500">2 · Human–AI Validated</text>
+  </g>
+  <text x="927" y="608" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="14">→</text>
+  <g transform="translate(940, 586)">
+    <rect width="212" height="34" fill="#193831"/>
+    <text x="106" y="22" text-anchor="middle" fill="#F3F2EC" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500">1 · Peer-Reviewed</text>
+  </g>
+</svg>

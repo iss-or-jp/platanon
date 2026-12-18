@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="arch-ja-title arch-ja-desc">
+  <title id="arch-ja-title">PLATANON Paper-as-Code アーキテクチャ v0.2</title>
+  <desc id="arch-ja-desc">Git論文ソース、事前ハッシュ封印と3系列反証AI監査＋記名人間裁定、共有自動ビルド、人間向けHTML/PDFとAI向けJSON出力、4段階昇格と公開後の反証還流ループを示すインフォグラフィック。</desc>
+  <defs>
+    <marker id="arw-dark-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#193831"/>
+    </marker>
+    <marker id="arw-alert-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B84A27"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="675" fill="#F3F2EC"/>
+  <rect x="20" y="20" width="1160" height="635" fill="none" stroke="#C3CEC7" stroke-width="1"/>
+
+  <!-- Top Editorial Header -->
+  <text x="48" y="60" fill="#193831" font-family="Jost, Hiragino Sans, sans-serif" font-size="13" font-weight="500" letter-spacing="2.4">PLATANON · PAPER-AS-CODE アーキテクチャ</text>
+  <text x="1152" y="60" text-anchor="end" fill="#556660" font-family="Jost, sans-serif" font-size="12" letter-spacing="2">SPEC v0.2 · CHARTER v0.3</text>
+  <line x1="48" y1="76" x2="1152" y2="76" stroke="#193831" stroke-width="1.2"/>
+
+  <!-- PILLAR 1: SOURCE -->
+  <g transform="translate(48, 102)">
+    <rect width="244" height="392" fill="#FFFFFF" stroke="#C3CEC7" stroke-width="1"/>
+    <rect width="244" height="4" fill="#193831"/>
+    <text x="20" y="34" fill="#193831" font-family="Jost, sans-serif" font-size="12" font-weight="500" letter-spacing="2">01 · GIT ソース</text>
+    <text x="20" y="58" fill="#182421" font-family="Shippori Mincho, Hiragino Mincho ProN, serif" font-size="19">テキスト中心の論文正本</text>
+
+    <g transform="translate(20, 80)">
+      <rect width="204" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="22" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="13">manuscript.qmd</text>
+      <text x="14" y="40" fill="#556660" font-family="Shippori Mincho, serif" font-size="11.5">1文1行・行単位で差分追跡</text>
+    </g>
+    <g transform="translate(20, 142)">
+      <rect width="204" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="22" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="11.8">data/*.csv + figures/*.py</text>
+      <text x="14" y="40" fill="#556660" font-family="Shippori Mincho, serif" font-size="11.5">データから図(SVG)・表を自動生成</text>
+    </g>
+    <g transform="translate(20, 204)">
+      <rect width="204" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="22" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="13">claims/sku.yaml + .bib</text>
+      <text x="14" y="40" fill="#556660" font-family="Shippori Mincho, serif" font-size="11.5">構造化主張（SKU）とDOI文献</text>
+    </g>
+    <g transform="translate(20, 266)">
+      <rect width="204" height="44" fill="#FFFFFF" stroke="#C3CEC7" stroke-dasharray="4 3"/>
+      <text x="14" y="20" fill="#182421" font-family="ui-monospace, Menlo, monospace" font-size="13">assets/*</text>
+      <text x="14" y="36" fill="#556660" font-family="Shippori Mincho, serif" font-size="11.5">はめ込み用イラスト・写真</text>
+    </g>
+
+    <rect x="20" y="328" width="204" height="44" fill="#EAF1EE" stroke="#193831"/>
+    <text x="122" y="347" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">CLAIM-TO-CODE 自動結合</text>
+    <text x="122" y="363" text-anchor="middle" fill="#395E51" font-family="Shippori Mincho, serif" font-size="11">数値不一致でビルド自動停止</text>
+  </g>
+
+  <line x1="292" y1="298" x2="328" y2="298" stroke="#193831" stroke-width="1.6" marker-end="url(#arw-dark-ja)"/>
+
+  <!-- PILLAR 2: SEAL & AUDIT -->
+  <g transform="translate(334, 102)">
+    <rect width="256" height="392" fill="#FFFFFF" stroke="#C3CEC7" stroke-width="1"/>
+    <rect width="256" height="4" fill="#395E51"/>
+    <text x="20" y="34" fill="#395E51" font-family="Jost, sans-serif" font-size="12" font-weight="500" letter-spacing="2">02 · 封印と検証</text>
+    <text x="20" y="58" fill="#182421" font-family="Shippori Mincho, Hiragino Mincho ProN, serif" font-size="19">3系列反証監査と裁定</text>
+
+    <rect x="20" y="80" width="216" height="44" fill="#EBE8DF" stroke="#193831"/>
+    <text x="128" y="99" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">検証前のハッシュ封印</text>
+    <text x="128" y="115" text-anchor="middle" fill="#556660" font-family="ui-monospace, Menlo, monospace" font-size="11">envelope.sha256（事前固定）</text>
+
+    <rect x="20" y="140" width="102" height="54" fill="#F3F2EC" stroke="#395E51"/>
+    <text x="71" y="163" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="12" font-weight="500">MODEL A</text>
+    <text x="71" y="181" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="11.5">方法・再現性</text>
+
+    <rect x="134" y="140" width="102" height="54" fill="#F3F2EC" stroke="#395E51"/>
+    <text x="185" y="163" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="12" font-weight="500">MODEL B</text>
+    <text x="185" y="181" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="11.5">反証・代替仮説</text>
+
+    <line x1="71" y1="194" x2="108" y2="218" stroke="#395E51" stroke-width="1.2"/>
+    <line x1="185" y1="194" x2="148" y2="218" stroke="#395E51" stroke-width="1.2"/>
+
+    <rect x="44" y="218" width="168" height="46" fill="#EAF1EE" stroke="#193831"/>
+    <text x="128" y="238" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="12" font-weight="500">監査 MODEL C</text>
+    <text x="128" y="255" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="11">第3系列による独立監査</text>
+
+    <line x1="128" y1="264" x2="128" y2="282" stroke="#193831" stroke-width="1.4" marker-end="url(#arw-dark-ja)"/>
+
+    <rect x="20" y="286" width="216" height="46" fill="#193831"/>
+    <text x="128" y="306" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="12" font-weight="500" letter-spacing="1.2">記名人間による裁定</text>
+    <text x="128" y="323" text-anchor="middle" fill="#C3CEC7" font-family="Shippori Mincho, serif" font-size="11">一次資料で採否・理由を記録</text>
+
+    <text x="128" y="362" text-anchor="middle" fill="#556660" font-family="ui-monospace, Menlo, monospace" font-size="11.5">1指摘 = 1 Issue · PR 行差分</text>
+  </g>
+
+  <line x1="590" y1="298" x2="626" y2="298" stroke="#193831" stroke-width="1.6" marker-end="url(#arw-dark-ja)"/>
+
+  <!-- PILLAR 3: SHARED CI -->
+  <g transform="translate(632, 102)">
+    <rect width="236" height="392" fill="#FFFFFF" stroke="#C3CEC7" stroke-width="1"/>
+    <rect width="236" height="4" fill="#193831"/>
+    <text x="20" y="34" fill="#193831" font-family="Jost, sans-serif" font-size="12" font-weight="500" letter-spacing="2">03 · 共有自動ビルド</text>
+    <text x="20" y="58" fill="#182421" font-family="Shippori Mincho, Hiragino Mincho ProN, serif" font-size="19">一貫した品質ゲート</text>
+
+    <g transform="translate(20, 84)">
+      <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="24" fill="#193831" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">STAGE 1 · 図表生成</text>
+      <text x="14" y="44" fill="#182421" font-family="Shippori Mincho, serif" font-size="12.5">SVG図・表・metrics出力</text>
+    </g>
+    <g transform="translate(20, 158)">
+      <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="24" fill="#193831" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">STAGE 2 · 自動監査</text>
+      <text x="14" y="44" fill="#182421" font-family="Shippori Mincho, serif" font-size="12.5">数値一致・配色SSOT・書誌</text>
+    </g>
+    <g transform="translate(20, 232)">
+      <rect width="196" height="58" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="14" y="24" fill="#193831" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">STAGE 3 · 差分判定</text>
+      <text x="14" y="44" fill="#182421" font-family="Shippori Mincho, serif" font-size="12.5">SKU差分で v1.1 / v2.0 判定</text>
+    </g>
+    <g transform="translate(20, 306)">
+      <rect width="196" height="58" fill="#EAF1EE" stroke="#193831"/>
+      <text x="14" y="24" fill="#193831" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">STAGE 4 · 自動組版</text>
+      <text x="14" y="44" fill="#182421" font-family="Shippori Mincho, serif" font-size="12.5">HTML・PDF・JSON 一括出力</text>
+    </g>
+  </g>
+
+  <line x1="868" y1="298" x2="904" y2="298" stroke="#193831" stroke-width="1.6" marker-end="url(#arw-dark-ja)"/>
+
+  <!-- PILLAR 4: OUTPUTS -->
+  <g transform="translate(910, 102)">
+    <rect width="242" height="392" fill="#FFFFFF" stroke="#193831" stroke-width="1.5"/>
+    <rect width="242" height="4" fill="#182421"/>
+    <text x="20" y="34" fill="#182421" font-family="Jost, sans-serif" font-size="12" font-weight="500" letter-spacing="2">04 · PLATANON.ORG</text>
+    <text x="20" y="58" fill="#182421" font-family="Shippori Mincho, Hiragino Mincho ProN, serif" font-size="19">人間 × 機械の同時公開</text>
+
+    <g transform="translate(20, 84)">
+      <rect width="202" height="68" fill="#193831"/>
+      <text x="16" y="28" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="12" font-weight="500" letter-spacing="1.4">人間向け HTML ＋ PDF</text>
+      <text x="16" y="50" fill="#C3CEC7" font-family="Shippori Mincho, serif" font-size="12">Scholar対応・A4保存版組版</text>
+    </g>
+    <g transform="translate(20, 168)">
+      <rect width="202" height="64" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="16" y="26" fill="#182421" font-family="Jost, sans-serif" font-size="12" font-weight="500" letter-spacing="1.2">AI・機械可読 JSON</text>
+      <text x="16" y="48" fill="#556660" font-family="Shippori Mincho, serif" font-size="12">W3C PROV · SKU · SHA-256</text>
+    </g>
+    <g transform="translate(20, 248)">
+      <rect width="202" height="64" fill="#F3F2EC" stroke="#C3CEC7"/>
+      <text x="16" y="26" fill="#182421" font-family="Jost, sans-serif" font-size="12" font-weight="500" letter-spacing="1.2">既存学術インフラ互換</text>
+      <text x="14" y="48" fill="#556660" font-family="Shippori Mincho, serif" font-size="11">DOI · ORCID · CRediT · RO-Crate</text>
+    </g>
+    <g transform="translate(20, 328)">
+      <rect width="202" height="44" fill="#FBF0EC" stroke="#B84A27"/>
+      <text x="101" y="27" text-anchor="middle" fill="#B84A27" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1">訂正・撤回の知識グラフ伝播</text>
+    </g>
+  </g>
+
+  <!-- Bottom Living Feedback Loop -->
+  <path d="M 1031 494 L 1031 536 L 462 536 L 462 498" fill="none" stroke="#B84A27" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arw-alert-ja)"/>
+  <rect x="576" y="522" width="376" height="26" fill="#F3F2EC"/>
+  <text x="764" y="539" text-anchor="middle" fill="#B84A27" font-family="Jost, Hiragino Sans, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">公開後の追試・反証を永続IDで還流（反証クレジット）</text>
+
+  <!-- Progressive Validation Footer Strip -->
+  <line x1="48" y1="572" x2="1152" y2="572" stroke="#C3CEC7" stroke-width="1"/>
+  <text x="48" y="606" fill="#556660" font-family="Jost, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.5">4段階の昇格ステータス</text>
+
+  <g transform="translate(238, 586)">
+    <rect width="205" height="34" fill="#FFFFFF" stroke="#C3CEC7"/>
+    <text x="102" y="22" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="12">4 · Working Paper</text>
+  </g>
+  <text x="456" y="608" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="14">→</text>
+  <g transform="translate(470, 586)">
+    <rect width="205" height="34" fill="#EBE8DF" stroke="#556660"/>
+    <text x="102" y="22" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="12">3 · AI-Reviewed（明示）</text>
+  </g>
+  <text x="688" y="608" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="14">→</text>
+  <g transform="translate(702, 586)">
+    <rect width="212" height="34" fill="#EAF1EE" stroke="#395E51"/>
+    <text x="106" y="22" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="12" font-weight="500">2 · Human–AI Validated</text>
+  </g>
+  <text x="927" y="608" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="14">→</text>
+  <g transform="translate(940, 586)">
+    <rect width="212" height="34" fill="#193831"/>
+    <text x="106" y="22" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="12" font-weight="500">1 · Peer-Reviewed</text>
+  </g>
+</svg>

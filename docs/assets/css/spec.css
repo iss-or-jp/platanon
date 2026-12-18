@@ -277,7 +277,8 @@ code {
   border: 1px solid var(--line);
   padding: clamp(20px, 3vw, 36px);
 }
-.diagram-frame svg {
+.diagram-frame svg,
+.diagram-frame img {
   display: block;
   width: 100%;
   height: auto;

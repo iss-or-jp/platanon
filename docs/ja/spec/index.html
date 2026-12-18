@@ -208,72 +208,8 @@
           <p>著者は決まったフォルダに本文・データ・図のコード・挿絵を置きます。レビューは Issue と差分（PR）で可視化され、共有の自動ビルドが検査から公開版生成までを一貫して行います。</p>
         </div>
         <div class="diagram-frame">
-          <svg viewBox="0 0 1080 340" role="img" aria-label="全体構成図：論文ソースからオープンレビュー、共有自動ビルドを経て、platanon.org の人間向けHTML・印刷PDF・AI向けJSONが出力される流れ。">
-            <defs>
-              <marker id="arr-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#193831"/>
-              </marker>
-            </defs>
-            <!-- Column 1 -->
-            <rect x="16" y="28" width="230" height="284" fill="#F3F2EC" stroke="#193831" stroke-width="1.5"/>
-            <rect x="16" y="28" width="230" height="36" fill="#193831"/>
-            <text x="131" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">1. 論文ソース</text>
-            <rect x="34" y="82" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="131" y="106" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">manuscript.qmd（1文1行）</text>
-            <rect x="34" y="132" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="131" y="156" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">データ（CSV）＋図表コード</text>
-            <rect x="34" y="182" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="131" y="206" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">assets/（はめ込み挿絵）</text>
-            <rect x="34" y="232" width="194" height="38" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="131" y="256" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">構造化主張 SKU ＋ 文献</text>
-            <text x="131" y="296" text-anchor="middle" fill="#556660" font-family="Jost, sans-serif" font-size="13">すべて履歴管理</text>
-
-            <line x1="246" y1="170" x2="294" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr-ja)"/>
-
-            <!-- Column 2 -->
-            <rect x="298" y="28" width="224" height="284" fill="#F3F2EC" stroke="#395E51" stroke-width="1.5"/>
-            <rect x="298" y="28" width="224" height="36" fill="#395E51"/>
-            <text x="410" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">2. オープン検証</text>
-            <rect x="316" y="86" width="188" height="58" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="410" y="110" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13.5">GitHub Issue</text>
-            <text x="410" y="131" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">1つの指摘 ＝ 1つの番号</text>
-            <rect x="316" y="160" width="188" height="58" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="410" y="184" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13.5">Pull Request 差分</text>
-            <text x="410" y="205" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">1行単位で修正前後を可視化</text>
-            <rect x="316" y="234" width="188" height="44" fill="#EAF1EE" stroke="#193831"/>
-            <text x="410" y="261" text-anchor="middle" fill="#193831" font-family="Shippori Mincho, serif" font-size="13">複数AI監査 ＋ 人間裁定</text>
-
-            <line x1="522" y1="170" x2="570" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr-ja)"/>
-
-            <!-- Column 3 -->
-            <rect x="574" y="28" width="224" height="284" fill="#F3F2EC" stroke="#193831" stroke-width="1.5"/>
-            <rect x="574" y="28" width="224" height="36" fill="#193831"/>
-            <text x="686" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">3. 共有自動ビルド</text>
-            <rect x="592" y="84" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="686" y="110" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">データから図(SVG)・表を生成</text>
-            <rect x="592" y="140" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="686" y="166" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">配色SSOT・書誌を自動監査</text>
-            <rect x="592" y="196" width="188" height="42" fill="#FFFFFF" stroke="#C3CEC7"/>
-            <text x="686" y="222" text-anchor="middle" fill="#182421" font-family="Shippori Mincho, serif" font-size="13">HTML と印刷用 PDF を生成</text>
-            <text x="686" y="274" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">手作業コピペをゼロに</text>
-
-            <line x1="798" y1="170" x2="846" y2="170" stroke="#193831" stroke-width="1.8" marker-end="url(#arr-ja)"/>
-
-            <!-- Column 4 -->
-            <rect x="850" y="28" width="214" height="284" fill="#FFFFFF" stroke="#193831" stroke-width="1.8"/>
-            <rect x="850" y="28" width="214" height="36" fill="#182421"/>
-            <text x="957" y="51" text-anchor="middle" fill="#F3F2EC" font-family="Jost, sans-serif" font-size="13" letter-spacing="1.5">4. PLATANON.ORG</text>
-            <rect x="868" y="86" width="178" height="50" fill="#EAF1EE" stroke="#193831"/>
-            <text x="957" y="109" text-anchor="middle" fill="#193831" font-family="Jost, sans-serif" font-size="13" font-weight="500">人間向け HTML</text>
-            <text x="957" y="126" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">Web論文 ＋ 差分リンク</text>
-            <rect x="868" y="152" width="178" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
-            <text x="957" y="175" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="13" font-weight="500">印刷・保存用 PDF</text>
-            <text x="957" y="192" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">組版済み A4 論文</text>
-            <rect x="868" y="218" width="178" height="50" fill="#F3F2EC" stroke="#C3CEC7"/>
-            <text x="957" y="241" text-anchor="middle" fill="#182421" font-family="Jost, sans-serif" font-size="13" font-weight="500">AI・機械可読 JSON</text>
-            <text x="957" y="258" text-anchor="middle" fill="#556660" font-family="Shippori Mincho, serif" font-size="13">SKU ＋ 検証履歴</text>
-          </svg>
-          <p class="diagram-cap">図1 — ひとつの論文リポジトリから、人間向けの美しい読み物と、AI・第三者が検証できる記録を同時に生み出します。</p>
+          <img loading="lazy" src="../../assets/brand/platanon-architecture-ja.svg" alt="PLATANON Paper-as-Code アーキテクチャ v0.2 インフォグラフィック：Git論文ソース、事前ハッシュ封印と3系列反証AI監査＋記名人間裁定、共有自動ビルド、人間向けHTML/PDF・AI向けJSON、4段階昇格、反証還流ループ" width="1200" height="675">
+          <p class="diagram-cap">図1 — PLATANON Paper-as-Code アーキテクチャ v0.2：ひとつの論文リポジトリから人間向け HTML・PDF と機械可読記録を同時生成し、公開後の追試・反証が永続IDで還流する全体像。</p>
         </div>
       </div>
     </section>
