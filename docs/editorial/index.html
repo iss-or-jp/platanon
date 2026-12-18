@@ -21,7 +21,10 @@
         <img src="../assets/brand/wordmark.svg" alt="PLATANON" width="142" height="30">
       </a>
       <p class="hd-sub">EDITORIAL CHARTER &amp; POLICIES</p>
-      <a class="hd-link" href="../">Back to Teaser</a>
+      <nav class="hd-nav" aria-label="Header Navigation">
+        <a class="hd-lang" href="../ja/editorial/" lang="ja">JP</a>
+        <a class="hd-link" href="../">Back to Teaser</a>
+      </nav>
     </div>
   </header>
 
@@ -29,7 +32,7 @@
     <section class="hero">
       <div class="w hero-i">
         <img class="hero-emblem" src="../assets/brand/emblem-black.svg" alt="PLATANON emblem" width="180" height="120">
-        <p class="kicker">CHARTER v0.2 · PROTOCOL v0.1 · UPDATED 2026-12-18 (PRE-LAUNCH)</p>
+        <p class="kicker">CHARTER v0.3 · PROTOCOL v0.1 · UPDATED 2026-12-18 (PRE-LAUNCH)</p>
         <h1>Editorial Charter &amp; Policies</h1>
         <p class="lead">PLATANON is an independent, Diamond Open Access journal devoted to scientific methodology, reproducibility, and transparent Human–AI collaborative validation. This charter defines how claims are verified, labeled, licensed, revised, and corrected.</p>
         <nav class="toc" aria-label="Policy Sections">
@@ -76,35 +79,44 @@
         <!-- II. Verification Tiers -->
         <section id="tiers" class="sec">
           <p class="sec-num">ARTICLE II</p>
-          <h2>Publication Status &amp; Verification Tiers</h2>
-          <p>Every article prominently displays its document type, semantic version, verification scope, and whether independent human peer review has been completed. PLATANON strictly separates three publication tiers so readers are never misled:</p>
+          <h2>Publication Status &amp; Four Verification Tiers</h2>
+          <p>Every article prominently displays its document type, semantic version, verification tier, and whether independent human peer review has been completed. PLATANON permits <strong>AI-only review (<code>AI-Reviewed</code>)</strong> as a distinct, openly audited tier, while strictly separating all four mutually exclusive tiers so readers are never misled:</p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Status Tier</th>
                   <th>Minimum Requirements</th>
-                  <th>Reader Guarantee</th>
+                  <th>Reader Guarantee &amp; Boundary</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Peer-Reviewed</strong></td>
-                  <td>Evaluation by at least two independent human domain reviewers plus a conflict-free editorial decision.</td>
-                  <td>Full external human peer review alongside open verification records.</td>
+                  <td><strong>1. Peer-Reviewed</strong></td>
+                  <td>Evaluation by at least two independent human domain reviewers plus a conflict-free editorial decision (optionally paired with open AI validation records).</td>
+                  <td>Full external human peer review meeting international scholarly standards.</td>
                 </tr>
                 <tr>
-                  <td><strong>Open Validated</strong></td>
-                  <td>Completion of the PLATANON Human–AI Collaborative Validation Protocol, reproducible code/source checks, and published validation report.</td>
-                  <td>Transparent multi-model audit and named human adjudication; explicitly distinguished from independent human peer review.</td>
+                  <td><strong>2. Human–AI Validated</strong></td>
+                  <td>Mechanical checks and multi-model AI review/audit (Stages 0–3), plus <strong>named human adjudication against primary sources (Stage 4)</strong> and author revision (Stage 5).</td>
+                  <td>Verified by a named human editor against primary sources; explicitly distinguished from independent external human peer review.</td>
                 </tr>
                 <tr>
-                  <td><strong>Working Paper / Method Note</strong></td>
+                  <td><strong>3. AI-Reviewed</strong><br><span class="muted">(AI-Only Review)</span></td>
+                  <td>Frozen plan (Stage 0), mechanical checks (Stage 1), independent reviews by distinct model families A &amp; B (Stage 2), third-family audit C (Stage 3), and full publication of all prompts, model versions, SHA-256 hashes, and raw outputs (including unfavorable, empty, or failed runs).</td>
+                  <td>Permanently badged <strong>“AI-Reviewed Only — No Human Peer Review”</strong>. Single-model approval is prohibited; fewer than three families must be labeled <em>AI-Reviewed (Partial Trial)</em>. Not to be used alone as a direct basis for clinical, medical, or policy decisions.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Working Paper / Method Note</strong></td>
                   <td>Publicly archived draft or methodological specification with explicit scope, assumptions, and unverified boundaries marked.</td>
-                  <td>Early open record inviting external critique and replication prior to formal validation.</td>
+                  <td>Early open record inviting external critique, replication, and subsequent formal validation.</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div class="callout">
+            <p class="callout-title">Progressive Validation &amp; Mandatory Safeguards for AI-Reviewed</p>
+            <p>Articles may progress upward—<code>Working Paper</code> → <code>AI-Reviewed</code> → <code>Human–AI Validated</code> → <code>Peer-Reviewed</code>—as additional verification layers are completed, preserving every prior record without overwriting history. Conversely, serious post-publication refutations trigger a formal <code>EXPRESSION OF CONCERN</code> or <code>RETRACTED</code> notice. Under <code>AI-Reviewed</code>, AI review is strictly an open critical audit, never a substitute for human peer review or a proof of truth; full scientific and ethical accountability remains with named human authors.</p>
           </div>
         </section>
 
@@ -112,12 +124,12 @@
         <section id="ai-governance" class="sec">
           <p class="sec-num">ARTICLE III</p>
           <h2>AI Governance &amp; Red Lines</h2>
-          <p>Scientific credibility does not rest on the absence of artificial intelligence; it rests on <strong>how rigorously a claim has been tested using the best available tools and primary evidence</strong>. PLATANON encourages the disciplined use of AI in statistical checking, code execution, citation verification, and counter-argument generation, subject to four absolute prohibitions:</p>
+          <p>Scientific credibility does not rest on the absence of artificial intelligence; it rests on <strong>how rigorously a claim has been tested using the best available tools and primary evidence</strong>. PLATANON encourages disciplined AI use in checking, code execution, citation verification, and counter-argument generation—and explicitly permits transparent <code>AI-Reviewed</code> evaluation under Article II—subject to four absolute prohibitions:</p>
           <ul class="rule-list">
-            <li><strong>No undisclosed AI use</strong> — Every stage in which AI was used (drafting, analysis, verification) must be disclosed together with the human-verified scope.</li>
-            <li><strong>No unverified AI output (Verification Debt)</strong> — Publishing AI-generated text, citations, or calculations without primary-source human verification is strictly forbidden.</li>
-            <li><strong>No truth by AI consensus (Epistemic Autophagy)</strong> — Agreement among multiple AI models is never treated as proof; models do not vote on scientific validity.</li>
-            <li><strong>No delegation of accountability</strong> — Final scientific, methodological, and ethical responsibility always rests with named human authors and editors.</li>
+            <li><strong>No undisclosed AI use</strong> — Every stage in which AI was used (drafting, analysis, or review) must be disclosed together with the exact scope verified by humans.</li>
+            <li><strong>No unverified AI-generated manuscript claims (Verification Debt)</strong> — Authors may not submit AI-generated prose, fabricated citations, or unverified calculations as established fact without human primary-source verification.</li>
+            <li><strong>No truth by AI consensus (Epistemic Autophagy)</strong> — Agreement among multiple AI models is never treated as proof of truth or as equivalent to human peer review; <code>AI-Reviewed</code> records expose critiques and failure modes rather than voting on validity.</li>
+            <li><strong>No delegation of accountability</strong> — Across all four tiers—including <code>AI-Reviewed</code>—final scientific, methodological, and ethical accountability always rests with named human authors and editors.</li>
           </ul>
         </section>
 
@@ -181,7 +193,7 @@
             <li><strong>Independent Verification</strong> — Third parties can inspect the cited primary sources directly to judge the validity of both AI critiques and human rulings.</li>
             <li><strong>Re-execution</strong> — Where model versions, parameters, and inputs are accessible, others can re-run the protocol to measure stability (without claiming identical verbatim generation).</li>
           </ol>
-          <p class="fine-note">When fewer than three distinct model families are available during early launch trials, the record is explicitly labeled <em>Partial Trial</em> with omitted stages and reasons disclosed. Prompts and manuscripts are isolated as data to prevent prompt-injection or rhetorical manipulation.</p>
+          <p class="fine-note"><strong>Mapping stages to publication tiers:</strong> Completing Stages 0–3 with full public records qualifies an article for <code>AI-Reviewed</code> (explicitly labeled <em>No Human Peer Review</em>). Completing Stage 4 (Named Human Adjudication) and Stage 5 qualifies it for <code>Human–AI Validated</code>. Completing independent review by two or more human domain experts with a conflict-free editorial decision qualifies it for <code>Peer-Reviewed</code>. When fewer than three distinct model families are available during launch trials, the record is labeled <em>Partial Trial</em> with omitted stages and reasons disclosed. Manuscripts are isolated as data to prevent prompt-injection or rhetorical manipulation.</p>
         </section>
 
         <!-- V. Research Ethics, COI & Solo-Launch Governance -->
@@ -289,6 +301,11 @@
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <td><code>v0.3</code></td>
+                  <td>2026-12-18</td>
+                  <td>Formally introduced the four mutually exclusive verification tiers (<code>Peer-Reviewed</code>, <code>Human–AI Validated</code>, <code>AI-Reviewed</code>, and <code>Working Paper / Method Note</code>), mandatory safeguards and non-equivalence labeling for AI-only review, progressive validation rules, and exact mapping to the seven-stage protocol.</td>
+                </tr>
                 <tr>
                   <td><code>v0.2</code></td>
                   <td>2026-12-18</td>

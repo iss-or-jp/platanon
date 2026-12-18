@@ -76,8 +76,20 @@ code {
   letter-spacing: .26em;
   color: var(--mute);
 }
-.hd-link {
+.hd-nav {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.hd-lang {
+  font: 400 12px/1 var(--label);
+  letter-spacing: .2em;
+  text-decoration: none;
+  color: var(--mute);
+}
+.hd-lang:hover { color: var(--accent); }
+.hd-link {
   font: 400 12px/1 var(--label);
   letter-spacing: .2em;
   text-transform: uppercase;

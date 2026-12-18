@@ -75,8 +75,20 @@ a { color: inherit; }
   letter-spacing: .28em;
   opacity: .9;
 }
-.hd-link {
+.hd-nav {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.hd-lang {
+  font: 400 12px/1 var(--label);
+  letter-spacing: .2em;
+  text-decoration: none;
+  opacity: .78;
+}
+.hd-lang:hover { opacity: 1; }
+.hd-link {
   font: 400 12px/1 var(--label);
   letter-spacing: .22em;
   text-transform: uppercase;
