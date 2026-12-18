@@ -1,0 +1,35 @@
+{
+  "protocol": "musubi-relay-0.2",
+  "operation": "simulate",
+  "inputs": [
+    {
+      "sku": "DEMO-A#s1",
+      "revision": 2
+    },
+    {
+      "sku": "DEMO-B#s1",
+      "revision": 1
+    }
+  ],
+  "assumptions": [
+    "linear",
+    "no_interaction",
+    "transportable",
+    "no_unmeasured_confounding",
+    "compatible_interventions",
+    "independent_samples"
+  ],
+  "amount": 1,
+  "seed": 42,
+  "draws": 20000,
+  "covariance": [
+    [
+      0.01,
+      0
+    ],
+    [
+      0,
+      0.01
+    ]
+  ]
+}

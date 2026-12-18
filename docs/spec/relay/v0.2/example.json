@@ -1,0 +1,454 @@
+{
+  "protocol": "musubi-relay-0.2",
+  "origin": "synthetic",
+  "events": [
+    {
+      "sku": "DEMO-A#s1",
+      "revision": 1,
+      "status": "active",
+      "reason": "initial",
+      "article": "DEMO-A",
+      "version": "1.0",
+      "study": "study-A",
+      "sample": "sample-A",
+      "locator": "Table 1, row 1",
+      "design": "synthetic randomized experiment",
+      "statement": "water → height (fictional)",
+      "relation": "causal_estimate",
+      "population": "simulated plots",
+      "comparator": "zero increment",
+      "estimand": "linear additive slope",
+      "start": "day0",
+      "end": "day7",
+      "assumptions": [
+        "consistency",
+        "positivity",
+        "exchangeability"
+      ],
+      "identification": "random assignment",
+      "verification": "human_verified",
+      "evidence": "simulated check A",
+      "from": "water",
+      "to": "height",
+      "effect": {
+        "measure": "mean_difference",
+        "per": 1,
+        "per_unit": "L",
+        "to_unit": "cm",
+        "estimate": 2,
+        "se": 0.1,
+        "uncertainty": {
+          "source": "Synthetic table 1, row 1",
+          "se_method": "reported",
+          "n": 200,
+          "groups": [
+            {
+              "id": "treated",
+              "n": 100,
+              "sd": 0.7071067811865476
+            },
+            {
+              "id": "control",
+              "n": 100,
+              "sd": 0.7071067811865476
+            }
+          ],
+          "intervals": [
+            {
+              "kind": "confidence",
+              "method": "wald_z",
+              "level": 0.95,
+              "lower": 1.804,
+              "upper": 2.196
+            }
+          ],
+          "model": {
+            "role": "sampling",
+            "family": "normal",
+            "location": 2,
+            "scale": 0.1,
+            "source": "assumed",
+            "rationale": "Synthetic plug-in approximation on the estimate scale"
+          },
+          "bias": {
+            "lower": -0.05,
+            "upper": 0.05,
+            "rationale": "Illustrative additive bias scenario"
+          }
+        }
+      }
+    },
+    {
+      "sku": "DEMO-B#s1",
+      "revision": 1,
+      "status": "active",
+      "reason": "initial",
+      "article": "DEMO-B",
+      "version": "1.0",
+      "study": "study-B",
+      "sample": "sample-B",
+      "locator": "Table 1, row 1",
+      "design": "synthetic randomized experiment",
+      "statement": "height → mass (fictional)",
+      "relation": "causal_estimate",
+      "population": "simulated plots",
+      "comparator": "zero increment",
+      "estimand": "linear additive slope",
+      "start": "day7",
+      "end": "day14",
+      "assumptions": [
+        "consistency",
+        "positivity",
+        "exchangeability"
+      ],
+      "identification": "random assignment",
+      "verification": "human_verified",
+      "evidence": "simulated check B",
+      "from": "height",
+      "to": "mass",
+      "effect": {
+        "measure": "mean_difference",
+        "per": 1,
+        "per_unit": "cm",
+        "to_unit": "g",
+        "estimate": 3,
+        "se": 0.1,
+        "uncertainty": {
+          "source": "Synthetic table 1, row 1",
+          "se_method": "reported",
+          "n": 200,
+          "groups": [
+            {
+              "id": "treated",
+              "n": 100,
+              "sd": 0.7071067811865476
+            },
+            {
+              "id": "control",
+              "n": 100,
+              "sd": 0.7071067811865476
+            }
+          ],
+          "intervals": [
+            {
+              "kind": "confidence",
+              "method": "wald_z",
+              "level": 0.95,
+              "lower": 2.804,
+              "upper": 3.196
+            }
+          ],
+          "model": {
+            "role": "sampling",
+            "family": "normal",
+            "location": 3,
+            "scale": 0.1,
+            "source": "assumed",
+            "rationale": "Synthetic plug-in approximation on the estimate scale"
+          },
+          "bias": {
+            "lower": -0.05,
+            "upper": 0.05,
+            "rationale": "Illustrative additive bias scenario"
+          }
+        }
+      }
+    },
+    {
+      "sku": "DEMO-C#s1",
+      "revision": 1,
+      "status": "active",
+      "reason": "initial",
+      "article": "DEMO-C",
+      "version": "1.0",
+      "study": "study-C",
+      "sample": "sample-C",
+      "locator": "Table 1, row 1",
+      "design": "synthetic randomized experiment",
+      "statement": "water → height (fictional)",
+      "relation": "causal_estimate",
+      "population": "simulated plots",
+      "comparator": "zero increment",
+      "estimand": "linear additive slope",
+      "start": "day0",
+      "end": "day7",
+      "assumptions": [
+        "consistency",
+        "positivity",
+        "exchangeability"
+      ],
+      "identification": "random assignment",
+      "verification": "human_verified",
+      "evidence": "simulated check C",
+      "from": "water",
+      "to": "height",
+      "effect": {
+        "measure": "mean_difference",
+        "per": 1,
+        "per_unit": "L",
+        "to_unit": "cm",
+        "estimate": 2.2,
+        "se": 0.1,
+        "uncertainty": {
+          "source": "Synthetic table 1, row 1",
+          "se_method": "reported",
+          "n": 200,
+          "groups": [
+            {
+              "id": "treated",
+              "n": 100,
+              "sd": 0.7071067811865476
+            },
+            {
+              "id": "control",
+              "n": 100,
+              "sd": 0.7071067811865476
+            }
+          ],
+          "intervals": [
+            {
+              "kind": "confidence",
+              "method": "wald_z",
+              "level": 0.95,
+              "lower": 2.004,
+              "upper": 2.396
+            }
+          ],
+          "model": {
+            "role": "sampling",
+            "family": "normal",
+            "location": 2.2,
+            "scale": 0.1,
+            "source": "assumed",
+            "rationale": "Synthetic plug-in approximation on the estimate scale"
+          },
+          "bias": {
+            "lower": -0.05,
+            "upper": 0.05,
+            "rationale": "Illustrative additive bias scenario"
+          }
+        }
+      }
+    },
+    {
+      "sku": "DEMO-C#s2",
+      "revision": 1,
+      "status": "active",
+      "reason": "initial",
+      "article": "DEMO-C",
+      "version": "1.0",
+      "study": "study-C",
+      "sample": "sample-C",
+      "locator": "Table 1, row 1",
+      "design": "synthetic randomized experiment",
+      "statement": "Water and height covary (fictional).",
+      "relation": "association",
+      "population": "simulated plots",
+      "comparator": "zero increment",
+      "estimand": "linear additive slope",
+      "start": "day0",
+      "end": "day7",
+      "assumptions": [],
+      "identification": "none",
+      "verification": "human_verified",
+      "evidence": "simulated check C",
+      "from": "water",
+      "to": "height",
+      "effect": {
+        "measure": "mean_difference",
+        "per": 1,
+        "per_unit": "L",
+        "to_unit": "cm",
+        "estimate": 2.2,
+        "se": 0.1,
+        "uncertainty": {
+          "source": "Synthetic table 1, row 1",
+          "se_method": "reported",
+          "n": 200,
+          "groups": [
+            {
+              "id": "treated",
+              "n": 100,
+              "sd": 0.7071067811865476
+            },
+            {
+              "id": "control",
+              "n": 100,
+              "sd": 0.7071067811865476
+            }
+          ],
+          "intervals": [
+            {
+              "kind": "confidence",
+              "method": "wald_z",
+              "level": 0.95,
+              "lower": 2.004,
+              "upper": 2.396
+            }
+          ],
+          "model": {
+            "role": "sampling",
+            "family": "normal",
+            "location": 2.2,
+            "scale": 0.1,
+            "source": "assumed",
+            "rationale": "Synthetic plug-in approximation on the estimate scale"
+          },
+          "bias": {
+            "lower": -0.05,
+            "upper": 0.05,
+            "rationale": "Illustrative additive bias scenario"
+          }
+        }
+      }
+    },
+    {
+      "sku": "DEMO-A#s1",
+      "revision": 2,
+      "status": "corrected",
+      "reason": "unit transcription",
+      "article": "DEMO-A",
+      "version": "2.0",
+      "study": "study-A",
+      "sample": "sample-A",
+      "locator": "Table 1, row 1",
+      "design": "synthetic randomized experiment",
+      "statement": "water → height (fictional)",
+      "relation": "causal_estimate",
+      "population": "simulated plots",
+      "comparator": "zero increment",
+      "estimand": "linear additive slope",
+      "start": "day0",
+      "end": "day7",
+      "assumptions": [
+        "consistency",
+        "positivity",
+        "exchangeability"
+      ],
+      "identification": "random assignment",
+      "verification": "human_verified",
+      "evidence": "simulated check A",
+      "from": "water",
+      "to": "height",
+      "effect": {
+        "measure": "mean_difference",
+        "per": 1,
+        "per_unit": "L",
+        "to_unit": "cm",
+        "estimate": 1.5,
+        "se": 0.1,
+        "uncertainty": {
+          "source": "Synthetic table 1, row 1",
+          "se_method": "reported",
+          "n": 200,
+          "groups": [
+            {
+              "id": "treated",
+              "n": 100,
+              "sd": 0.7071067811865476
+            },
+            {
+              "id": "control",
+              "n": 100,
+              "sd": 0.7071067811865476
+            }
+          ],
+          "intervals": [
+            {
+              "kind": "confidence",
+              "method": "wald_z",
+              "level": 0.95,
+              "lower": 1.304,
+              "upper": 1.696
+            }
+          ],
+          "model": {
+            "role": "sampling",
+            "family": "normal",
+            "location": 1.5,
+            "scale": 0.1,
+            "source": "assumed",
+            "rationale": "Synthetic plug-in approximation on the estimate scale"
+          },
+          "bias": {
+            "lower": -0.05,
+            "upper": 0.05,
+            "rationale": "Illustrative additive bias scenario"
+          }
+        }
+      }
+    },
+    {
+      "sku": "DEMO-C#s2",
+      "revision": 2,
+      "status": "withdrawn",
+      "reason": "duplicate analysis",
+      "article": "DEMO-C",
+      "version": "1.0",
+      "study": "study-C",
+      "sample": "sample-C",
+      "locator": "Table 1, row 1",
+      "design": "synthetic randomized experiment",
+      "statement": "Water and height covary (fictional).",
+      "relation": "association",
+      "population": "simulated plots",
+      "comparator": "zero increment",
+      "estimand": "linear additive slope",
+      "start": "day0",
+      "end": "day7",
+      "assumptions": [],
+      "identification": "none",
+      "verification": "human_verified",
+      "evidence": "simulated check C",
+      "from": "water",
+      "to": "height",
+      "effect": {
+        "measure": "mean_difference",
+        "per": 1,
+        "per_unit": "L",
+        "to_unit": "cm",
+        "estimate": 2.2,
+        "se": 0.1,
+        "uncertainty": {
+          "source": "Synthetic table 1, row 1",
+          "se_method": "reported",
+          "n": 200,
+          "groups": [
+            {
+              "id": "treated",
+              "n": 100,
+              "sd": 0.7071067811865476
+            },
+            {
+              "id": "control",
+              "n": 100,
+              "sd": 0.7071067811865476
+            }
+          ],
+          "intervals": [
+            {
+              "kind": "confidence",
+              "method": "wald_z",
+              "level": 0.95,
+              "lower": 2.004,
+              "upper": 2.396
+            }
+          ],
+          "model": {
+            "role": "sampling",
+            "family": "normal",
+            "location": 2.2,
+            "scale": 0.1,
+            "source": "assumed",
+            "rationale": "Synthetic plug-in approximation on the estimate scale"
+          },
+          "bias": {
+            "lower": -0.05,
+            "upper": 0.05,
+            "rationale": "Illustrative additive bias scenario"
+          }
+        }
+      }
+    }
+  ]
+}

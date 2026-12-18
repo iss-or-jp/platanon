@@ -1,0 +1,30 @@
+{
+  "protocol": "musubi-relay-0.2",
+  "operation": "bayes",
+  "inputs": [
+    {
+      "sku": "DEMO-A#s1",
+      "revision": 2
+    },
+    {
+      "sku": "DEMO-C#s1",
+      "revision": 1
+    }
+  ],
+  "assumptions": [
+    "normal_likelihood",
+    "independent_samples",
+    "comparable_designs"
+  ],
+  "prior_mean": 0,
+  "prior_sd": 2,
+  "tau": [
+    0,
+    0.1,
+    0.2,
+    0.5,
+    1
+  ],
+  "seed": 42,
+  "draws": 20000
+}

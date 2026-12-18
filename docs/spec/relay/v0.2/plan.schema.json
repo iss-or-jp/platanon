@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platanon.org/spec/relay/v0.2/plan.schema.json",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "enum": [
+        "musubi-relay-0.2"
+      ]
+    },
+    "operation": {
+      "enum": [
+        "chain",
+        "pool",
+        "bounds",
+        "simulate",
+        "exp",
+        "sum",
+        "bayes"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "sku",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMinimum": 0
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "draws": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 200000
+    },
+    "covariance": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "prior_mean": {
+      "type": "number"
+    },
+    "prior_sd": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMinimum": 0
+    },
+    "tau": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "protocol",
+    "operation",
+    "inputs",
+    "assumptions"
+  ],
+  "additionalProperties": false
+}

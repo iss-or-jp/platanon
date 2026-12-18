@@ -50,6 +50,7 @@
           <a href="#review-tiers">6. Reviews &amp; Tiers</a>
           <a href="#pipeline">7. Shared Build</a>
           <a href="#relay">8. Musubi Relay</a>
+          <a href="#uncertainty">9. Uncertainty</a>
         </nav>
       </div>
     </section>
@@ -62,6 +63,10 @@
           <h2>Why keep the manuscript in Git?</h2>
           <p>Git records each saved revision as a commit. In the example below, Issue #12 documents a concern about age groups. The proposed edit links back to that discussion.</p>
         </div>
+        <figure class="trace">
+          <ol><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9h30l12 12v50H19zM49 9v13h12M28 31h24M28 39h24M28 47h16M28 55h20"/><path stroke="#b84a27" stroke-width="4" d="M28 47h16"/></svg><b>Line 42</b><span>Same pattern at every age?</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h58v39H42L26 66V53H11zM22 25h32M22 34h38M22 43h25"/></svg><b>Issue #12</b><span>Check precision in younger adults</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h52v64H14zM23 19h29M23 61h20M22 48h10M27 43v10M39 48h19"/><path stroke="#b84a27" d="M22 32h10M39 32h15"/></svg><b>Revise one line</b><span>Describe the uncertainty</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18v44M56 20v10Q56 42 43 42H24"/><g fill="var(--paper)"><circle cx="24" cy="16" r="6"/><circle cx="56" cy="16" r="6"/><circle cx="24" cy="42" r="6"/><circle cx="24" cy="64" r="6" fill="currentColor"/></g></svg><b>New revision</b><span>Link the edit to the review</span></li></ol>
+          <figcaption><a href="#diff">Compare both versions of line 42 ↓</a></figcaption>
+        </figure>
         </div>
     </section>
 
@@ -155,6 +160,12 @@
           <h2>Files for one article</h2>
           <p>This example uses public data. Each paper must specify access conditions for its data and code.</p>
         </div>
+        <figure class="routes-fig">
+          <figcaption>Source files and their outputs</figcaption>
+          <div><b>manuscript.qmd</b><span>Typeset prose</span><b>HTML · PDF</b></div>
+          <div><b>data/ + figures/</b><span>Run analysis</span><b>SVG · metrics.json</b></div>
+          <div><b>claims/relay.json</b><span>Collect claims</span><b>feed.json</b></div>
+        </figure>
         <div class="split-grid">
           <div class="tree-box">
 <pre>articles/PLA-2026-001/
@@ -207,6 +218,15 @@
           <h2>Which reviews did this version receive?</h2>
           <p>Each Issue records one critique. The article version tracks changes to the text. Its review label records the checks completed, not the probability that the conclusion is correct.</p>
         </div>
+        <figure class="audit-map">
+          <figcaption>When can each model see the other reviews?</figcaption>
+          <div class="audit-flow">
+            <b>Same draft</b>
+            <ul><li><strong>A</strong>Methods and reproducibility</li><li><strong>B</strong>Alternative explanations</li><li><strong>C</strong>Record an initial assessment</li></ul>
+            <b>C audits A and B</b>
+          </div>
+          <p>Each model first works without seeing the others’ answers. Independent human peer review is reported separately.</p>
+        </figure>
         <div class="tier-steps">
           <div class="tier-step t1">
             <p class="tier-num">TIER 4</p>
@@ -290,12 +310,59 @@
         <h3>Record a claim</h3>
         <p>Each entry in claims/relay.json links a claim ID (SKU) to an article version and a table or section. Separate hypotheses, associations and causal estimates. State how the causal effect was identified and under what assumptions.</p>
         <h3>Try a fictional plant experiment</h3>
-        <p>Suppose an extra litre of water increases height by 2 cm and each additional centimetre increases mass by 3 g. Under the stated assumptions, including linearity and no uncontrolled confounding, the estimated change along this path is 6 g. Correcting the first estimate to 1.5 cm changes the result to 4.5 g.</p>
+        <figure class="plant-map">
+          <figcaption>How does one extra litre of water affect mass along this path?</figcaption>
+          <div class="plant-chain">
+            <div><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 6C33 22 17 37 17 49a23 23 0 0 0 46 0C63 36 47 22 40 6Z" fill="#dce7df"/><path d="M26 49q0 10 10 14M31 32l5-7"/></svg>1 L</div>
+            <span><em>Height gain</em><em>2 cm</em><em>1.5 cm</em><em>?</em></span>
+            <div><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M34 70V30M34 57 17 42M34 45l15-18M34 37 24 23M17 70h32"/><path fill="#dce7df" d="M33 57Q12 60 8 36Q31 36 33 57ZM35 44Q30 18 57 15Q57 39 35 44ZM34 35Q15 32 17 10Q37 16 34 35Z"/><path d="M68 10v60M61 10h7m-4 10h4m-7 10h7m-4 10h4m-7 10h7m-4 10h4m-7 10h7"/></svg>Height</div>
+            <span>3 g/cm</span>
+            <div><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="17" r="9"/><path d="M23 26h34l12 41H11z" fill="#dce7df"/><path d="M20 59h40"/><text x="40" y="49" text-anchor="middle" font-size="22" fill="currentColor" stroke="none">g</text></svg>Mass</div>
+          </div>
+          <fieldset class="experiment">
+            <legend>Choose the height estimate</legend>
+            <input type="radio" id="trial-0" name="trial" value="0"><label for="trial-0">Original</label>
+            <input type="radio" id="trial-1" name="trial" value="1" checked><label for="trial-1">Corrected</label>
+            <input type="radio" id="trial-2" name="trial" value="2"><label for="trial-2">If withdrawn</label>
+            <div class="outcomes">
+              <div><span><small>Original</small>2 cm × 3 g/cm</span><i></i><b>6 g</b></div>
+              <div><span><small>Corrected</small>1.5 cm × 3 g/cm</span><i></i><b>4.5 g</b></div>
+              <div><span><small>If withdrawn</small>Height estimate withdrawn</span><i></i><b>Unknown</b></div>
+            </div>
+          </fieldset>
+          <p>Bar length shows the estimated gain in mass. Withdrawing the height estimate leaves the change in mass unknown.</p>
+        </figure>
+        <p>This example assumes linear relationships and no uncontrolled confounding, among other conditions.</p>
         <p>The path estimate may differ from the total effect. The calculation stops for associations or incompatible intermediate units.</p>
         <h3>Apply corrections and withdrawals</h3>
         <p>The feed is append-only. Recompute from the latest revision of each claim and exclude withdrawals. Synthetic examples are separate from the research feed.</p>
         <p class="relay-links"><a href="relay/README.md">Specification (Japanese)</a> · <a href="relay/relay.schema.json">JSON Schema</a> · <a href="relay/example.json">Synthetic example</a> · <a href="relay/feed.json">Research feed</a></p>
         <p>Version 0.3 adds the exchange format and clarifies review labels and build steps. <a href="https://github.com/iss-or-jp/platanon/tree/9fa0023180539ddce4abcb1ea4f3dc8f47eb0db4/docs/spec/">v0.2</a></p>
+      </div>
+    </section>
+    <section class="band" id="uncertainty">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">09 — Musubi Relay 0.2</p>
+          <h2>How uncertain is the 4.5 g estimate?</h2>
+          <p>Take the corrected estimates from the fictional experiment. One extra litre adds an estimated 1.5 cm of height, and each extra centimetre adds an estimated 3 g of mass. Both estimates are uncertain.</p>
+        </div>
+        <figure class="range-plot">
+          <figcaption>Estimated mass gain under two scenarios</figcaption>
+          <div class="range-label">Middle 95% of simulated estimates <b>3.85–5.16 g</b></div>
+          <div class="range-axis"><i style="left:17.62%;width:65.57%"></i></div>
+          <div class="range-label">Range under assumed bias <b>4.28–4.73 g</b></div>
+          <div class="range-axis sensitivity"><i style="left:38.875%;width:22.5%"></i></div>
+          <div class="range-scale" aria-hidden="true"><span>3.5</span><span>4.0</span><strong>4.5</strong><span>5.0</span><span>5.5 g</span></div>
+          <p>The centre line marks 4.5 g. The two ranges answer different questions and cannot simply be added together.</p>
+        </figure>
+        <h3>What if we drew other samples?</h3>
+        <p>Each fictional study has 200 observations, 100 per group. The standard errors are 0.1 cm/L and 0.1 g/cm. We drew 20,000 pairs from independent normal distributions centred on the estimates. The upper range contains the middle 95% of the products. It is a simulation summary, distinct from a reported confidence interval.</p>
+        <h3>What if the estimates were biased?</h3>
+        <p>Allow biases of ±0.05 cm/L and ±0.05 g/cm. The lower range comes from combining the extreme values. It excludes sampling variation and carries no probability level.</p>
+        <h3>Separating reported results from assumptions</h3>
+        <p>Version 0.2 captures sample and group sizes, SD, SE, p-values and interval types and levels. Each plan identifies the claim revisions used. The records and plan document distribution sources, covariance, priors and the random seed.</p>
+        <p class="relay-links"><a href="relay/v0.2/README.md">Specification (Japanese)</a> · <a href="relay/v0.2/relay.schema.json">JSON Schema</a> · <a href="relay/v0.2/example.json">Example</a> · <a href="relay/v0.2/plan.json">Path plan</a> · <a href="relay/v0.2/hierarchical.json">Bayesian plan</a> · <a href="relay/v0.2/plan.schema.json">Plan schema</a> · <a href="relay/v0.2/feed.json">Research feed</a></p>
       </div>
     </section>
   </main>

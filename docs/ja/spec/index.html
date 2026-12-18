@@ -60,6 +60,7 @@
           <a href="#review-tiers">6. レビューと4区分</a>
           <a href="#pipeline">7. 共有自動ビルド</a>
           <a href="#relay">8. Musubi Relay</a>
+          <a href="#uncertainty">9. 不確実性</a>
         </nav>
       </div>
     </section>
@@ -72,6 +73,10 @@
           <h2>原稿をGitで管理する理由</h2>
           <p>Gitでは、原稿の変更をコミットという単位で記録します。下の例では、年齢層についての指摘に番号（Issue #12）を付け、修正案から元の議論をたどれるようにします。</p>
         </div>
+        <figure class="trace">
+          <ol><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9h30l12 12v50H19zM49 9v13h12M28 31h24M28 39h24M28 47h16M28 55h20"/><path stroke="#b84a27" stroke-width="4" d="M28 47h16"/></svg><b>原稿の42行目</b><span>全世代で同じ傾向？</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h58v39H42L26 66V53H11zM22 25h32M22 34h38M22 43h25"/></svg><b>Issue #12</b><span>若年層の精度を確認</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h52v64H14zM23 19h29M23 61h20M22 48h10M27 43v10M39 48h19"/><path stroke="#b84a27" d="M22 32h10M39 32h15"/></svg><b>一文を修正</b><span>推定の幅を書き添える</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18v44M56 20v10Q56 42 43 42H24"/><g fill="var(--paper)"><circle cx="24" cy="16" r="6"/><circle cx="56" cy="16" r="6"/><circle cx="24" cy="42" r="6"/><circle cx="24" cy="64" r="6" fill="currentColor"/></g></svg><b>改訂版</b><span>指摘と変更を結ぶ</span></li></ol>
+          <figcaption><a href="#diff">42行目の修正前後を比べる ↓</a></figcaption>
+        </figure>
         </div>
     </section>
 
@@ -165,6 +170,12 @@
           <h2>論文ごとのファイル構成</h2>
           <p>公開データを使う場合の例です。データとコードの利用条件は各論文に明記します。</p>
         </div>
+        <figure class="routes-fig">
+          <figcaption>入力ファイルと出力の対応</figcaption>
+          <div><b>manuscript.qmd</b><span>本文の組版</span><b>HTML · PDF</b></div>
+          <div><b>data/ + figures/</b><span>解析を実行</span><b>SVG · metrics.json</b></div>
+          <div><b>claims/relay.json</b><span>主張ごとに集約</span><b>feed.json</b></div>
+        </figure>
         <div class="split-grid">
           <div class="tree-box">
 <pre>articles/PLA-2026-001/
@@ -217,6 +228,15 @@
           <h2>この版はどこまで検証されたか</h2>
           <p>指摘を1件ずつIssueに記録します。版番号は改訂の履歴を、公開区分は受けた検証を示します。検証を重ねても誤りは残り得ます。</p>
         </div>
+        <figure class="audit-map">
+          <figcaption>AIが回答を照合するタイミング</figcaption>
+          <div class="audit-flow">
+            <b>同じ原稿</b>
+            <ul><li><strong>A</strong>方法と再現性</li><li><strong>B</strong>反証と別の説明</li><li><strong>C</strong>先に独自の所見を記録</li></ul>
+            <b>CがA・Bの回答を監査</b>
+          </div>
+          <p>最初の評価では、A・B・Cは互いの回答を読みません。独立した専門家による査読の有無は別に示します。</p>
+        </figure>
         <div class="tier-steps">
           <div class="tier-step t1">
             <p class="tier-num">TIER 4</p>
@@ -300,12 +320,59 @@
         <h3>主張を記録する</h3>
         <p>論文の claims/relay.json に、主張ID（SKU）、論文の版、表や節の位置を記します。仮説、観察された関連、因果効果の推定を区別し、因果推定には識別方法と仮定を添えます。</p>
         <h3>架空の植物実験で試す</h3>
-        <p>水を1 L増やすと草丈が2 cm伸び、草丈が1 cm伸びるごとに質量が3 g増えると仮定します。線形性や交絡がないことなどを仮定した経路の試算は6 gです。最初の値を1.5 cmに訂正すると、試算は4.5 gに変わります。</p>
+        <figure class="plant-map">
+          <figcaption>水を1 L増やしたとき、この経路で質量はどう変わるか</figcaption>
+          <div class="plant-chain">
+            <div><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 6C33 22 17 37 17 49a23 23 0 0 0 46 0C63 36 47 22 40 6Z" fill="#dce7df"/><path d="M26 49q0 10 10 14M31 32l5-7"/></svg>1 L</div>
+            <span><em>草丈の変化</em><em>2 cm</em><em>1.5 cm</em><em>?</em></span>
+            <div><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M34 70V30M34 57 17 42M34 45l15-18M34 37 24 23M17 70h32"/><path fill="#dce7df" d="M33 57Q12 60 8 36Q31 36 33 57ZM35 44Q30 18 57 15Q57 39 35 44ZM34 35Q15 32 17 10Q37 16 34 35Z"/><path d="M68 10v60M61 10h7m-4 10h4m-7 10h7m-4 10h4m-7 10h7m-4 10h4m-7 10h7"/></svg>草丈</div>
+            <span>3 g/cm</span>
+            <div><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="17" r="9"/><path d="M23 26h34l12 41H11z" fill="#dce7df"/><path d="M20 59h40"/><text x="40" y="49" text-anchor="middle" font-size="22" fill="currentColor" stroke="none">g</text></svg>質量</div>
+          </div>
+          <fieldset class="experiment">
+            <legend>草丈の推定値を切り替える</legend>
+            <input type="radio" id="trial-0" name="trial" value="0"><label for="trial-0">初版</label>
+            <input type="radio" id="trial-1" name="trial" value="1" checked><label for="trial-1">訂正後</label>
+            <input type="radio" id="trial-2" name="trial" value="2"><label for="trial-2">撤回した場合</label>
+            <div class="outcomes">
+              <div><span><small>初版</small>2 cm × 3 g/cm</span><i></i><b>6 g</b></div>
+              <div><span><small>訂正後</small>1.5 cm × 3 g/cm</span><i></i><b>4.5 g</b></div>
+              <div><span><small>撤回した場合</small>草丈の推定を撤回</span><i></i><b>計算不可</b></div>
+            </div>
+          </fieldset>
+          <p>棒の長さは質量の増加分を表します。草丈の推定を撤回すると、この経路からは質量の変化を求められません。</p>
+        </figure>
+        <p>この例では、水量と草丈、草丈と質量の関係がそれぞれ線形で、未調整の交絡がないことなどを仮定しています。</p>
         <p>これは経路に沿った試算です。別の経路を含む総効果とは限りません。関連しか示されていない場合や、中間の単位が合わない場合は計算しません。</p>
         <h3>訂正と撤回を反映する</h3>
         <p>履歴は追記式です。受信側は主張ごとの最新版で再計算し、撤回した主張を除きます。架空例と研究用の配信データは別ファイルです。</p>
         <p class="relay-links"><a href="../../spec/relay/README.md">交換規格（日本語）</a> · <a href="../../spec/relay/relay.schema.json">JSON Schema</a> · <a href="../../spec/relay/example.json">架空例</a> · <a href="../../spec/relay/feed.json">研究用フィード</a></p>
         <p>v0.3の変更点は交換規格の追加と、検証区分・ビルド工程の整理です。 <a href="https://github.com/iss-or-jp/platanon/tree/9fa0023180539ddce4abcb1ea4f3dc8f47eb0db4/docs/ja/spec/">v0.2</a></p>
+      </div>
+    </section>
+    <section class="band" id="uncertainty">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">09 — Musubi Relay 0.2</p>
+          <h2>4.5 gという推定値には、どれほどの幅があるか</h2>
+          <p>前の図の架空実験で、訂正後の数値を使います。草丈の増加は1 Lあたり1.5 cm、質量の増加は1 cmあたり3 gです。それぞれの推定には誤差があります。</p>
+        </div>
+        <figure class="range-plot">
+          <figcaption>質量の増加量を、2つの条件で比べる</figcaption>
+          <div class="range-label">標本のばらつきによる中央95% <b>3.85–5.16 g</b></div>
+          <div class="range-axis"><i style="left:17.62%;width:65.57%"></i></div>
+          <div class="range-label">バイアスの仮定による範囲 <b>4.28–4.73 g</b></div>
+          <div class="range-axis sensitivity"><i style="left:38.875%;width:22.5%"></i></div>
+          <div class="range-scale" aria-hidden="true"><span>3.5</span><span>4.0</span><strong>4.5</strong><span>5.0</span><span>5.5 g</span></div>
+          <p>中央の線は点推定値4.5 gです。上下の幅は別々の問いに答えています。足し合わせて解釈することはできません。</p>
+        </figure>
+        <h3>標本が変わったら</h3>
+        <p>架空の2研究は各200例、各群100例とします。標準誤差はそれぞれ0.1 cm/L、0.1 g/cmです。推定値を中心とする独立な正規分布を仮定し、2万組の値を抽出して積を計算しました。上段はその中央95%で、原論文の信頼区間とは区別します。</p>
+        <h3>測定に偏りがあったら</h3>
+        <p>それぞれの推定に最大±0.05 cm/L、±0.05 g/cmの偏りがあると仮定します。下段は両端の組み合わせから得た範囲です。標本のばらつきは含めず、範囲に確率を割り当てていません。</p>
+        <h3>元の報告と計算上の仮定を分ける</h3>
+        <p>0.2では標本数、群別内訳、標準偏差、標準誤差、p値、区間の種類と水準を記録できます。分布とその出典、共分散、事前分布、乱数シードをたどれるよう、計算計画を主張の版に結びつけます。</p>
+        <p class="relay-links"><a href="../../spec/relay/v0.2/README.md">仕様書</a> · <a href="../../spec/relay/v0.2/relay.schema.json">JSON Schema</a> · <a href="../../spec/relay/v0.2/example.json">架空例</a> · <a href="../../spec/relay/v0.2/plan.json">経路の計算計画</a> · <a href="../../spec/relay/v0.2/hierarchical.json">階層ベイズの計算計画</a> · <a href="../../spec/relay/v0.2/plan.schema.json">計画のスキーマ</a> · <a href="../../spec/relay/v0.2/feed.json">研究用フィード</a></p>
       </div>
     </section>
   </main>

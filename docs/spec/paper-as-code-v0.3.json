@@ -176,6 +176,19 @@
     "example": "relay/example.json",
     "feed": "relay/feed.json",
     "history": "append-only",
-    "withdrawal": "exclude and recompute"
+    "withdrawal": "exclude and recompute",
+    "extensions": [
+      {
+        "protocol": "musubi-relay-0.2",
+        "schema": "relay/v0.2/relay.schema.json",
+        "plan_schema": "relay/v0.2/plan.schema.json",
+        "example": "relay/v0.2/example.json",
+        "feed": "relay/v0.2/feed.json",
+        "plans": [
+          "relay/v0.2/plan.json",
+          "relay/v0.2/hierarchical.json"
+        ]
+      }
+    ]
   }
 }

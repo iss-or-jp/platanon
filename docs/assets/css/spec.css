@@ -645,3 +645,144 @@ code {
   #relay { break-before: page; font-size: 10.5pt; }
   #relay h3 { margin-top: 1em; }
 }
+
+/* Reading diagrams. Keep units and labels as selectable text. */
+.band figure { margin: 0 0 2em; color: var(--accent); break-inside: avoid; }
+.band figcaption { font-size: 1.1em; font-weight: 500; line-height: 1.45; }
+.trace ol, .plant-chain, .audit-flow { display: grid; align-items: center; text-align: center; }
+.trace ol { grid-template-columns: repeat(4, 1fr); list-style: none; align-items: start; }
+.trace li { position: relative; padding: 0 1em; line-height: 1.4; }
+.trace svg, .plant-chain svg { display: block; margin: 0 auto .6em; width: 4.8em; }
+.trace li:not(:last-child)::after, .plant-chain span::after, .routes-fig span::after {
+  content: ""; display: block; height: .65em; background: currentColor;
+  clip-path: polygon(0 45%, 92% 45%, 92% 0, 100% 50%, 92% 100%, 92% 55%, 0 55%);
+}
+.trace li:not(:last-child)::after { position: absolute; width: 48%; top: 2em; left: 76%; }
+.trace b, .trace span { display: block; }
+.trace span, .audit-map p, .plant-map p { font-size: .88em; color: var(--mute); }
+.trace figcaption { margin-top: 1.4em; text-align: center; font-size: .94em; }
+.routes-fig, .audit-map, .plant-map {
+  padding: 1.5em 2em; border-block: 1px solid var(--line); background: var(--white);
+}
+.routes-fig > div {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 1.5em;
+  margin-top: 1em; line-height: 1.4;
+}
+.routes-fig b { font: 500 .92em var(--mono); overflow-wrap: anywhere; }
+.routes-fig b:last-child { text-align: right; }
+.routes-fig span, .plant-chain span { text-align: center; color: var(--accent-2); font-size: .84em; }
+.audit-flow { grid-template-columns: 1fr 2.4fr 1fr; gap: 8%; margin: 1.4em 0; line-height: 1.4; }
+.audit-flow ul { position: relative; list-style: none; border-inline: 1px solid var(--accent-2); }
+.audit-flow ul::before, .audit-flow ul::after {
+  content: ""; position: absolute; width: 16%; top: 50%; border-top: 1px solid; right: 100%;
+}
+.audit-flow ul::after { left: 100%; }
+.audit-flow li { display: flex; text-align: left; gap: 1em; padding: .4em 1em; align-items: center; }
+.audit-flow li:last-child { background: var(--accent-tint); }
+.audit-flow strong { font: 500 1.25em var(--label); color: var(--accent); }
+.plant-map { margin-top: 1em !important; }
+.plant-chain { grid-template-columns: 1fr 1.2fr 1fr 1.2fr 1fr; margin-block: 1em; line-height: 1.4; }
+.plant-chain span { margin-bottom: 2em; }
+.plant-chain span::after { margin-top: .4em; }
+.experiment { border: none; padding: 0; min-width: 0; }
+.experiment legend { color: var(--mute); font-size: .85em; margin-bottom: .4em; }
+.experiment input { position: absolute; opacity: 0; }
+.experiment label {
+  display: inline-block; padding: .55em 1em; border: 1px solid var(--accent);
+  font-size: .9em; line-height: 1.35; cursor: pointer;
+}
+.experiment input:checked + label { color: white; background: var(--accent); }
+.experiment input:focus-visible + label { outline: 2px solid var(--alert); outline-offset: 3px; }
+.outcomes { margin-block: .8em; }
+.outcomes div {
+  display: grid; grid-template-columns: 12em 1fr 6em; align-items: center;
+  padding: .55em .8em; line-height: 1.3;
+}
+.outcomes i { background: var(--accent-2); height: .85em; }
+.outcomes div:nth-child(2) i { width: 75%; }
+.outcomes div:last-child i { height: 0; border-top: 1px dashed; background: none; }
+.outcomes b { text-align: right; font: 500 1.25em var(--body); }
+#trial-0:checked ~ .outcomes div:first-child,
+#trial-1:checked ~ .outcomes div:nth-child(2),
+#trial-2:checked ~ .outcomes div:last-child {
+  background: var(--accent-tint); box-shadow: inset 3px 0 var(--accent);
+}
+@media screen and (max-width: 760px) {
+  .routes-fig, .audit-map, .plant-map { padding: 1em; font-size: 15px; }
+  .trace ol { grid-template-columns: 1fr; gap: 1.3em; }
+  .trace li { display: grid; grid-template-columns: 3.5em 1fr; gap: 0 1em; text-align: left; padding: 0; }
+  .trace svg { grid-row: span 2; width: 100%; margin: 0; }
+  .trace li:not(:last-child)::after { width: 1.2em; top: calc(100% + .3em); left: 1.15em; transform: rotate(90deg); }
+  .routes-fig > div { grid-template-columns: 1fr auto; gap: .3em; border-top: 1px solid var(--line); padding-top: .8em; }
+  .routes-fig span { grid-column: 1 / -1; grid-row: 2; text-align: left; }
+  .routes-fig span::after { display: none; }
+  .routes-fig b:last-child { grid-column: 1 / -1; text-align: left; }
+  .routes-fig b:last-child::before { content: "↳ "; }
+  .audit-flow { grid-template-columns: 1fr; gap: 1.4em; }
+  .audit-flow ul { border: none; border-block: 1px solid; }
+  .audit-flow ul::before, .audit-flow ul::after { top: auto; bottom: 100%; left: 50%; width: 0; height: 1em; border-left: 1px solid; }
+  .audit-flow ul::after { top: 100%; }
+  .plant-chain svg { width: 100%; max-width: 4em; }
+  .plant-chain span { font-size: .78em; margin-bottom: 1em; }
+  .experiment label { padding: .7em .45em; margin-bottom: .35em; }
+  .outcomes div { grid-template-columns: 1fr auto; gap: .4em; padding: .6em; }
+  .outcomes i { grid-row: 2; grid-column: 1 / -1; }
+  .outcomes b { font-size: 1.1em; }
+}
+@media print {
+  .band figure { font-size: 10pt; padding: 7pt; margin: 0 0 8pt; }
+  .trace svg, .plant-chain svg { width: 3em; margin-bottom: .2em; }
+  .trace li:not(:last-child)::after { top: 1.2em; }
+  .trace figcaption, .experiment input, .experiment legend, .experiment label { display: none; }
+  .audit-flow, .plant-chain, .outcomes { margin-block: .4em; }
+  .audit-flow li, .outcomes div { padding: .2em .5em; }
+  .outcomes div { background: none !important; box-shadow: none !important; }
+  #review-tiers .tier-step { padding: 5pt; }
+  #pipeline .ci-step { padding-block: 4pt; }
+  #relay { font-size: 10pt; line-height: 1.45; }
+  #relay h3 { margin: .6em 0 .2em; }
+}
+.outcomes small { display: block; font: 500 .8em/1.6 var(--label); color: var(--mute); }
+.plant-chain em { font-style: normal; }
+.plant-chain em:not(:first-child) { display: none; }
+@media screen {
+  .plant-map:has(input:checked) .plant-chain em:first-child { display: none; }
+  .plant-map:has(#trial-0:checked) em:nth-child(2),
+  .plant-map:has(#trial-1:checked) em:nth-child(3),
+  .plant-map:has(#trial-2:checked) em:nth-child(4) { display: inline; font-weight: 600; }
+  .plant-map:has(#trial-2:checked) .plant-chain span:first-of-type::after {
+    background: none; clip-path: none; border-top: 1px dashed;
+  }
+}
+@media screen and (max-width: 760px) {
+  .plant-chain { font-size: 14px; }
+  .plant-chain span { font-size: .92em; }
+}
+
+#uncertainty .w { max-width: 880px; }
+#uncertainty h3 { margin: 1.2em 0 .3em; font-size: 1.24em; }
+#uncertainty .relay-links { margin-top: 1.4em; text-decoration: underline; }
+.range-plot { padding: 1.45em; border-block: 1px solid var(--line); background: var(--white); }
+.range-label, .range-scale { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.range-label { margin-top: 1.1em; gap: 0 1em; }
+.range-axis { position: relative; height: 1.7em; background: linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat; }
+.range-axis i { position: absolute; top: 32%; height: 36%; background: var(--accent-2); }
+.range-axis.sensitivity i { background: var(--paper); border: 2px solid var(--ink); }
+.range-axis::after { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 2px solid var(--alert); }
+.range-scale, .range-plot p { font-size: .87em; color: var(--mute); }
+.range-scale { position: relative; height: 1.6em; }
+.range-scale > * { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.range-scale > :first-child { left: 0; transform: none; }
+.range-scale > :nth-child(2) { left: 25%; }
+.range-scale > :nth-child(3) { left: 50%; }
+.range-scale > :nth-child(4) { left: 75%; }
+.range-scale > :last-child { right: 0; transform: none; }
+.range-scale strong { color: var(--alert); }
+.range-plot p { margin-top: 1em; }
+@media screen and (max-width: 600px) {
+  .range-plot { font-size: 15px; padding: 1em; }
+}
+@media print {
+  #uncertainty { break-before: page; font-size: 10.5pt; line-height: 1.5; }
+  #uncertainty h3 { margin-top: .8em; }
+}

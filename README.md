@@ -23,3 +23,5 @@ Run `python3 -m http.server --bind 127.0.0.1 --directory docs 8000` from this re
 ## Musubi Relay 0.1
 
 [Paper-as-Code v0.3](https://platanon.org/spec/#relay) defines the exchange of study claims with CAUSALIUM. The [contract](docs/spec/relay/README.md), [JSON Schema](docs/spec/relay/relay.schema.json) and [synthetic example](docs/spec/relay/example.json) describe the format. The [research feed](docs/spec/relay/feed.json) contains only released research records. A missing estimate or a withdrawn claim must never be interpreted as a zero effect.
+
+[Musubi Relay 0.2](docs/spec/relay/v0.2/README.md) adds sample sizes, reported intervals, explicit probability models and revision-bound calculation plans. [The uncertainty example](https://platanon.org/spec/#uncertainty) uses fictional data. Its [research feed](docs/spec/relay/v0.2/feed.json) is separate from 0.1.
