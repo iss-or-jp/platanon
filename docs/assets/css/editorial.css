@@ -2,7 +2,7 @@
    Unified typography & palette with LP (Botanical Dual Contrast SSOT) */
 :root {
   --paper: #f3f2ec;
-  --surface: #ecebe3;
+  --surface: #ebe8df;
   --ink: #182421;
   --mute: #556660;
   --line: #c3cec7;
@@ -340,4 +340,37 @@ tbody tr:last-child td {
   body { font-size: 16px; }
   .callout { padding: 18px 18px; }
   thead th, tbody td { padding: 11px 12px; font-size: 14px; }
+}
+
+.doc { min-width: 0; overflow-wrap: anywhere; }
+.table-wrap table { min-width: 38rem; }
+tbody tr:nth-child(even) { background: #eeeee7; }
+tbody td:first-child { font-weight: 500; color: var(--accent); }
+.side-nav a[aria-current] {
+  color: var(--accent);
+  font-weight: 500;
+  box-shadow: -3px 0 var(--accent);
+  background: var(--surface);
+}
+.jump { display: none; }
+@media (max-width: 900px) {
+  .jump { display: inline-flex; align-items: center; min-height: 36px; font: 400 13px var(--label); }
+  .body-grid { grid-template-columns: minmax(0, 1fr); }
+  .toc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; text-align: left; }
+  .toc a { padding: 13px 0; border-bottom: 1px solid var(--line); letter-spacing: .07em; }
+  .hero { padding-top: 32px; }
+  .hero-emblem { width: 120px; }
+}
+@media (max-width: 540px) {
+  .toc { grid-template-columns: 1fr; }
+  .toc a { font-size: 13px; }
+  .hd-nav .hd-link:not(.jump) { display: none; }
+}
+@media print {
+  .hd, .side-nav, .toc, .ft-back { display: none; }
+  .body-grid { display: block; }
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; font-size: 10pt; }
+  tr, .callout { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
 }
