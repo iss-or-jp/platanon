@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/reading.css">
   <link rel="stylesheet" href="../../assets/css/editorial.css">
   <style>
     :root {
@@ -23,8 +24,10 @@
     .sec h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.45; }
     .sec h3 { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; }
   </style>
+  <link rel="alternate" hreflang="en" href="../../editorial/">
 </head>
 <body>
+  <a class="skip" href="#contents">目次へ移動</a>
   <header class="hd">
     <div class="w hd-i">
       <a class="hd-brand" href="../" aria-label="PLATANON トップ">
@@ -32,8 +35,9 @@
       </a>
       <p class="hd-sub">編集憲章・ポリシー</p>
       <nav class="hd-nav" aria-label="ナビゲーション">
-        <a class="hd-lang" href="../../editorial/" lang="en">EN</a>
-        <a class="hd-link" href="../">ティザーへ戻る</a>
+        <a class="hd-lang" href="../../editorial/" lang="en">English</a>
+        <a class="jump" href="#contents">目次</a>
+        <a class="hd-link" href="../">トップへ</a>
       </nav>
     </div>
   </header>
@@ -45,7 +49,7 @@
         <p class="kicker">CHARTER v0.3 · PROTOCOL v0.1 · 更新 2026-12-18（創刊前基準版）</p>
         <h1>編集憲章・ポリシー</h1>
         <p class="lead">PLATANON は、科学の方法論、再現性、透明な Human–AI 協働検証を扱う独立・Diamond Open Access 学術誌です。本憲章は、主張の検証・ステータス表示・ライセンス・版管理・訂正および撤回の基準を定めます。</p>
-        <nav class="toc" aria-label="条項一覧">
+        <nav id="contents" tabindex="-1" class="toc" aria-label="条項一覧">
           <a href="#mission">Ⅰ. 理念とスコープ</a>
           <a href="#tiers">Ⅱ. 公開ステータス4区分</a>
           <a href="#ai-governance">Ⅲ. AIガバナンス</a>
@@ -89,15 +93,15 @@
         <!-- II -->
         <section id="tiers" class="sec">
           <p class="sec-num">第2条</p>
-          <h2>公開ステータスと検証の4区分</h2>
+          <h2 id="tiers-title">公開ステータスと検証の4区分</h2>
           <p>すべての記事に、種別・セマンティックバージョン・検証ステータス・独立した人間による専門査読の有無を明示します。PLATANON は <strong>AIのみによる査読（<code>AI-Reviewed</code>）</strong> を独立した公開検証区分として認める一方、読者を誤認させないため以下の4区分を相互排他的に厳格分離します。</p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tiers-title">
             <table>
               <thead>
                 <tr>
-                  <th>ステータス区分</th>
-                  <th>最低要件</th>
-                  <th>読者への保証と適用境界</th>
+                  <th scope="col">ステータス区分</th>
+                  <th scope="col">最低要件</th>
+                  <th scope="col">読者への保証と適用境界</th>
                 </tr>
               </thead>
               <tbody>
@@ -146,15 +150,15 @@
         <!-- IV -->
         <section id="protocol" class="sec">
           <p class="sec-num">第4条</p>
-          <h2>7段階 Human–AI 協働検証プロトコル</h2>
+          <h2 id="protocol-title">7段階 Human–AI 協働検証プロトコル</h2>
           <p>PLATANON は結論だけでなく、その結論を検証・修正した全過程を同時に刊行します。将来AIモデルが入れ替わっても、第三者が原稿ハッシュ・一次根拠・出力・異議・人間の裁定をたどれるよう、以下の7段階で実施します。</p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="protocol-title">
             <table>
               <thead>
                 <tr>
-                  <th>段階</th>
-                  <th>担当</th>
-                  <th>実施内容と公開記録</th>
+                  <th scope="col">段階</th>
+                  <th scope="col">担当</th>
+                  <th scope="col">実施内容と公開記録</th>
                 </tr>
               </thead>
               <tbody>
@@ -220,15 +224,15 @@
         <!-- VI -->
         <section id="licensing" class="sec">
           <p class="sec-num">第6条</p>
-          <h2>Diamond Open Access・著作権・ライセンス</h2>
+          <h2 id="licensing-title">Diamond Open Access・著作権・ライセンス</h2>
           <p>PLATANON は<strong>Diamond Open Access</strong>（購読料・掲載料ともに無料）で運営します。著作権は著者に帰属し、出版社への著作権譲渡は求めません。</p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="licensing-title">
             <table>
               <thead>
                 <tr>
-                  <th>素材種別</th>
-                  <th>標準ライセンス</th>
-                  <th>備考</th>
+                  <th scope="col">素材種別</th>
+                  <th scope="col">標準ライセンス</th>
+                  <th scope="col">備考</th>
                 </tr>
               </thead>
               <tbody>
@@ -260,15 +264,15 @@
         <!-- VII -->
         <section id="versioning" class="sec">
           <p class="sec-num">第7条</p>
-          <h2>セマンティックバージョニング・訂正・撤回</h2>
+          <h2 id="versioning-title">セマンティックバージョニング・訂正・撤回</h2>
           <p><strong>公開後のサイレント修正（無言の書き換え）は全面禁止します。</strong> 公開後のすべての変更は、バージョン番号・日時・公開変更履歴として記録します。</p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="versioning-title">
             <table>
               <thead>
                 <tr>
-                  <th>バージョン</th>
-                  <th>変更の範囲</th>
-                  <th>必要な公開手続き</th>
+                  <th scope="col">バージョン</th>
+                  <th scope="col">変更の範囲</th>
+                  <th scope="col">必要な公開手続き</th>
                 </tr>
               </thead>
               <tbody>
@@ -296,18 +300,18 @@
         <!-- VIII -->
         <section id="publisher" class="sec">
           <p class="sec-num">第8条</p>
-          <h2>発行主体・奥付・改訂履歴</h2>
+          <h2 id="publisher-title">発行主体・奥付・改訂履歴</h2>
           <p><strong>PLATANON</strong> は、<strong>一般社団法人 持続可能社会推進機構（ISS / Institute for Sustainable Society）</strong>が独立オープンサイエンス事業として発行します。</p>
           <p>編集・訂正・異議申立ての専用窓口は、創刊号（Volume I）刊行時の正式な奥付（Colophon）にて公開します。それまでの間、本憲章を創刊号の公開ガバナンス基準とします。</p>
 
           <h3>本文書の改訂履歴</h3>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="publisher-title">
             <table>
               <thead>
                 <tr>
-                  <th>版</th>
-                  <th>日付</th>
-                  <th>変更内容</th>
+                  <th scope="col">版</th>
+                  <th scope="col">日付</th>
+                  <th scope="col">変更内容</th>
                 </tr>
               </thead>
               <tbody>
@@ -337,8 +341,9 @@
   <footer class="ft">
     <div class="w ft-i">
       <p class="ft-brand">PLATANON — An AI-Native Journal <span>/ Published by ISS</span></p>
-      <a class="ft-back" href="../">ティザーへ戻る</a>
+      <a class="ft-back" href="../">トップへ</a>
     </div>
   </footer>
+  <script src="../../assets/js/editorial.js"></script>
 </body>
 </html>

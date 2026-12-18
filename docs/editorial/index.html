@@ -12,9 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/reading.css">
   <link rel="stylesheet" href="../assets/css/editorial.css">
+  <link rel="alternate" hreflang="ja" href="../ja/editorial/">
 </head>
 <body>
+  <a class="skip" href="#contents">Skip to contents</a>
   <header class="hd">
     <div class="w hd-i">
       <a class="hd-brand" href="../" aria-label="PLATANON Home">
@@ -22,8 +25,9 @@
       </a>
       <p class="hd-sub">EDITORIAL CHARTER &amp; POLICIES</p>
       <nav class="hd-nav" aria-label="Header Navigation">
-        <a class="hd-lang" href="../ja/editorial/" lang="ja">JP</a>
-        <a class="hd-link" href="../">Back to Teaser</a>
+        <a class="hd-lang" href="../ja/editorial/" lang="ja">日本語</a>
+        <a class="jump" href="#contents">Contents</a>
+        <a class="hd-link" href="../">Home</a>
       </nav>
     </div>
   </header>
@@ -35,7 +39,7 @@
         <p class="kicker">CHARTER v0.3 · PROTOCOL v0.1 · UPDATED 2026-12-18 (PRE-LAUNCH)</p>
         <h1>Editorial Charter &amp; Policies</h1>
         <p class="lead">PLATANON is an independent, Diamond Open Access journal devoted to scientific methodology, reproducibility, and transparent Human–AI collaborative validation. This charter defines how claims are verified, labeled, licensed, revised, and corrected.</p>
-        <nav class="toc" aria-label="Policy Sections">
+        <nav id="contents" tabindex="-1" class="toc" aria-label="Policy Sections">
           <a href="#mission">I. Mission &amp; Scope</a>
           <a href="#tiers">II. Verification Tiers</a>
           <a href="#ai-governance">III. AI Governance</a>
@@ -79,15 +83,15 @@
         <!-- II. Verification Tiers -->
         <section id="tiers" class="sec">
           <p class="sec-num">ARTICLE II</p>
-          <h2>Publication Status &amp; Four Verification Tiers</h2>
+          <h2 id="tiers-title">Publication Status &amp; Four Verification Tiers</h2>
           <p>Every article prominently displays its document type, semantic version, verification tier, and whether independent human peer review has been completed. PLATANON permits <strong>AI-only review (<code>AI-Reviewed</code>)</strong> as a distinct, openly audited tier, while strictly separating all four mutually exclusive tiers so readers are never misled:</p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tiers-title">
             <table>
               <thead>
                 <tr>
-                  <th>Status Tier</th>
-                  <th>Minimum Requirements</th>
-                  <th>Reader Guarantee &amp; Boundary</th>
+                  <th scope="col">Status Tier</th>
+                  <th scope="col">Minimum Requirements</th>
+                  <th scope="col">Reader Guarantee &amp; Boundary</th>
                 </tr>
               </thead>
               <tbody>
@@ -136,15 +140,15 @@
         <!-- IV. Human-AI Collaborative Validation Protocol -->
         <section id="protocol" class="sec">
           <p class="sec-num">ARTICLE IV</p>
-          <h2>Seven-Stage Human–AI Collaborative Validation Protocol</h2>
+          <h2 id="protocol-title">Seven-Stage Human–AI Collaborative Validation Protocol</h2>
           <p>PLATANON publishes conclusions together with the full record of how those conclusions were tested and revised. Even as AI models evolve or retire, any third party can trace the manuscript hash, primary evidence, model outputs, disputes, and human rulings across seven fixed stages:</p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="protocol-title">
             <table>
               <thead>
                 <tr>
-                  <th>Stage</th>
-                  <th>Actor</th>
-                  <th>Action &amp; Public Record</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Actor</th>
+                  <th scope="col">Action &amp; Public Record</th>
                 </tr>
               </thead>
               <tbody>
@@ -210,15 +214,15 @@
         <!-- VI. Diamond OA & Licensing -->
         <section id="licensing" class="sec">
           <p class="sec-num">ARTICLE VI</p>
-          <h2>Diamond Open Access, Copyright &amp; Licensing</h2>
+          <h2 id="licensing-title">Diamond Open Access, Copyright &amp; Licensing</h2>
           <p>PLATANON operates as a <strong>Diamond Open Access</strong> journal: both reading and publishing (APCs) are free of charge. Authors retain full copyright to their work; PLATANON never requires copyright transfer.</p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="licensing-title">
             <table>
               <thead>
                 <tr>
-                  <th>Asset Type</th>
-                  <th>Default License</th>
-                  <th>Notes</th>
+                  <th scope="col">Asset Type</th>
+                  <th scope="col">Default License</th>
+                  <th scope="col">Notes</th>
                 </tr>
               </thead>
               <tbody>
@@ -250,15 +254,15 @@
         <!-- VII. Versioning, Corrections & Retractions -->
         <section id="versioning" class="sec">
           <p class="sec-num">ARTICLE VII</p>
-          <h2>Semantic Versioning, Corrections &amp; Retractions</h2>
+          <h2 id="versioning-title">Semantic Versioning, Corrections &amp; Retractions</h2>
           <p><strong>Silent post-publication editing is strictly prohibited.</strong> Every change after release is logged with a semantic version number, timestamp, and public changelog:</p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="versioning-title">
             <table>
               <thead>
                 <tr>
-                  <th>Version</th>
-                  <th>Scope of Change</th>
-                  <th>Required Public Procedure</th>
+                  <th scope="col">Version</th>
+                  <th scope="col">Scope of Change</th>
+                  <th scope="col">Required Public Procedure</th>
                 </tr>
               </thead>
               <tbody>
@@ -286,18 +290,18 @@
         <!-- VIII. Publisher -->
         <section id="publisher" class="sec">
           <p class="sec-num">ARTICLE VIII</p>
-          <h2>Publisher &amp; Colophon</h2>
+          <h2 id="publisher-title">Publisher &amp; Colophon</h2>
           <p><strong>PLATANON</strong> is published by <strong>ISS</strong> (Institute for Sustainable Society / 一般社団法人 持続可能社会推進機構, Japan) as an independent open-science initiative.</p>
           <p>Dedicated editorial, correction, and dispute contact channels will be published in the formal Colophon upon release of Volume I. Until then, this charter serves as the public governance baseline for the inaugural issue.</p>
 
           <h3>Document Version History</h3>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="publisher-title">
             <table>
               <thead>
                 <tr>
-                  <th>Version</th>
-                  <th>Date</th>
-                  <th>Summary of Changes</th>
+                  <th scope="col">Version</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Summary of Changes</th>
                 </tr>
               </thead>
               <tbody>
@@ -330,5 +334,6 @@
       <a class="ft-back" href="../">Return to PLATANON Teaser</a>
     </div>
   </footer>
+  <script src="../assets/js/editorial.js"></script>
 </body>
 </html>

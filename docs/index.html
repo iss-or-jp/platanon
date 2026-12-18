@@ -12,16 +12,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/reading.css">
   <link rel="stylesheet" href="assets/css/lp.css">
+  <link rel="alternate" hreflang="ja" href="ja/">
 </head>
 <body>
+  <a class="skip" href="#manifesto">Skip to manifesto</a>
   <header class="hd">
     <a class="hd-brand" href="./" aria-label="PLATANON Home">
       <img src="assets/brand/wordmark-white.svg" alt="PLATANON" width="142" height="30">
     </a>
     <p class="hd-sub">AN AI-NATIVE JOURNAL</p>
     <nav class="hd-nav" aria-label="Header Navigation">
-      <a class="hd-lang" href="ja/" lang="ja">JP</a>
+      <a class="hd-lang" href="ja/" lang="ja">日本語</a>
       <a class="hd-link" href="editorial/">Editorial</a>
     </nav>
   </header>
@@ -40,12 +43,12 @@
           <p class="eyebrow">AN AI-NATIVE JOURNAL</p>
           <p class="tagline">A new dawn for science.</p>
         </div>
-        <p class="scroll-hint" id="hint" aria-hidden="true">SCROLL</p>
+        <a class="scroll-hint" id="hint" href="#manifesto">Explore</a>
       </div>
     </section>
 
     <!-- 2. Manifesto: Modern layered editorial overlay over classical frontispiece -->
-    <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+    <section class="manifesto" id="manifesto" tabindex="-1" aria-labelledby="manifesto-title">
       <div class="w manifesto-stage">
         <figure class="plate-stage">
           <img loading="lazy" src="assets/brand/platanon-dialogue.jpg" alt="Classical ink-and-wash illustration of a human scholar and a luminous geometric counterpart conversing beneath an ancient plane tree at dawn">
@@ -61,8 +64,13 @@
             <blockquote>Follow the claim. Return to the evidence.</blockquote>
           </div>
           <div class="manifesto-right">
-            <p class="dek">In antiquity, the <em>platanon</em>—a grove of plane trees—sheltered philosophical dialogue and the transmission of medicine. Beneath its canopy, two intelligences now read side by side in the light of a new dawn.</p>
-            <p>A scientific paper should never be a sealed artifact. PLATANON is an independent open-science journal built as a living clearing: open to scrutiny, anchored to primary evidence, and legible to both human readers and machines.</p>
+            <p class="dek">PLATANON is an independent open-access journal of research methods and reproducibility. We publish the checks behind a paper so readers can trace its claims to primary sources and analysis code.</p>
+            <p>What did AI check? Who made the final decision? Alongside the findings, we document the roles of human reviewers and AI, the limits of each check, and any corrections after publication.</p>
+            <div class="routes">
+              <a href="#volume">Inaugural issue</a>
+              <a href="editorial/#protocol">Seven stages of validation</a>
+              <a href="editorial/#tiers">Verification tiers</a>
+            </div>
           </div>
         </div>
       </div>
@@ -170,7 +178,7 @@
     </section>
 
     <!-- 7. Closing Invitation: deep forest + paper card crowned with black-line emblem -->
-    <section class="coming" id="volume" aria-labelledby="coming-title">
+    <section class="coming" id="volume" tabindex="-1" aria-labelledby="coming-title">
       <figure class="coming-bg" aria-hidden="true">
         <!-- photo: W.carter / Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Spruce_forest_at_Holma.jpg | CC0 -->
         <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Spruce_forest_at_Holma.jpg/1920px-Spruce_forest_at_Holma.jpg" alt="">
@@ -192,14 +200,14 @@
       <details class="credits">
         <summary>Photography Credits</summary>
         <ul>
-          <li>Morning light in Roruper Holz, Germany — Dietmar Rabich / <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Rorup,_NSG_Roruper_Holz_--_2021_--_8187-91.jpg" rel="noopener">Wikimedia Commons</a> / CC BY-SA 4.0</li>
-          <li>Skútuá Valley, Iceland — ThibautRe / <a href="https://commons.wikimedia.org/wiki/File:Sk%C3%BAtu%C3%A1_valley_seen_from_Siglufj%C3%B6r%C3%B0ur_(2024).jpg" rel="noopener">Wikimedia Commons</a> / CC BY-SA 4.0</li>
-          <li>Winter in Tatry Mountains, Poland — Radek Kucharski / <a href="https://commons.wikimedia.org/wiki/File:Winter_in_Tatry_Mountains_-_Poland.jpg" rel="noopener">Wikimedia Commons</a> / CC BY 4.0</li>
-          <li>Tree silhouettes in November mist, Uetliberg — Kuhnmi / <a href="https://commons.wikimedia.org/wiki/File:Baumsilhouetten_am_Uetliberg_mit_Novembernebel_und_Sonnenstrahlen.jpg" rel="noopener">Wikimedia Commons</a> / CC BY-SA 4.0</li>
-          <li>Pointe de Veret from Lac de Veret, France — Tournasol7 / <a href="https://commons.wikimedia.org/wiki/File:Pointe_de_Veret_from_Lac_de_Veret_(5).jpg" rel="noopener">Wikimedia Commons</a> / CC BY 4.0</li>
-          <li>Beech &amp; ferns in Gullmarsskogen / Spruce forest at Holma, Sweden — W.carter / Wikimedia Commons / CC0 (<a href="https://commons.wikimedia.org/wiki/File:Beech_and_ferns_in_Gullmarsskogen.jpg" rel="noopener">1</a> · <a href="https://commons.wikimedia.org/wiki/File:Spruce_forest_at_Holma.jpg" rel="noopener">2</a>)</li>
-          <li>Evening on Kathleen Lake, Yukon — Jakub Fryš / <a href="https://commons.wikimedia.org/wiki/File:Evening_on_Kathleen_Lake.jpg" rel="noopener">Wikimedia Commons</a> / CC BY-SA 4.0</li>
-          <li>Mount Fuji at sunset, Japan — Romain Guy / <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg" rel="noopener">Wikimedia Commons</a> / CC0</li>
+          <li>Morning light in Roruper Holz, Germany — Dietmar Rabich / <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Rorup,_NSG_Roruper_Holz_--_2021_--_8187-91.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>Skútuá Valley, Iceland — ThibautRe / <a href="https://commons.wikimedia.org/wiki/File:Sk%C3%BAtu%C3%A1_valley_seen_from_Siglufj%C3%B6r%C3%B0ur_(2024).jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>Winter in Tatry Mountains, Poland — Radek Kucharski / <a href="https://commons.wikimedia.org/wiki/File:Winter_in_Tatry_Mountains_-_Poland.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          <li>Tree silhouettes in November mist, Uetliberg — Kuhnmi / <a href="https://commons.wikimedia.org/wiki/File:Baumsilhouetten_am_Uetliberg_mit_Novembernebel_und_Sonnenstrahlen.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>Pointe de Veret from Lac de Veret, France — Tournasol7 / <a href="https://commons.wikimedia.org/wiki/File:Pointe_de_Veret_from_Lac_de_Veret_(5).jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          <li>Beech &amp; ferns in Gullmarsskogen / Spruce forest at Holma, Sweden — W.carter / Wikimedia Commons / <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> (<a href="https://commons.wikimedia.org/wiki/File:Beech_and_ferns_in_Gullmarsskogen.jpg" rel="noopener">1</a> · <a href="https://commons.wikimedia.org/wiki/File:Spruce_forest_at_Holma.jpg" rel="noopener">2</a>)</li>
+          <li>Evening on Kathleen Lake, Yukon — Jakub Fryš / <a href="https://commons.wikimedia.org/wiki/File:Evening_on_Kathleen_Lake.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>Mount Fuji at sunset, Japan — Romain Guy / <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
         </ul>
       </details>
     </div>

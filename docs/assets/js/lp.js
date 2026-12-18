@@ -6,12 +6,13 @@
   var img = lens.querySelector('img');
   var title = document.getElementById('iris-title');
   var hint = document.getElementById('hint');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function frame() {
-    if (reduce) return;
-    var span = iris.offsetHeight - window.innerHeight;
+    if (reduce.matches) return;
+    var span = iris.offsetHeight - lens.offsetHeight;
     if (span <= 0) return;
+    if (window.scrollY > iris.offsetHeight) return;
     var p = Math.min(1, Math.max(0, window.scrollY / span));
     var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     var r0 = 0.38 * Math.min(window.innerWidth, window.innerHeight);
@@ -22,12 +23,29 @@
       img.style.filter = 'brightness(' + (0.68 + e * 0.24).toFixed(2) + ')';
     }
     if (title) title.style.opacity = Math.max(0, 1 - p * 2.1).toFixed(2);
-    if (hint) hint.style.opacity = Math.max(0, 1 - p * 5.5).toFixed(2);
+    if (hint) {
+      hint.style.opacity = Math.max(0, 1 - p * 5.5).toFixed(2);
+      hint.style.pointerEvents = p > 0.18 ? "none" : "";
+    }
   }
 
-  window.addEventListener('scroll', function () {
-    window.requestAnimationFrame(frame);
-  }, { passive: true });
-  window.addEventListener('resize', frame, { passive: true });
+  var pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(function () {
+      pending = false;
+      frame();
+    });
+  }
+  function syncMotion() {
+    [lens, img, title, hint].forEach(function (element) {
+      if (element) element.removeAttribute('style');
+    });
+    frame();
+  }
+  reduce.addEventListener('change', syncMotion);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
   frame();
 })();

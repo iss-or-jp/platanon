@@ -1,0 +1,24 @@
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 30;
+  padding: 10px 18px;
+  color: var(--paper);
+  background: var(--accent);
+  transform: translateY(-150%);
+}
+.skip:focus { transform: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+:where(a, summary, [tabindex]) { scroll-margin-top: 88px; }
+h1, h2, h3 { text-wrap: balance; }
+:lang(ja) { line-break: strict; }
+.hd-nav a:not(.jump) { display: inline-flex; align-items: center; min-height: 36px; }
+@media (max-width: 480px) {
+  header .hd-nav { gap: 12px; }
+  header .hd-nav a { letter-spacing: .05em; }
+  header .hd-brand img { width: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior: auto; }
+}

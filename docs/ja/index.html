@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/reading.css">
   <link rel="stylesheet" href="../assets/css/lp.css">
   <style>
     :root {
@@ -28,15 +29,17 @@
     .trip-overlay h3 { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.4; }
     .coming-card h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.5; }
   </style>
+  <link rel="alternate" hreflang="en" href="../">
 </head>
 <body>
+  <a class="skip" href="#manifesto">創刊趣旨へ移動</a>
   <header class="hd">
     <a class="hd-brand" href="./" aria-label="PLATANON トップ">
       <img src="../assets/brand/wordmark-white.svg" alt="PLATANON" width="142" height="30">
     </a>
     <p class="hd-sub">AN AI-NATIVE JOURNAL</p>
     <nav class="hd-nav" aria-label="ナビゲーション">
-      <a class="hd-lang" href="../" lang="en">EN</a>
+      <a class="hd-lang" href="../" lang="en">English</a>
       <a class="hd-link" href="editorial/">編集方針</a>
     </nav>
   </header>
@@ -56,12 +59,12 @@
           <p class="tagline">A new dawn for science.</p>
           <p class="tagline-ja">科学の新たな夜明け。</p>
         </div>
-        <p class="scroll-hint" id="hint" aria-hidden="true">SCROLL</p>
+        <a class="scroll-hint" id="hint" href="#manifesto">創刊趣旨へ</a>
       </div>
     </section>
 
     <!-- 2. Manifesto -->
-    <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+    <section class="manifesto" id="manifesto" tabindex="-1" aria-labelledby="manifesto-title">
       <div class="w manifesto-stage">
         <figure class="plate-stage">
           <img loading="lazy" src="../assets/brand/platanon-dialogue.jpg" alt="夜明けのプラタナスの大木の下で、人間の学者と繊細な幾何学をまとった知性が対話する古典挿絵">
@@ -77,8 +80,13 @@
             <blockquote>主張をたどり、根拠へ還る。</blockquote>
           </div>
           <div class="manifesto-right">
-            <p class="dek">古代、プラタナスの木立（<em>platanon</em>）は、哲学的対話と医学の継承を育む場でした。いま、その枝葉のもとで、二つの知性が新たな夜明けの光を受けて向かい合い、共に読み解きます。</p>
-            <p>科学論文は、書かれて閉じられる遺物であってはなりません。PLATANON は、検証に開かれ、一次根拠に根ざし、人間にも機械にも読み解ける「生きた広場」として設計された独立オープン学術誌です。</p>
+            <p class="dek">PLATANON は、研究の方法と再現性を扱う独立オープンアクセス学術誌です。読者が論文の主張から一次資料や解析コードまでたどれるよう、検証の過程を公開します。</p>
+            <p>AI はどこを点検し、誰が最終判断を下したのか。論文の結論とともに、人と AI それぞれの役割、検証の限界、公開後の訂正を記録します。</p>
+            <div class="routes">
+              <a href="#volume">創刊号の予定</a>
+              <a href="editorial/#protocol">検証の7段階</a>
+              <a href="editorial/#tiers">公開区分と検証水準</a>
+            </div>
           </div>
         </div>
       </div>
@@ -186,7 +194,7 @@
     </section>
 
     <!-- 7. Closing Invitation -->
-    <section class="coming" id="volume" aria-labelledby="coming-title">
+    <section class="coming" id="volume" tabindex="-1" aria-labelledby="coming-title">
       <figure class="coming-bg" aria-hidden="true">
         <!-- photo: W.carter / Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Spruce_forest_at_Holma.jpg | CC0 -->
         <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Spruce_forest_at_Holma.jpg/1920px-Spruce_forest_at_Holma.jpg" alt="">
@@ -208,14 +216,14 @@
       <details class="credits">
         <summary>写真の出典</summary>
         <ul>
-          <li>朝の光が差す森（ローループの森、ドイツ）— Dietmar Rabich / <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Rorup,_NSG_Roruper_Holz_--_2021_--_8187-91.jpg" rel="noopener">Wikimedia Commons</a> / CC BY-SA 4.0</li>
-          <li>Skútuá Valley（アイスランド）— ThibautRe / <a href="https://commons.wikimedia.org/wiki/File:Sk%C3%BAtu%C3%A1_valley_seen_from_Siglufj%C3%B6r%C3%B0ur_(2024).jpg" rel="noopener">Wikimedia Commons</a> / CC BY-SA 4.0</li>
-          <li>タトラ山脈の冬（ポーランド）— Radek Kucharski / <a href="https://commons.wikimedia.org/wiki/File:Winter_in_Tatry_Mountains_-_Poland.jpg" rel="noopener">Wikimedia Commons</a> / CC BY 4.0</li>
-          <li>11月の霧と木立（ユトリベルク、スイス）— Kuhnmi / <a href="https://commons.wikimedia.org/wiki/File:Baumsilhouetten_am_Uetliberg_mit_Novembernebel_und_Sonnenstrahlen.jpg" rel="noopener">Wikimedia Commons</a> / CC BY-SA 4.0</li>
-          <li>Lac de Veret（フランス）— Tournasol7 / <a href="https://commons.wikimedia.org/wiki/File:Pointe_de_Veret_from_Lac_de_Veret_(5).jpg" rel="noopener">Wikimedia Commons</a> / CC BY 4.0</li>
-          <li>ブナとシダ／トウヒの森（スウェーデン）— W.carter / Wikimedia Commons / CC0（<a href="https://commons.wikimedia.org/wiki/File:Beech_and_ferns_in_Gullmarsskogen.jpg" rel="noopener">1</a> · <a href="https://commons.wikimedia.org/wiki/File:Spruce_forest_at_Holma.jpg" rel="noopener">2</a>）</li>
-          <li>Kathleen Lake（ユーコン、カナダ）— Jakub Fryš / <a href="https://commons.wikimedia.org/wiki/File:Evening_on_Kathleen_Lake.jpg" rel="noopener">Wikimedia Commons</a> / CC BY-SA 4.0</li>
-          <li>夕暮れの富士山（日本）— Romain Guy / <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg" rel="noopener">Wikimedia Commons</a> / CC0</li>
+          <li>朝の光が差す森（ローループの森、ドイツ）— Dietmar Rabich / <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Rorup,_NSG_Roruper_Holz_--_2021_--_8187-91.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>Skútuá Valley（アイスランド）— ThibautRe / <a href="https://commons.wikimedia.org/wiki/File:Sk%C3%BAtu%C3%A1_valley_seen_from_Siglufj%C3%B6r%C3%B0ur_(2024).jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>タトラ山脈の冬（ポーランド）— Radek Kucharski / <a href="https://commons.wikimedia.org/wiki/File:Winter_in_Tatry_Mountains_-_Poland.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          <li>11月の霧と木立（ユトリベルク、スイス）— Kuhnmi / <a href="https://commons.wikimedia.org/wiki/File:Baumsilhouetten_am_Uetliberg_mit_Novembernebel_und_Sonnenstrahlen.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>Lac de Veret（フランス）— Tournasol7 / <a href="https://commons.wikimedia.org/wiki/File:Pointe_de_Veret_from_Lac_de_Veret_(5).jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          <li>ブナとシダ／トウヒの森（スウェーデン）— W.carter / Wikimedia Commons / <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>（<a href="https://commons.wikimedia.org/wiki/File:Beech_and_ferns_in_Gullmarsskogen.jpg" rel="noopener">1</a> · <a href="https://commons.wikimedia.org/wiki/File:Spruce_forest_at_Holma.jpg" rel="noopener">2</a>）</li>
+          <li>Kathleen Lake（ユーコン、カナダ）— Jakub Fryš / <a href="https://commons.wikimedia.org/wiki/File:Evening_on_Kathleen_Lake.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>夕暮れの富士山（日本）— Romain Guy / <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg" rel="noopener">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
         </ul>
       </details>
     </div>
