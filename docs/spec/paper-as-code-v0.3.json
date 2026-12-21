@@ -1,0 +1,168 @@
+{
+  "schema_version": "0.3.0",
+  "id": "platanon-paper-as-code-spec",
+  "title": "PLATANON Paper-as-Code Specification",
+  "version": "0.3",
+  "status": "pre-launch-baseline",
+  "updated": "2026-12-18",
+  "publisher": "ISS (Institute for Sustainable Society)",
+  "canonical_url": "https://platanon.org/spec/",
+  "charter_url": "https://platanon.org/editorial/",
+  "charter_version": "v0.3",
+  "license": "CC BY 4.0",
+  "benchmark_lineage": [
+    {
+      "project": "JOSS",
+      "reference": "GitHub Issue/PR open review and automated DOI publication"
+    },
+    {
+      "project": "Quarto / Manubot",
+      "reference": "Text-first reproducible multi-format build from Markdown and code"
+    },
+    {
+      "project": "eLife",
+      "reference": "Open peer review reports and versioned publication records"
+    },
+    {
+      "project": "RO-Crate / W3C PROV / JATS / COAR Notify",
+      "reference": "Interoperable packaging, provenance, XML exchange, and correction signaling"
+    }
+  ],
+  "core_mechanisms": [
+    {
+      "id": "INV-01",
+      "name": "Claim-to-Code Binding",
+      "summary": "The build stops if a registered value in the text or claims/sku.yaml disagrees with build/metrics.json. A match can still reproduce an error in the analysis."
+    },
+    {
+      "id": "INV-02",
+      "name": "Frozen Pre-Review Envelope",
+      "summary": "Reviewers compare the manuscript, data and criteria with the hashes recorded in reviews/envelope.sha256. The hashes alone cannot establish when the record was made."
+    },
+    {
+      "id": "INV-03",
+      "name": "3-Family Adversarial AI Audit + Named Human Adjudication",
+      "summary": "Two model families examine methods and alternative explanations separately. A third records its own findings before reading theirs. Human rulings are reported separately."
+    },
+    {
+      "id": "INV-04",
+      "name": "Semantic Claim Diff & Correction Propagation",
+      "summary": "A comparison of structured claims (SKUs) flags revisions for review. A change of one digit can alter a conclusion. A rewrite can leave it intact."
+    },
+    {
+      "id": "INV-05",
+      "name": "Dual-Native Academic Interoperability",
+      "summary": "The specification pairs HTML and PDF with a JSON record of the analysis and review. RO-Crate and JATS support is planned in stages."
+    },
+    {
+      "id": "INV-06",
+      "name": "Living Counter-Evidence & Open Challenge Credits",
+      "summary": "A Challenge Issue links a replication or objection to the claim it tests and credits the contributor."
+    }
+  ],
+  "package_structure": {
+    "root": "articles/<article-id>/",
+    "files": [
+      {
+        "path": "paper.yaml",
+        "format": "YAML",
+        "role": "Metadata (ID, type, 4-tier status, version, DOI, CRediT, COI)"
+      },
+      {
+        "path": "manuscript.qmd",
+        "format": "Quarto Markdown (1 sentence/line)",
+        "role": "Primary manuscript prose"
+      },
+      {
+        "path": "references.bib",
+        "format": "BibTeX",
+        "role": "References with mandatory DOI/PMID/arXiv/ISBN/URL"
+      },
+      {
+        "path": "claims/sku.yaml",
+        "format": "YAML",
+        "role": "Structured Scientific Knowledge Units (SKU)"
+      },
+      {
+        "path": "data/*.csv",
+        "format": "CSV / TSV",
+        "role": "Public empirical datasets"
+      },
+      {
+        "path": "data/manifest.sha256",
+        "format": "SHA-256 text",
+        "role": "Input cryptographic integrity manifest"
+      },
+      {
+        "path": "figures/fig*.py",
+        "format": "Python / R / Vega-Lite",
+        "role": "Deterministic figure scripts outputting SVG + build/metrics.json"
+      },
+      {
+        "path": "figures/tab*.py",
+        "format": "Python / R",
+        "role": "Deterministic table generators"
+      },
+      {
+        "path": "assets/*",
+        "format": "JPG / PNG / WebP / SVG",
+        "role": "Embedded editorial illustrations and photography"
+      },
+      {
+        "path": "reviews/envelope.sha256",
+        "format": "SHA-256 text",
+        "role": "Frozen pre-review envelope"
+      },
+      {
+        "path": "reviews/review_record.json",
+        "format": "JSON (W3C PROV-aligned)",
+        "role": "Complete multi-model and human adjudication record"
+      },
+      {
+        "path": "reviews/validation_report.md",
+        "format": "Markdown",
+        "role": "Human-readable open validation summary"
+      }
+    ]
+  },
+  "color_palette": {
+    "name": "Botanical Dual Contrast (Warm Archival Paper)",
+    "paper": "#F3F2EC",
+    "surface": "#EBE8DF",
+    "ink": "#182421",
+    "muted": "#556660",
+    "rule": "#C3CEC7",
+    "accent_primary": "#193831",
+    "accent_secondary": "#395E51",
+    "semantic_alert": "#B84A27",
+    "max_chromatic_hues": 2
+  },
+  "shared_ci_pipeline": [
+    {
+      "stage": 1,
+      "name": "Verify inputs and compute",
+      "detail": "Verify SHA-256 manifest; execute figure/table scripts in isolated runner to emit SVG, tables, and build/metrics.json."
+    },
+    {
+      "stage": 2,
+      "name": "Claim-to-Code & Editorial Audit",
+      "detail": "Run numeric regression checks against metrics.json, check_editorial.py (palette standard, citations), and review_record schema validation."
+    },
+    {
+      "stage": 3,
+      "name": "Semantic Diff Classification",
+      "detail": "Suggest minor or major revision from SKU changes. Check the impact on conclusions before assigning the version."
+    },
+    {
+      "stage": 4,
+      "name": "Dual-Native Render",
+      "detail": "Render HTML, A4 PDF and JSON. RO-Crate and JATS XML are planned extensions."
+    },
+    {
+      "stage": 5,
+      "name": "Verified Release & Propagation",
+      "detail": "Post PR diff preview; on approved release tag, publish cleared package to platanon.org and signal linked SKU updates."
+    }
+  ],
+  "implementation_note": "Proposed workflow. End-to-end implementation has not been verified."
+}

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editorial Charter &amp; Policies — PLATANON</title>
+  <meta name="description" content="Editorial charter, publication status tiers, AI governance, seven-stage Human–AI collaborative validation protocol, Diamond Open Access licensing, and COPE-aligned versioning and retraction policies of PLATANON.">
+  <meta property="og:title" content="Editorial Charter &amp; Policies — PLATANON">
+  <meta property="og:description" content="Transparent governance, independent multi-model AI auditing with named human adjudication, Diamond Open Access, and strict anti-silent-edit versioning.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/reading.css">
+  <link rel="stylesheet" href="../assets/css/editorial.css">
+  <link rel="alternate" hreflang="ja" href="../ja/editorial/">
+</head>
+<body>
+  <a class="skip" href="#contents">Skip to contents</a>
+  <header class="hd">
+    <div class="w hd-i">
+      <a class="hd-brand" href="../" aria-label="PLATANON Home">
+        <img src="../assets/brand/wordmark.svg" alt="PLATANON" width="142" height="30">
+      </a>
+      <p class="hd-sub">EDITORIAL CHARTER &amp; POLICIES</p>
+      <nav class="hd-nav" aria-label="Header Navigation">
+        <a class="hd-lang" href="../ja/editorial/" lang="ja">日本語</a>
+        <a class="jump" href="#contents">Contents</a>
+        <a class="hd-link" href="../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="w hero-i">
+        <img class="hero-emblem" src="../assets/brand/emblem-black.svg" alt="PLATANON emblem" width="180" height="120">
+        <p class="kicker">CHARTER v0.3 · PROTOCOL v0.1 · UPDATED 2026-12-18 (PRE-LAUNCH)</p>
+        <h1>Editorial Charter &amp; Policies</h1>
+        <p class="lead">PLATANON is an independent, Diamond Open Access journal devoted to scientific methodology, reproducibility, and transparent Human–AI collaborative validation. This charter defines how claims are verified, labeled, licensed, revised, and corrected.</p>
+        <nav id="contents" tabindex="-1" class="toc" aria-label="Policy Sections">
+          <a href="#mission">I. Mission &amp; Scope</a>
+          <a href="#tiers">II. Verification Tiers</a>
+          <a href="#ai-governance">III. AI Governance</a>
+          <a href="#protocol">IV. Validation Protocol</a>
+          <a href="#ethics">V. Ethics &amp; Launch Governance</a>
+          <a href="#licensing">VI. Diamond OA &amp; Licensing</a>
+          <a href="#versioning">VII. Versioning &amp; Retraction</a>
+          <a href="#publisher">VIII. Publisher</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="w body-grid">
+      <aside class="side-nav" aria-label="Section Index">
+        <p class="side-kicker">CONTENTS</p>
+        <ol>
+          <li><a href="#mission">Mission &amp; Scope</a></li>
+          <li><a href="#tiers">Verification Tiers</a></li>
+          <li><a href="#ai-governance">AI Governance</a></li>
+          <li><a href="#protocol">Validation Protocol</a></li>
+          <li><a href="#ethics">Ethics &amp; Launch Governance</a></li>
+          <li><a href="#licensing">Diamond OA &amp; Licensing</a></li>
+          <li><a href="#versioning">Versioning &amp; Retraction</a></li>
+          <li><a href="#publisher">Publisher &amp; Colophon</a></li>
+        </ol>
+      </aside>
+
+      <article class="doc">
+        <!-- I. Mission & Scope -->
+        <section id="mission" class="sec">
+          <p class="sec-num">ARTICLE I</p>
+          <h2>Mission &amp; Scope</h2>
+          <p>Every publication and structured Scientific Knowledge Unit (SKU) issued by PLATANON is governed by six foundational norms: <strong>observation, empirical grounding, falsifiability, reproducibility, transparency, and self-correction</strong>.</p>
+          <p>Scientific progress depends as much on scrutiny as on novelty. PLATANON treats <strong>replications, refutations, negative or null findings, and methodological corrections</strong> as contributions equal in standing to original discoveries.</p>
+          <div class="callout">
+            <p class="callout-title">Launch Phase Scope (Phase 1)</p>
+            <p>The opening publications will include a founding statement, methods notes and empirical studies. External submissions are paused until independent editorial oversight is in place.</p>
+          </div>
+        </section>
+
+        <!-- II. Verification Tiers -->
+        <section id="tiers" class="sec">
+          <p class="sec-num">ARTICLE II</p>
+          <h2 id="tiers-title">Publication Status &amp; Four Verification Tiers</h2>
+          <p>Each version lists the article type, version number, one of the four review labels below and whether independent human peer review took place.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tiers-title">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Status Tier</th>
+                  <th scope="col">Minimum Requirements</th>
+                  <th scope="col">Interpretation and limits</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Peer-Reviewed</strong></td>
+                  <td>Evaluation by at least two independent human domain reviewers plus a conflict-free editorial decision (optionally paired with open AI validation records).</td>
+                  <td>External experts reviewed this version. Errors may remain.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Human–AI Validated</strong></td>
+                  <td>Mechanical checks and multi-model AI review/audit (Stages 0–3), plus <strong>named human adjudication against primary sources (Stage 4)</strong> and author revision (Stage 5).</td>
+                  <td>Verified by a named human editor against primary sources; explicitly distinguished from independent external human peer review.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. AI-Reviewed</strong><br><span class="muted">(AI-Only Review)</span></td>
+                  <td>Frozen plan (Stage 0), mechanical checks (Stage 1), independent reviews by distinct model families A &amp; B (Stage 2), third-family audit C (Stage 3), and full publication of all prompts, model versions, SHA-256 hashes, and raw outputs (including unfavorable, empty, or failed runs).</td>
+                  <td>Permanently badged <strong>“AI-Reviewed Only — No Human Peer Review”</strong>. Single-model approval is prohibited; trials with fewer than three families must be labeled <em>AI-Reviewed (Partial Trial)</em> and do not meet the full requirements. Not to be used alone as a direct basis for clinical, medical, or policy decisions.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Working Paper / Method Note</strong></td>
+                  <td>Publicly archived draft or methodological specification with explicit scope, assumptions, and unverified boundaries marked.</td>
+                  <td>Early open record inviting external critique, replication, and subsequent formal validation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <p class="callout-title">Changes in status and accountability</p>
+            <p>When a version meets the requirements for another tier, its new label is recorded alongside the earlier history. Serious concerns are handled under Article VII. AI review documents criticism. Named authors and editors remain responsible for the work.</p>
+          </div>
+        </section>
+
+        <!-- III. AI Governance -->
+        <section id="ai-governance" class="sec">
+          <p class="sec-num">ARTICLE III</p>
+          <h2>AI Governance &amp; Red Lines</h2>
+          <p>Authors and editors may use AI to check citations, run code and examine alternative explanations. The following rules apply to every review category.</p>
+          <ul class="rule-list">
+            <li><strong>No undisclosed AI use</strong> — Every stage in which AI was used (drafting, analysis, or review) must be disclosed together with the exact scope verified by humans.</li>
+            <li><strong>No unverified AI-generated manuscript claims</strong> — Authors may not submit AI-generated prose, fabricated citations, or unverified calculations as established fact without human primary-source verification.</li>
+            <li><strong>No truth by AI consensus</strong> — Agreement among multiple AI models is never treated as proof of truth or as equivalent to human peer review; <code>AI-Reviewed</code> records expose critiques and failure modes rather than voting on validity.</li>
+            <li><strong>No delegation of accountability</strong> — Across all four tiers—including <code>AI-Reviewed</code>—final scientific, methodological, and ethical accountability always rests with named human authors and editors.</li>
+          </ul>
+        </section>
+
+        <!-- IV. Human-AI Collaborative Validation Protocol -->
+        <section id="protocol" class="sec">
+          <p class="sec-num">ARTICLE IV</p>
+          <h2 id="protocol-title">Seven-Stage Human–AI Collaborative Validation Protocol</h2>
+          <p>The seven stages describe the full workflow. Each version reports the steps completed, any omissions and their reasons. Separate assessments reduce direct influence between models, but models may share errors.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="protocol-title">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Actor</th>
+                  <th scope="col">Action &amp; Public Record</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>0. Frozen Plan</strong></td>
+                  <td>Publisher</td>
+                  <td>Locks manuscript version/SHA-256 hash, primary sources, evaluation rubric, model selection rationale, and dispute procedure prior to review. Post-hoc changes require a logged diff and reason.</td>
+                </tr>
+                <tr>
+                  <td><strong>1. Mechanical Checks</strong></td>
+                  <td>Scripts / Human</td>
+                  <td>Verifies primary citations, numerical consistency, and reproducible code execution. Explicitly distinguishes pass, fail, and non-executable items.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Independent AI Reviews</strong></td>
+                  <td>Models A &amp; B<br><span class="muted">(distinct families)</span></td>
+                  <td>Evaluate the identical hashed manuscript and rubric without seeing each other’s output. Model A focuses on methodology and reproducibility; Model B focuses on refutation and alternative explanations.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Cross-Model Audit</strong></td>
+                  <td>Model C<br><span class="muted">(third family)</span></td>
+                  <td>First records an independent provisional reading from the manuscript and primary sources alone; only then inspects A and B to audit citations, calculations, inferential leaps, omissions, and bias signals.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Named Human Adjudication</strong></td>
+                  <td>Named Editor</td>
+                  <td>Checks every major finding and audit discrepancy against primary sources. Records accept, reject, or defer with explicit reasoning—including any errors made by Model C. Unresolved items remain openly marked.</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Author Response &amp; Revision</strong></td>
+                  <td>Author &amp; Editor</td>
+                  <td>Links each critique ID to the author’s response and exact revised passage. Major edits trigger targeted re-verification; both prior and revised records are preserved.</td>
+                </tr>
+                <tr>
+                  <td><strong>6. Publication &amp; Re-verification</strong></td>
+                  <td>Publisher &amp; Readers</td>
+                  <td>Publishes human-readable HTML/PDF alongside machine-readable JSON validation records (aligned with W3C PROV concepts) and SHA-256 checksums. Reader challenges are assigned permanent IDs linked to affected claims.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>What readers can check</h3>
+          <ol class="num-list">
+            <li><strong>Traceability</strong> — Third parties can map every public input, model output (including unfavorable, empty, or failed runs), and named human ruling.</li>
+            <li><strong>Independent Verification</strong> — Third parties can inspect the cited primary sources directly to judge the validity of both AI critiques and human rulings.</li>
+            <li><strong>Re-execution</strong> — Where model versions, parameters, and inputs are accessible, others can re-run the protocol to measure stability (without claiming identical verbatim generation).</li>
+          </ol>
+          <p class="fine-note"><strong>Mapping stages to publication tiers:</strong> Completing Stages 0–3 with full public records qualifies an article for <code>AI-Reviewed</code> (explicitly labeled <em>No Human Peer Review</em>). Completing Stage 4 (Named Human Adjudication) and Stage 5 qualifies it for <code>Human–AI Validated</code>. Completing independent review by two or more human domain experts with a conflict-free editorial decision qualifies it for <code>Peer-Reviewed</code>. When fewer than three distinct model families are available during launch trials, the record is labeled <em>Partial Trial</em> with omitted stages and reasons disclosed. Manuscripts are isolated as data to reduce the risk of prompt injection or rhetorical manipulation.</p>
+        </section>
+
+        <!-- V. Research Ethics, COI & Solo-Launch Governance -->
+        <section id="ethics" class="sec">
+          <p class="sec-num">ARTICLE V</p>
+          <h2>Research Ethics, COI &amp; Launch-Phase Governance</h2>
+          <p>Every article must explicitly disclose funding sources, financial and non-financial conflicts of interest (COI), applicable ethics review or consent, and data/code access conditions. Personal data, confidential clinical or institutional records, and private credentials are never placed in public repositories. If the full review record cannot be made public, the article does not qualify for AI-Reviewed under Article II.</p>
+          <div class="callout">
+            <p class="callout-title">Solo-Founder Transparency Rule (Launch Phase)</p>
+            <p>During the initial launch period, publishing, editorial, and production roles are performed by the founder (Yohsuke Takasaki). Whenever the founder is also an author, both roles are prominently disclosed on the article page alongside the exact scope of self-checks versus independent review. The founder cannot make the independent editorial decision on their own paper. The Peer-Reviewed label requires a separate, conflict-free editor. Any serious challenge to a founder-authored piece is marked with a public provisional notice, and final adjudication is deferred until independent external advice is secured.</p>
+          </div>
+        </section>
+
+        <!-- VI. Diamond OA & Licensing -->
+        <section id="licensing" class="sec">
+          <p class="sec-num">ARTICLE VI</p>
+          <h2 id="licensing-title">Diamond Open Access, Copyright &amp; Licensing</h2>
+          <p>PLATANON operates as a <strong>Diamond Open Access</strong> journal: both reading and publishing (APCs) are free of charge. Authors retain full copyright to their work; PLATANON never requires copyright transfer.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="licensing-title">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Asset Type</th>
+                  <th scope="col">Default License</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Article Text &amp; Original Figures</td>
+                  <td><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></td>
+                  <td>Permits sharing, adaptation, text/data mining, and knowledge-graph integration with attribution.</td>
+                </tr>
+                <tr>
+                  <td>Reproducible Analysis Code</td>
+                  <td>MIT or Apache-2.0</td>
+                  <td>Recommended standard for all public analysis scripts and verification pipelines.</td>
+                </tr>
+                <tr>
+                  <td>Original Datasets</td>
+                  <td>CC0 1.0 or CC BY 4.0</td>
+                  <td>Structured for direct third-party replication and meta-analytic reuse.</td>
+                </tr>
+                <tr>
+                  <td>Third-Party &amp; Non-Copyrightable Material</td>
+                  <td>Per-asset notice</td>
+                  <td>Never bundled under a blanket license; individual rights, sources, and restrictions are displayed per item.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VII. Versioning, Corrections & Retractions -->
+        <section id="versioning" class="sec">
+          <p class="sec-num">ARTICLE VII</p>
+          <h2 id="versioning-title">Semantic Versioning, Corrections &amp; Retractions</h2>
+          <p><strong>Silent post-publication editing is strictly prohibited.</strong> Every change after release is logged with a semantic version number, timestamp, and public changelog:</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="versioning-title">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">Scope of Change</th>
+                  <th scope="col">Required Public Procedure</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>v1.0</code></td>
+                  <td>Initial Release</td>
+                  <td>Registers persistent article identifier/DOI and archives version metadata and file hashes.</td>
+                </tr>
+                <tr>
+                  <td><code>v1.1</code> (Minor)</td>
+                  <td>Typographical fixes, figure legibility, broken-link repairs with zero impact on data or conclusions.</td>
+                  <td>Records exact changes in the article’s public <em>Version History</em> section.</td>
+                </tr>
+                <tr>
+                  <td><code>v2.0</code> (Major)</td>
+                  <td>Numerical corrections, Living Evidence updates, or revised analytical models.</td>
+                  <td>Displays a prominent <em>Correction / Update Notice</em> at the top of the article, preserves bidirectional links to the prior version/DOI, and issues a new version DOI.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>In cases of serious data fabrication, irreproducible fatal calculation error, or ethical breach, PLATANON follows the principles of the <a href="https://publicationethics.org/" rel="noopener">Committee on Publication Ethics (COPE)</a>. <strong>Published articles are never silently deleted.</strong> Instead, a permanent <code>EXPRESSION OF CONCERN</code> or <code>RETRACTED</code> banner is affixed to the article header, stating the date, public rationale, and exact impact on linked Scientific Knowledge Units.</p>
+        </section>
+
+        <!-- VIII. Publisher -->
+        <section id="publisher" class="sec">
+          <p class="sec-num">ARTICLE VIII</p>
+          <h2 id="publisher-title">Publisher &amp; Colophon</h2>
+          <p><strong>PLATANON</strong> is published by <strong>ISS</strong> (Institute for Sustainable Society / 一般社団法人 持続可能社会推進機構, Japan) as an independent open-science initiative.</p>
+          <p>Send corrections and objections through <a href="https://github.com/iss-or-jp/platanon/issues/new">GitHub Issues</a>. Include the page URL, version, location and supporting evidence. Submissions are public. Omit personal information and confidential material.</p>
+
+          <h3>Document Version History</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="publisher-title">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Summary of Changes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>v0.3</code></td>
+                  <td>2026-12-18</td>
+                  <td>Formally introduced the four mutually exclusive verification tiers (<code>Peer-Reviewed</code>, <code>Human–AI Validated</code>, <code>AI-Reviewed</code>, and <code>Working Paper / Method Note</code>), mandatory safeguards and non-equivalence labeling for AI-only review, progressive validation rules, and exact mapping to the seven-stage protocol.</td>
+                </tr>
+                <tr>
+                  <td><code>v0.2</code></td>
+                  <td>2026-12-18</td>
+                  <td>Expanded to eight formal articles incorporating the seven-stage Human–AI collaborative validation protocol (v0.1), Diamond Open Access per-asset licensing, semantic versioning, COPE-aligned retraction standards, and solo-founder launch governance. Scheduled to become <code>v1.0</code> upon Volume I release.</td>
+                </tr>
+                <tr>
+                  <td><code>v0.1</code></td>
+                  <td>2026-11-30</td>
+                  <td>Initial pre-launch editorial overview (drafted under the working title <em>Principle</em>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="ft">
+    <div class="w ft-i">
+      <p class="ft-brand">PLATANON — An AI-Native Journal <span>/ Published by ISS</span></p>
+      <div class="hd-nav">
+        <a class="ft-back" href="../spec/">Paper-as-Code Spec</a>
+        <a class="ft-back" href="../">Return to Teaser</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/editorial.js"></script>
+</body>
+</html>

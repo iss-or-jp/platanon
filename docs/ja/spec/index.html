@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper-as-Code 仕様 v0.3 — PLATANON</title>
+  <meta name="description" content="PLATANONの創刊前仕様。論文の数値を解析結果と照合し、指摘から修正までを記録する手順を紹介します。">
+  <meta property="og:title" content="Paper-as-Code 仕様 v0.3 — PLATANON">
+  <meta property="og:description" content="PLATANONの創刊前仕様。論文の数値を解析結果と照合し、指摘から修正までを記録する手順を紹介します。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/spec.css">
+  <link rel="stylesheet" href="../../assets/css/reading.css">
+  <style>
+    :root {
+      --display: "Shippori Mincho", "Cormorant Garamond", serif;
+      --body: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+    }
+    body { font-size: 16px; line-height: 2; }
+    .hero h1 { font-size: clamp(28px, 3.8vw, 44px); line-height: 1.4; }
+    .sec-head h2 { font-size: clamp(23px, 2.5vw, 32px); line-height: 1.45; }
+    .card h3, .mini-card h3, .tier-step h3, .ci-step h3, .ai-strip h3 { font-size: 19px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <header class="hd">
+    <div class="w hd-i">
+      <a class="hd-brand" href="../" aria-label="PLATANON トップ">
+        <img src="../../assets/brand/wordmark.svg" alt="PLATANON" width="142" height="30">
+      </a>
+      <p class="hd-sub">PAPER-AS-CODE 仕様 v0.3</p>
+      <nav class="hd-nav" aria-label="ナビゲーション">
+        <a class="hd-lang" href="../../spec/" lang="en">EN</a>
+        <a class="hd-link" href="../editorial/">編集方針</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="w hero-inner">
+        <p class="kicker">SPECIFICATION v0.3 · CHARTER v0.3 準拠 · 2026-12-18</p>
+        <h1>PLATANON の論文ができるまで</h1>
+        <p class="lead">創刊前の設計仕様です。本文の主張と、データ、解析コード、検証記録をどう結びつけるかを示します。全工程の実装と通しの検証は完了していません。</p>
+        <div class="format-bar">
+          <a class="btn btn-primary" href="platanon-paper-as-code-v0.3-ja.pdf">印刷用 PDF（v0.3）</a>
+          <a class="btn btn-ghost" href="../../spec/paper-as-code-v0.3.json">機械可読 JSON（v0.3）</a>
+          <a class="btn btn-ghost" href="../editorial/">編集憲章 v0.3</a>
+        </div>
+        <nav class="toc" aria-label="目次">
+          <a href="#what-is-git">1. Git を使う理由</a>
+          <a href="#innovations">2. 6つの仕組み</a>
+          <a href="#architecture">3. 全体の流れ</a>
+          <a href="#diff">4. 1文1行の差分</a>
+          <a href="#package">5. 論文の中身</a>
+          <a href="#review-tiers">6. レビューと4区分</a>
+          <a href="#pipeline">7. 共有自動ビルド</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section id="what-is-git" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">01 — はじめに</p>
+          <h2>原稿をGitで管理する理由</h2>
+          <p>Gitでは、原稿の変更をコミットという単位で記録します。下の例では、年齢層についての指摘に番号（Issue #12）を付け、修正案から元の議論をたどれるようにします。</p>
+        </div>
+        <figure class="trace">
+          <ol><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9h30l12 12v50H19zM49 9v13h12M28 31h24M28 39h24M28 47h16M28 55h20"/><path stroke="#b84a27" stroke-width="4" d="M28 47h16"/></svg><b>原稿の42行目</b><span>全世代で同じ傾向？</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h58v39H42L26 66V53H11zM22 25h32M22 34h38M22 43h25"/></svg><b>Issue #12</b><span>若年層の精度を確認</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h52v64H14zM23 19h29M23 61h20M22 48h10M27 43v10M39 48h19"/><path stroke="#b84a27" d="M22 32h10M39 32h15"/></svg><b>一文を修正</b><span>推定の幅を書き添える</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18v44M56 20v10Q56 42 43 42H24"/><g fill="var(--paper)"><circle cx="24" cy="16" r="6"/><circle cx="56" cy="16" r="6"/><circle cx="24" cy="42" r="6"/><circle cx="24" cy="64" r="6" fill="currentColor"/></g></svg><b>改訂版</b><span>指摘と変更を結ぶ</span></li></ol>
+          <figcaption><a href="#diff">42行目の修正前後を比べる ↓</a></figcaption>
+        </figure>
+        </div>
+    </section>
+
+    <!-- Chapter 2: 中核となる6つの仕組み + 比較 -->
+    <section id="innovations" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">02 — 中核となる6つの仕組み</p>
+          <h2>読者が確かめられること</h2>
+          <p>機械で照合する項目と、資料を読んで判断する項目を分けて記録します。</p>
+        </div>
+        <div class="innov-grid">
+          <div class="innov-card">
+            <p class="innov-id">仕組み 01</p>
+            <h3>本文の数値を照合する</h3>
+              <p>本文や claims/sku.yaml に登録した数値が解析出力 build/metrics.json と合わなければ、ビルドを止めます。解析自体が誤っていても、値は一致し得ます。</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">仕組み 02</p>
+            <h3>検証前の記録</h3>
+              <p>原稿、データ、評価基準を、検証前に reviews/envelope.sha256 に記録したハッシュ値と照合します。ハッシュ値だけでは記録時刻を証明できません。</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">仕組み 03</p>
+            <h3>誰が何を調べたか</h3>
+              <p>モデルAは方法を、別系列のBはほかの説明が成り立つかを調べます。第3系列のCは自分の所見を記録してから両者の回答を読みます。人による裁定は別に記録します。</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">仕組み 04</p>
+            <h3>結論に関わる変更</h3>
+              <p>主張ごとの記録（SKU）を前の版と比べ、結論への影響を確認します。数字が1桁変わるだけで、結論が変わることもあります。</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">仕組み 05</p>
+            <h3>公開形式</h3>
+              <p>本文のHTML・PDFに、解析と検証の経緯を記したJSONを添える設計です。RO-CrateとJATSへの対応は段階的に進めます。</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">仕組み 06</p>
+            <h3>追試の記録</h3>
+              <p>追試や異議を寄せた人の名前と検証内容を、対象の主張に紐づけて記録します（Challenge Issue）。</p>
+          </div>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- Chapter 3: SVG Diagram -->
+    <section id="architecture" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">03 — 全体の流れ</p>
+          <h2>原稿から公開まで</h2>
+          <p>図は編集者が指摘を裁定する場合の例です。実施する検証の範囲は公開区分によって異なります。</p>
+        </div>
+        <div class="diagram-frame">
+          <a href="../../assets/brand/platanon-architecture-ja.svg" aria-label="図を原寸で開く"><img src="../../assets/brand/platanon-architecture-ja.svg" alt="原稿、検証、組版、公開と訂正の流れ" width="1200" height="675"></a>
+          <p class="diagram-cap">図1　工程1〜4でファイルを作成し、工程5で承認済みの版を公開します。訂正は該当する主張に紐づけます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Diff -->
+    <section id="diff" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">04 — 1文1行ルール</p>
+          <h2>一文の変更を追う</h2>
+          <p>原稿は1文ずつ改行し、Gitで変更箇所を探しやすくします。架空のコホート研究を例にします。一方の年齢層で推定の幅が広くても、それだけで年齢層による違いがあるとは言えません。</p>
+        </div>
+        <div class="diff-box" aria-label="レビュー指摘による修正差分の構造例">
+          <div class="diff-bar">
+            <span>manuscript.qmd · 構造例 · Fixes #12（検証・人間裁定の反映）</span>
+            <span class="diff-badge">差分の構造例</span>
+          </div>
+          <div class="diff-lines">
+            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>事前規定の変量効果モデルにより、4地域の前向きコホート研究で得た発生率比を統合した。</span></div>
+            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>どの年齢層でも曝露群の発生率は同程度に低かった。</span></div>
+            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>高齢層では非曝露群に比べて曝露群の発生率が低く、若年層では発生率比の信頼区間が広かった。</span></div>
+            <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>重み付けと感度分析はすべて figures/fig01_main.py で再現できる。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Folder & Assets -->
+    <section id="package" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">05 — 論文の中身</p>
+          <h2>論文ごとのファイル構成</h2>
+          <p>公開データを使う場合の例です。データとコードの利用条件は各論文に明記します。</p>
+        </div>
+        <figure class="routes-fig">
+          <figcaption>入力ファイルと出力の対応</figcaption>
+          <div><b>manuscript.qmd</b><span>本文の組版</span><b>HTML · PDF</b></div>
+          <div><b>data/ + figures/</b><span>解析を実行</span><b>SVG · metrics.json</b></div>
+        </figure>
+        <div class="split-grid">
+          <div class="tree-box">
+<pre>articles/PLA-2026-001/
+├─ paper.yaml           <span class="cm"># 記事ID・区分・版・DOI</span>
+├─ manuscript.qmd       <span class="cm"># 本文（1文1行）</span>
+├─ references.bib       <span class="cm"># 参考文献（DOI/URL付）</span>
+├─ claims/
+│  └─ sku.yaml          <span class="cm"># 構造化主張（SKU）</span>
+├─ data/
+│  ├─ dataset.csv       <span class="cm"># 公開データ</span>
+│  └─ manifest.sha256   <span class="cm"># 照合用ハッシュ</span>
+├─ figures/
+│  ├─ fig01_main.py     <span class="cm"># データ→図(SVG)生成</span>
+│  └─ tab01_summary.py  <span class="cm"># データ→表生成</span>
+├─ assets/
+│  └─ illus01.jpg       <span class="cm"># 挿絵</span>
+└─ reviews/
+   ├─ envelope.sha256
+   ├─ review_record.json
+   └─ validation_report.md</pre>
+          </div>
+          <div class="asset-cards">
+            <div class="mini-card">
+              <h3>データから描く図</h3>
+              <p>解析スクリプトからSVG図と照合用の推定値を出力します。</p>
+            </div>
+            <div class="mini-card">
+              <h3>SVGとMermaid</h3>
+              <p>図のラベルや矢印の変更をテキストで追えます。</p>
+            </div>
+            <div class="mini-card">
+              <h3>CSVから作る表</h3>
+              <p>列ごとに単位と丸め方を確かめます。</p>
+            </div>
+            <div class="mini-card">
+              <h3>画像の保存先</h3>
+              <p>assets/ に保存し、画像ごとに出典とライセンスを記載します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Review & 4 Tiers -->
+    <section id="review-tiers" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">06 — レビューと4つの公開区分</p>
+          <h2>この版はどこまで検証されたか</h2>
+          <p>指摘を1件ずつIssueに記録します。版番号は改訂の履歴を、公開区分は受けた検証を示します。検証を重ねても誤りは残り得ます。</p>
+        </div>
+        <figure class="audit-map">
+          <figcaption>AIが回答を照合するタイミング</figcaption>
+          <div class="audit-flow">
+            <b>同じ原稿</b>
+            <ul><li><strong>A</strong>方法と再現性</li><li><strong>B</strong>反証と別の説明</li><li><strong>C</strong>先に独自の所見を記録</li></ul>
+            <b>CがA・Bの回答を監査</b>
+          </div>
+          <p>最初の評価では、A・B・Cは互いの回答を読みません。独立した専門家による査読の有無は別に示します。</p>
+        </figure>
+        <div class="tier-steps">
+          <div class="tier-step t1">
+            <p class="tier-num">TIER 4</p>
+            <h3>Working Paper / Method Note</h3>
+              <p>対象範囲と仮定、未検証の点を明記した公開稿または方法ノート。</p>
+          </div>
+          <div class="tier-step t2">
+            <p class="tier-num">TIER 3</p>
+            <h3>AI-Reviewed</h3>
+              <p>3系列のモデルを用い、工程0〜3の全記録を公開。AI-Reviewed Only — 人間査読未実施。</p>
+          </div>
+          <div class="tier-step t3">
+            <p class="tier-num">TIER 2</p>
+            <h3>Human–AI Validated</h3>
+              <p>工程5まで実施。記名編集者が一次資料で指摘を裁定し、著者が改訂。</p>
+          </div>
+          <div class="tier-step t4">
+            <p class="tier-num">TIER 1</p>
+            <h3>Peer-Reviewed</h3>
+              <p>独立した専門家2名以上による査読と、利益相反のない編集判断。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7: Shared CI & AI Spec -->
+    <section id="pipeline" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">07 — 共有自動ビルド</p>
+          <h2>公開までの5工程</h2>
+          <p>ビルドでファイルを検査し、公開版を作成します。公開前に編集者が変更内容を確認します。</p>
+        </div>
+        <div class="ci-grid">
+          <div class="ci-step">
+            <p class="num">STAGE 01</p>
+            <h3>図表の生成</h3>
+              <p>入力のハッシュを照合し、隔離環境で図表と照合用の数値を生成します。</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 02</p>
+            <h3>照合と検査</h3>
+              <p>登録した数値、引用、配色、検証記録を検査します。</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 03</p>
+            <h3>主張の比較</h3>
+              <p>主張の差分から改訂区分の候補を出し、結論への影響を確認します。</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 04</p>
+            <h3>組版</h3>
+              <p>HTML、A4判PDF、JSONを作成します。</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 05</p>
+            <h3>公開</h3>
+              <p>承認済みのファイルだけを公開し、訂正を関連先に通知します。</p>
+          </div>
+        </div>
+
+        <div class="ai-strip">
+          <div>
+            <h3>機械可読仕様（JSON）</h3>
+              <p>ファイル構成、検証の仕組み、配色、ビルド工程を収録しています。</p>
+          </div>
+          <div class="format-bar" style="margin-bottom:0">
+            <a class="btn btn-primary" href="../../spec/paper-as-code-v0.3.json">JSON 仕様（v0.3）</a>
+            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.3-ja.pdf">印刷用 PDF（v0.3）</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="w ft-i">
+      <p class="ft-brand">PLATANON — Paper-as-Code 仕様 v0.3 <span>/ Published by ISS · CC BY 4.0</span></p>
+      <div class="ft-links">
+        <a href="../">トップ</a>
+        <a href="../editorial/">編集憲章</a>
+        <a href="../../spec/" lang="en">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper-as-Code Specification v0.3 — PLATANON</title>
+  <meta name="description" content="Pre-launch specification for checking reported numbers against analysis outputs and tracking revisions from review to publication.">
+  <meta property="og:title" content="Paper-as-Code Specification v0.3 — PLATANON">
+  <meta property="og:description" content="Pre-launch specification for checking reported numbers against analysis outputs and tracking revisions from review to publication.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/spec.css">
+  <link rel="stylesheet" href="../assets/css/reading.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="hd">
+    <div class="w hd-i">
+      <a class="hd-brand" href="../" aria-label="PLATANON Home">
+        <img src="../assets/brand/wordmark.svg" alt="PLATANON" width="142" height="30">
+      </a>
+      <p class="hd-sub">PAPER-AS-CODE SPECIFICATION v0.3</p>
+      <nav class="hd-nav" aria-label="Header Navigation">
+        <a class="hd-lang" href="../ja/spec/" lang="ja">JP</a>
+        <a class="hd-link" href="../editorial/">Editorial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="w hero-inner">
+        <p class="kicker">SPECIFICATION v0.3 · ALIGNED WITH CHARTER v0.3 · 2026-12-18</p>
+        <h1>How a PLATANON Paper Works</h1>
+        <p class="lead">Paper-as-Code v0.3 describes the proposed workflow for our first issue. It specifies how to connect claims to data, code and review records. Implementation and end-to-end testing are still pending.</p>
+        <div class="format-bar">
+          <a class="btn btn-primary" href="platanon-paper-as-code-v0.3.pdf">Print PDF (v0.3)</a>
+          <a class="btn btn-ghost" href="paper-as-code-v0.3.json">Machine-Readable JSON (v0.3)</a>
+          <a class="btn btn-ghost" href="../editorial/">Editorial Charter v0.3</a>
+        </div>
+        <nav class="toc" aria-label="Specification Sections">
+          <a href="#what-is-git">1. Why Git?</a>
+          <a href="#innovations">2. Core Mechanisms</a>
+          <a href="#architecture">3. System Flow</a>
+          <a href="#diff">4. Line-by-Line Diffs</a>
+          <a href="#package">5. Package Layout</a>
+          <a href="#review-tiers">6. Reviews &amp; Tiers</a>
+          <a href="#pipeline">7. Shared Build</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Git from zero -->
+    <section id="what-is-git" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">01 — FIRST PRINCIPLES</p>
+          <h2>Why keep the manuscript in Git?</h2>
+          <p>Git records each saved revision as a commit. In the example below, Issue #12 documents a concern about age groups. The proposed edit links back to that discussion.</p>
+        </div>
+        <figure class="trace">
+          <ol><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9h30l12 12v50H19zM49 9v13h12M28 31h24M28 39h24M28 47h16M28 55h20"/><path stroke="#b84a27" stroke-width="4" d="M28 47h16"/></svg><b>Line 42</b><span>Same pattern at every age?</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h58v39H42L26 66V53H11zM22 25h32M22 34h38M22 43h25"/></svg><b>Issue #12</b><span>Check precision in younger adults</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h52v64H14zM23 19h29M23 61h20M22 48h10M27 43v10M39 48h19"/><path stroke="#b84a27" d="M22 32h10M39 32h15"/></svg><b>Revise one line</b><span>Describe the uncertainty</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18v44M56 20v10Q56 42 43 42H24"/><g fill="var(--paper)"><circle cx="24" cy="16" r="6"/><circle cx="56" cy="16" r="6"/><circle cx="24" cy="42" r="6"/><circle cx="24" cy="64" r="6" fill="currentColor"/></g></svg><b>New revision</b><span>Link the edit to the review</span></li></ol>
+          <figcaption><a href="#diff">Compare both versions of line 42 ↓</a></figcaption>
+        </figure>
+        </div>
+    </section>
+
+    <!-- Chapter 2: Core Mechanisms & Comparison -->
+    <section id="innovations" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">02 — CORE MECHANISMS</p>
+          <h2>What can a reader check?</h2>
+          <p>The record distinguishes automated comparisons from decisions that require reading the evidence.</p>
+        </div>
+        <div class="innov-grid">
+          <div class="innov-card">
+            <p class="innov-id">MECHANISM 01</p>
+            <h3>Checking reported numbers</h3>
+              <p>The build stops if a registered value in the text or claims/sku.yaml disagrees with build/metrics.json. A match can still reproduce an error in the analysis.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">MECHANISM 02</p>
+            <h3>Before review</h3>
+              <p>Reviewers compare the manuscript, data and criteria with the hashes recorded in reviews/envelope.sha256. The hashes alone cannot establish when the record was made.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">MECHANISM 03</p>
+            <h3>Who checked the claim?</h3>
+              <p>Two model families examine methods and alternative explanations separately. A third records its own findings before reading theirs. Human rulings are reported separately.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">MECHANISM 04</p>
+            <h3>Changes to a conclusion</h3>
+              <p>A comparison of structured claims (SKUs) flags revisions for review. A change of one digit can alter a conclusion. A rewrite can leave it intact.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">MECHANISM 05</p>
+            <h3>Publication formats</h3>
+              <p>The specification pairs HTML and PDF with a JSON record of the analysis and review. RO-Crate and JATS support is planned in stages.</p>
+          </div>
+          <div class="innov-card">
+            <p class="innov-id">MECHANISM 06</p>
+            <h3>Credit for replication</h3>
+              <p>A Challenge Issue links a replication or objection to the claim it tests and credits the contributor.</p>
+          </div>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- Chapter 3: Full Flow Visual SVG -->
+    <section id="architecture" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">03 — SYSTEM ARCHITECTURE</p>
+          <h2>From manuscript to publication</h2>
+          <p>The diagram shows a paper with human adjudication. The review steps depend on the publication status.</p>
+        </div>
+        <div class="diagram-frame">
+          <a href="../assets/brand/platanon-architecture-en.svg" aria-label="Open the full diagram"><img src="../assets/brand/platanon-architecture-en.svg" alt="Manuscript, review, build, release and correction workflow" width="1200" height="675"></a>
+          <p class="diagram-cap">Figure 1. Steps 1–4 prepare the files. Step 5 releases the approved version and links corrections to affected claims.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: One sentence per line Diff -->
+    <section id="diff" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">04 — SEMANTIC LINE BREAKS</p>
+          <h2>A change in one sentence</h2>
+          <p>A line break after each sentence makes a revision easier to find in Git. In this fictional cohort study, a wide interval in one group alone cannot establish a difference between age groups.</p>
+        </div>
+        <div class="diff-box" aria-label="Illustrative Git diff linked to a review issue">
+          <div class="diff-bar">
+            <span>manuscript.qmd · Illustrative Example · Fixes #12 (Review &amp; Human Adjudication)</span>
+            <span class="diff-badge">ILLUSTRATIVE DIFF</span>
+          </div>
+          <div class="diff-lines">
+            <div class="diff-line diff-ctx"><span class="diff-ln">41</span><span> </span><span>We pooled rate ratios from prospective cohort studies in four regions under a pre-specified random-effects model.</span></div>
+            <div class="diff-line diff-del"><span class="diff-ln">42</span><span>-</span><span>Exposure was associated with equally low event rates in every age group.</span></div>
+            <div class="diff-line diff-add"><span class="diff-ln">42</span><span>+</span><span>The exposed group had a lower event rate among older adults, while the rate ratio had a wide confidence interval among younger adults.</span></div>
+            <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>Cohort weights and sensitivity checks are reproduced in figures/fig01_main.py.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Folder & 4 Asset Types -->
+    <section id="package" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">05 — INSIDE ONE PAPER</p>
+          <h2>Files for one article</h2>
+          <p>This example uses public data. Each paper must specify access conditions for its data and code.</p>
+        </div>
+        <figure class="routes-fig">
+          <figcaption>Source files and their outputs</figcaption>
+          <div><b>manuscript.qmd</b><span>Typeset prose</span><b>HTML · PDF</b></div>
+          <div><b>data/ + figures/</b><span>Run analysis</span><b>SVG · metrics.json</b></div>
+        </figure>
+        <div class="split-grid">
+          <div class="tree-box">
+<pre>articles/PLA-2026-001/
+├─ paper.yaml           <span class="cm"># ID, tier, version, DOI</span>
+├─ manuscript.qmd       <span class="cm"># Prose (1 sentence / line)</span>
+├─ references.bib       <span class="cm"># Citations with DOI/URL</span>
+├─ claims/
+│  └─ sku.yaml          <span class="cm"># Structured claims (SKU)</span>
+├─ data/
+│  ├─ dataset.csv       <span class="cm"># Empirical data</span>
+│  └─ manifest.sha256   <span class="cm"># Integrity checksums</span>
+├─ figures/
+│  ├─ fig01_main.py     <span class="cm"># Data → SVG chart script</span>
+│  └─ tab01_summary.py  <span class="cm"># Data → Table generator</span>
+├─ assets/
+│  └─ illus01.jpg       <span class="cm"># Embedded editorial art</span>
+└─ reviews/
+   ├─ envelope.sha256
+   ├─ review_record.json
+   └─ validation_report.md</pre>
+          </div>
+          <div class="asset-cards">
+            <div class="mini-card">
+              <h3>Data plots</h3>
+              <p>Scripts generate SVG figures and the estimates used for comparison.</p>
+            </div>
+            <div class="mini-card">
+              <h3>SVG and Mermaid</h3>
+              <p>Text files preserve edits to labels and connections.</p>
+            </div>
+            <div class="mini-card">
+              <h3>Tables from CSV</h3>
+              <p>Check units and rounding against the source columns.</p>
+            </div>
+            <div class="mini-card">
+              <h3>Images in assets/</h3>
+              <p>Record the source and license for each image.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Reviews & 4 Verification Tiers -->
+    <section id="review-tiers" class="band band-alt">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">06 — TRANSPARENT REVIEW &amp; PROGRESSIVE VALIDATION</p>
+          <h2>Which reviews did this version receive?</h2>
+          <p>Each Issue records one critique. The article version tracks changes to the text. Its review label records the checks completed, not the probability that the conclusion is correct.</p>
+        </div>
+        <figure class="audit-map">
+          <figcaption>When can each model see the other reviews?</figcaption>
+          <div class="audit-flow">
+            <b>Same draft</b>
+            <ul><li><strong>A</strong>Methods and reproducibility</li><li><strong>B</strong>Alternative explanations</li><li><strong>C</strong>Record an initial assessment</li></ul>
+            <b>C audits A and B</b>
+          </div>
+          <p>Each model first works without seeing the others’ answers. Independent human peer review is reported separately.</p>
+        </figure>
+        <div class="tier-steps">
+          <div class="tier-step t1">
+            <p class="tier-num">TIER 4</p>
+            <h3>Working Paper / Method Note</h3>
+              <p>The authors state the scope, assumptions and outstanding questions.</p>
+          </div>
+          <div class="tier-step t2">
+            <p class="tier-num">TIER 3</p>
+            <h3>AI-Reviewed</h3>
+              <p>Three model families, Stages 0–3 and full public records. AI-Reviewed Only — No Human Peer Review.</p>
+          </div>
+          <div class="tier-step t3">
+            <p class="tier-num">TIER 2</p>
+            <h3>Human–AI Validated</h3>
+              <p>Through Stage 5, including a named editor’s rulings against primary sources and author revisions.</p>
+          </div>
+          <div class="tier-step t4">
+            <p class="tier-num">TIER 1</p>
+            <h3>Peer-Reviewed</h3>
+              <p>At least two independent human experts and a conflict-free editorial decision.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7: Shared Auto-Build & AI Spec -->
+    <section id="pipeline" class="band">
+      <div class="w">
+        <div class="sec-head">
+          <p class="sec-num">07 — SHARED AUTOMATED BUILD</p>
+          <h2>Five steps to release</h2>
+          <p>The proposed build checks files and prepares the publication. Editors review changes before release.</p>
+        </div>
+        <div class="ci-grid">
+          <div class="ci-step">
+            <p class="num">STAGE 01</p>
+            <h3>Compute</h3>
+              <p>Check input hashes and run the analysis in isolation to generate figures, tables and metrics.</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 02</p>
+            <h3>Audit</h3>
+              <p>Check registered values, citations, colors and the review record.</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 03</p>
+            <h3>Compare claims</h3>
+              <p>Flag possible changes to the conclusion for editorial review before assigning a version.</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 04</p>
+            <h3>Render</h3>
+              <p>Generate HTML, A4 PDF and JSON.</p>
+          </div>
+          <div class="ci-step">
+            <p class="num">STAGE 05</p>
+            <h3>Release</h3>
+              <p>Publish only approved files and notify linked records of corrections.</p>
+          </div>
+        </div>
+
+        <div class="ai-strip">
+          <div>
+            <h3>Specification in JSON</h3>
+              <p>The JSON lists files, mechanisms, colors and build steps.</p>
+          </div>
+          <div class="format-bar" style="margin-bottom:0">
+            <a class="btn btn-primary" href="paper-as-code-v0.3.json">JSON Specification (v0.3)</a>
+            <a class="btn btn-ghost" href="platanon-paper-as-code-v0.3.pdf">Print PDF (v0.3)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="w ft-i">
+      <p class="ft-brand">PLATANON — Paper-as-Code Specification v0.3 <span>/ Published by ISS · CC BY 4.0</span></p>
+      <div class="ft-links">
+        <a href="../">Home</a>
+        <a href="../editorial/">Editorial Charter</a>
+        <a href="../ja/spec/" lang="ja">日本語版</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
