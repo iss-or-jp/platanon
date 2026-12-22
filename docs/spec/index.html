@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paper-as-Code Specification v0.3 — PLATANON</title>
-  <meta name="description" content="Pre-launch specification for checking reported numbers against analysis outputs and tracking revisions from review to publication.">
+  <meta name="description" content="Pre-launch specification for packaging a paper with its data, code, and validation trail—written so non-specialists can trace every number and revision.">
   <meta property="og:title" content="Paper-as-Code Specification v0.3 — PLATANON">
-  <meta property="og:description" content="Pre-launch specification for checking reported numbers against analysis outputs and tracking revisions from review to publication.">
+  <meta property="og:description" content="How PLATANON keeps prose, data, analysis code, and review records together so anyone can follow a claim back to its source.">
   <meta property="og:type" content="website">
   <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/spec.css">
   <link rel="stylesheet" href="../assets/css/reading.css">
+  <link rel="alternate" hreflang="ja" href="../ja/spec/">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -25,7 +26,9 @@
       <p class="hd-sub">PAPER-AS-CODE SPECIFICATION v0.3</p>
       <nav class="hd-nav" aria-label="Header Navigation">
         <a class="hd-lang" href="../ja/spec/" lang="ja">JP</a>
-        <a class="hd-link" href="../editorial/">Editorial</a>
+        <a class="hd-lang" href="../editorial/">Editorial</a>
+        <a class="jump" href="#toc">Contents</a>
+        <a class="hd-link hd-home" href="../">Home</a>
       </nav>
     </div>
   </header>
@@ -33,15 +36,34 @@
   <main id="main">
     <section class="hero">
       <div class="w hero-inner">
-        <p class="kicker">SPECIFICATION v0.3 · ALIGNED WITH CHARTER v0.3 · 2026-12-18</p>
+        <p class="kicker">SPECIFICATION v0.3 · ALIGNED WITH CHARTER v0.3 · 2026-12-18 (GUIDE ADDED 12-19)</p>
         <h1>How a PLATANON Paper Works</h1>
-        <p class="lead">Paper-as-Code v0.3 describes the proposed workflow for our first issue. It specifies how to connect claims to data, code and review records. Implementation and end-to-end testing are still pending.</p>
+        <p class="lead"><strong>Paper-as-Code</strong> is our workflow for keeping a paper’s text, source data, analysis scripts, and review history in one transparent package—so anyone can trace where a number came from and why a sentence changed.<br><em>Note: This is a pre-launch design specification; full implementation and end-to-end testing are still pending.</em></p>
+
+        <div class="intro-strip" aria-label="Three quick takeaways for new readers">
+          <div class="intro-item">
+            <p class="intro-tag">01 · What It Solves</p>
+            <strong>Keep the evidence trail alongside the PDF</strong>
+            <p>Instead of hiding revisions and calculations behind a static file, every number and edit links back to data and review notes.</p>
+          </div>
+          <div class="intro-item">
+            <p class="intro-tag">02 · How to Read</p>
+            <strong>No developer tools needed to read</strong>
+            <p>Readers open normal web pages and A4 PDFs. The underlying code and logs stay open for anyone who wants to inspect the proof.</p>
+          </div>
+          <div class="intro-item">
+            <p class="intro-tag">03 · What It Guarantees</p>
+            <strong>Process transparency, not infallibility</strong>
+            <p>Automation checks whether records match and rules were followed; judging whether a study’s conclusion is right still requires human reading.</p>
+          </div>
+        </div>
+
         <div class="format-bar">
           <a class="btn btn-primary" href="platanon-paper-as-code-v0.3.pdf">Print PDF (v0.3)</a>
           <a class="btn btn-ghost" href="paper-as-code-v0.3.json">Machine-Readable JSON (v0.3)</a>
           <a class="btn btn-ghost" href="../editorial/">Editorial Charter v0.3</a>
         </div>
-        <nav class="toc" aria-label="Specification Sections">
+        <nav id="toc" tabindex="-1" class="toc" aria-label="Specification Sections">
           <a href="#what-is-git">1. Why Git?</a>
           <a href="#innovations">2. Core Mechanisms</a>
           <a href="#architecture">3. System Flow</a>
@@ -58,58 +80,75 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">01 — FIRST PRINCIPLES</p>
-          <h2>Why keep the manuscript in Git?</h2>
-          <p>Git records each saved revision as a commit. In the example below, Issue #12 documents a concern about age groups. The proposed edit links back to that discussion.</p>
+          <h2>New to Git? Think of it as an honest logbook.</h2>
+          <p><strong>Git</strong> is a version-control system originally built for software. Whenever a file is saved over in a word processor, the earlier wording disappears. In Git, every saved change creates a timestamped entry called a <strong>commit</strong>, letting anyone compare before and after.</p>
         </div>
+
+        <div class="explain-grid" style="margin-bottom:28px">
+          <div class="explain-box">
+            <p class="explain-kicker">The Usual Problem</p>
+            <h3>A static PDF hides how the paper evolved</h3>
+            <p>Conventional journals publish only the final PDF. Readers cannot see which reviewer concern led to a revised sentence, or whether a table number was accidentally mistyped from the analysis.</p>
+          </div>
+          <div class="explain-box">
+            <p class="explain-kicker">The PLATANON Approach</p>
+            <h3>Link every critique (Issue) to its exact edit</h3>
+            <p>Each question raised during review gets a numbered card called an <strong>Issue</strong>. In the example below, <strong>Issue #12</strong> asks about precision in younger adults—and the resulting sentence edit links directly back to that discussion.</p>
+          </div>
+        </div>
+
         <figure class="trace">
           <ol><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9h30l12 12v50H19zM49 9v13h12M28 31h24M28 39h24M28 47h16M28 55h20"/><path stroke="#b84a27" stroke-width="4" d="M28 47h16"/></svg><b>Line 42</b><span>Same pattern at every age?</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h58v39H42L26 66V53H11zM22 25h32M22 34h38M22 43h25"/></svg><b>Issue #12</b><span>Check precision in younger adults</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h52v64H14zM23 19h29M23 61h20M22 48h10M27 43v10M39 48h19"/><path stroke="#b84a27" d="M22 32h10M39 32h15"/></svg><b>Revise one line</b><span>Describe the uncertainty</span></li><li><svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18v44M56 20v10Q56 42 43 42H24"/><g fill="var(--paper)"><circle cx="24" cy="16" r="6"/><circle cx="56" cy="16" r="6"/><circle cx="24" cy="42" r="6"/><circle cx="24" cy="64" r="6" fill="currentColor"/></g></svg><b>New revision</b><span>Link the edit to the review</span></li></ol>
-          <figcaption><a href="#diff">Compare both versions of line 42 ↓</a></figcaption>
+          <figcaption><a href="#diff">Compare both versions of line 42 in Chapter 4 ↓</a></figcaption>
         </figure>
-        </div>
+      </div>
     </section>
 
-    <!-- Chapter 2: Core Mechanisms & Comparison -->
+    <!-- Chapter 2: Core Mechanisms -->
     <section id="innovations" class="band band-alt">
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">02 — CORE MECHANISMS</p>
           <h2>What can a reader check?</h2>
-          <p>The record distinguishes automated comparisons from decisions that require reading the evidence.</p>
+          <p>Our workflow separates checks that computers can verify automatically—such as matching numbers and file integrity—from judgments that require reading the primary evidence.</p>
         </div>
         <div class="innov-grid">
           <div class="innov-card">
-            <p class="innov-id">MECHANISM 01</p>
+            <p class="innov-id">MECHANISM 01 · NO TRANSCRIPTION ERRORS</p>
             <h3>Checking reported numbers</h3>
-              <p>The build stops if a registered value in the text or claims/sku.yaml disagrees with build/metrics.json. A match can still reproduce an error in the analysis.</p>
+            <p>If a registered number in the manuscript or claim ledger (<code>claims/sku.yaml</code>) disagrees with the analysis output (<code>build/metrics.json</code>) by even a single digit, the build stops.</p>
+            <p class="limit-note"><strong>Limit</strong>A match confirms the text matches the code output; it can still reproduce a mistake inside the analysis itself.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">MECHANISM 02</p>
-            <h3>Before review</h3>
-              <p>Reviewers compare the manuscript, data and criteria with the hashes recorded in reviews/envelope.sha256. The hashes alone cannot establish when the record was made.</p>
+            <p class="innov-id">MECHANISM 02 · NO MOVING GOALPOSTS</p>
+            <h3>Locked before review</h3>
+            <p>Before review begins, we record digital fingerprints (SHA-256 hashes in <code>reviews/envelope.sha256</code>) of the manuscript, data, and rubric so readers can verify nothing was quietly swapped mid-review.</p>
+            <p class="limit-note"><strong>Limit</strong>File hashes alone prove what was hashed, not the exact clock time when the hash was created.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">MECHANISM 03</p>
-            <h3>Who checked the claim?</h3>
-              <p>Two model families examine methods and alternative explanations separately. A third records its own findings before reading theirs. Human rulings are reported separately.</p>
+            <p class="innov-id">MECHANISM 03 · SEPARATING ROLES</p>
+            <h3>Who checked what?</h3>
+            <p>AI family A examines methods and reproducibility, while family B looks for refutations and alternative explanations. A third family C writes its own reading before auditing A and B. Named human rulings are logged separately.</p>
+            <p class="limit-note"><strong>Limit</strong>Even when models work without seeing each other’s outputs, different AIs can share blind spots.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">MECHANISM 04</p>
+            <p class="innov-id">MECHANISM 04 · TRACKING CONCLUSIONS</p>
             <h3>Changes to a conclusion</h3>
-              <p>A comparison of structured claims (SKUs) flags revisions for review. A change of one digit can alter a conclusion. A rewrite can leave it intact.</p>
+            <p>Comparing structured claim cards (SKUs) across versions highlights whether a revision is a minor typo fix or a major change that alters numbers or conclusions.</p>
+            <p class="limit-note"><strong>Limit</strong>Changing one digit can overturn a conclusion, whereas rewriting a sentence may leave it intact.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">MECHANISM 05</p>
-            <h3>Publication formats</h3>
-              <p>The specification pairs HTML and PDF with a JSON record of the analysis and review. RO-Crate and JATS support is planned in stages.</p>
+            <p class="innov-id">MECHANISM 05 · HUMAN &amp; MACHINE FORMATS</p>
+            <h3>Dual publication formats</h3>
+            <p>Every build pairs readable web HTML and archival A4 PDF with a structured JSON log of the analysis and review. Support for RO-Crate data packages and JATS XML is planned in stages.</p>
           </div>
           <div class="innov-card">
-            <p class="innov-id">MECHANISM 06</p>
-            <h3>Credit for replication</h3>
-              <p>A Challenge Issue links a replication or objection to the claim it tests and credits the contributor.</p>
+            <p class="innov-id">MECHANISM 06 · CREDITING REPLICATION</p>
+            <h3>Credit for post-release checks</h3>
+            <p>When a reader submits a replication or objection, a Challenge Issue links their name and findings directly to the specific claim tested.</p>
           </div>
         </div>
-
-        </div>
+      </div>
     </section>
 
     <!-- Chapter 3: Full Flow Visual SVG -->
@@ -117,12 +156,35 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">03 — SYSTEM ARCHITECTURE</p>
-          <h2>From manuscript to publication</h2>
-          <p>The diagram shows a paper with human adjudication. The review steps depend on the publication status.</p>
+          <h2>From manuscript to publication (how to read the diagram)</h2>
+          <p>The diagram reads from left to right across four pillars and illustrates a paper with named human adjudication (<code>Human–AI Validated</code>). Which review steps run depends on the article’s publication tier.</p>
         </div>
         <div class="diagram-frame">
           <a href="../assets/brand/platanon-architecture-en.svg" aria-label="Open the full diagram"><img src="../assets/brand/platanon-architecture-en.svg" alt="Manuscript, review, build, release and correction workflow" width="1200" height="675"></a>
-          <p class="diagram-cap">Figure 1. Steps 1–4 prepare the files. Step 5 releases the approved version and links corrections to affected claims.</p>
+          <p class="diagram-cap">Figure 1. Click to open full size. Steps 1–4 prepare and check the files; Step 5 publishes the approved release.</p>
+        </div>
+
+        <div class="pillar-guide" aria-label="Guide to the four pillars in the diagram">
+          <div class="pillar-step">
+            <p class="p-num">Pillar 01 · Far Left</p>
+            <h3>Git Source</h3>
+            <p>Keeps prose, data, figure scripts, and structured claims in one folder, checking that reported numbers match code outputs.</p>
+          </div>
+          <div class="pillar-step">
+            <p class="p-num">Pillar 02 · Second</p>
+            <h3>Record &amp; Audit</h3>
+            <p>Freezes pre-review fingerprints, runs three independent AI families, and logs named human rulings against primary sources.</p>
+          </div>
+          <div class="pillar-step">
+            <p class="p-num">Pillar 03 · Third</p>
+            <h3>Shared CI</h3>
+            <p>Generates figures from data, audits numbers, colors, and citations, and renders HTML, PDF, and JSON in one automated pass.</p>
+          </div>
+          <div class="pillar-step">
+            <p class="p-num">Pillar 04 · Right &amp; Bottom</p>
+            <h3>Release &amp; Loop</h3>
+            <p>Publishes approved files. Post-release replications and corrections flow back along the dashed bottom loop to the affected claims.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -132,8 +194,9 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">04 — SEMANTIC LINE BREAKS</p>
-          <h2>A change in one sentence</h2>
-          <p>A line break after each sentence makes a revision easier to find in Git. In this fictional cohort study, a wide interval in one group alone cannot establish a difference between age groups.</p>
+          <h2>Tracing a change in a single sentence</h2>
+          <p>In ordinary text files, lines wrap mid-paragraph, so editing one sentence can look like the whole paragraph changed. PLATANON puts <strong>one sentence on each line</strong>, making every edit crystal clear: red lines (<code>-</code>) show removed wording and green lines (<code>+</code>) show the replacement.</p>
+          <p>Below is an illustrative edit from a fictional cohort study (following groups of people over time). Line 42 originally claimed the same low rate at every age, even though the estimate in younger adults was imprecise—so the revision separates what was observed in each group.</p>
         </div>
         <div class="diff-box" aria-label="Illustrative Git diff linked to a review issue">
           <div class="diff-bar">
@@ -147,6 +210,7 @@
             <div class="diff-line diff-ctx"><span class="diff-ln">43</span><span> </span><span>Cohort weights and sensitivity checks are reproduced in figures/fig01_main.py.</span></div>
           </div>
         </div>
+        <p style="margin-top:14px; font-size:14.5px; color:var(--mute);">Note: Statistically, a wide interval in one group alone does not prove a true difference between age groups. The revised sentence reports the precision honestly without overclaiming.</p>
       </div>
     </section>
 
@@ -155,51 +219,55 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">05 — INSIDE ONE PAPER</p>
-          <h2>Files for one article</h2>
-          <p>This example uses public data. Each paper must specify access conditions for its data and code.</p>
+          <h2>Files inside a single article package</h2>
+          <p>Each PLATANON paper is organized into the clear folder layout below before being compiled into a readable article and PDF. This example assumes public data; every paper must explicitly state access conditions for its data and code.</p>
         </div>
         <figure class="routes-fig">
-          <figcaption>Source files and their outputs</figcaption>
-          <div><b>manuscript.qmd</b><span>Typeset prose</span><b>HTML · PDF</b></div>
-          <div><b>data/ + figures/</b><span>Run analysis</span><b>SVG · metrics.json</b></div>
+          <figcaption>How source files turn into published outputs</figcaption>
+          <div><b>manuscript.qmd</b><span>Typeset prose</span><b>Reader HTML · PDF</b></div>
+          <div><b>data/ + figures/</b><span>Run analysis scripts</span><b>Charts (SVG) · metrics.json</b></div>
         </figure>
         <div class="split-grid">
           <div class="tree-box">
 <pre>articles/PLA-2026-001/
-├─ paper.yaml           <span class="cm"># ID, tier, version, DOI</span>
-├─ manuscript.qmd       <span class="cm"># Prose (1 sentence / line)</span>
-├─ references.bib       <span class="cm"># Citations with DOI/URL</span>
+├─ paper.yaml           <span class="cm"># Article ID, tier, version, DOI</span>
+├─ manuscript.qmd       <span class="cm"># Main prose (1 sentence / line)</span>
+├─ references.bib       <span class="cm"># Bibliography with DOI/URL</span>
 ├─ claims/
-│  └─ sku.yaml          <span class="cm"># Structured claims (SKU)</span>
+│  └─ sku.yaml          <span class="cm"># Structured claim ledger (SKU)</span>
 ├─ data/
-│  ├─ dataset.csv       <span class="cm"># Empirical data</span>
-│  └─ manifest.sha256   <span class="cm"># Integrity checksums</span>
+│  ├─ dataset.csv       <span class="cm"># Public empirical data table</span>
+│  └─ manifest.sha256   <span class="cm"># Data integrity fingerprints</span>
 ├─ figures/
-│  ├─ fig01_main.py     <span class="cm"># Data → SVG chart script</span>
-│  └─ tab01_summary.py  <span class="cm"># Data → Table generator</span>
+│  ├─ fig01_main.py     <span class="cm"># Script: data → SVG chart</span>
+│  └─ tab01_summary.py  <span class="cm"># Script: data → summary table</span>
 ├─ assets/
-│  └─ illus01.jpg       <span class="cm"># Embedded editorial art</span>
+│  └─ illus01.jpg       <span class="cm"># Editorial illustration / photo</span>
 └─ reviews/
-   ├─ envelope.sha256
-   ├─ review_record.json
-   └─ validation_report.md</pre>
+   ├─ envelope.sha256   <span class="cm"># Pre-review locked hashes</span>
+   ├─ review_record.json<span class="cm"># Full AI &amp; human review log</span>
+   └─ validation_report.md <span class="cm"># Human-readable audit summary</span></pre>
           </div>
           <div class="asset-cards">
             <div class="mini-card">
-              <h3>Data plots</h3>
-              <p>Scripts generate SVG figures and the estimates used for comparison.</p>
+              <p class="tag">Charts &amp; Plots</p>
+              <h3>Generated directly from data</h3>
+              <p>Instead of pasting static screenshots, scripts compute SVG charts and verification metrics straight from the dataset.</p>
             </div>
             <div class="mini-card">
-              <h3>SVG and Mermaid</h3>
-              <p>Text files preserve edits to labels and connections.</p>
+              <p class="tag">Diagrams</p>
+              <h3>Text-based SVG and Mermaid</h3>
+              <p>Storing flowcharts as plain text lets Git track even small edits to labels or arrows.</p>
             </div>
             <div class="mini-card">
-              <h3>Tables from CSV</h3>
-              <p>Check units and rounding against the source columns.</p>
+              <p class="tag">Tables</p>
+              <h3>Built from CSV columns</h3>
+              <p>Summary tables are generated from source tables so units and rounding rules stay consistent.</p>
             </div>
             <div class="mini-card">
-              <h3>Images in assets/</h3>
-              <p>Record the source and license for each image.</p>
+              <p class="tag">Photos &amp; Art</p>
+              <h3>Per-image rights in assets/</h3>
+              <p>Non-data illustrations and photographs live in <code>assets/</code> with an individual source and license per file.</p>
             </div>
           </div>
         </div>
@@ -211,38 +279,38 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">06 — TRANSPARENT REVIEW &amp; PROGRESSIVE VALIDATION</p>
-          <h2>Which reviews did this version receive?</h2>
-          <p>Each Issue records one critique. The article version tracks changes to the text. Its review label records the checks completed, not the probability that the conclusion is correct.</p>
+          <h2>Which checks did this version complete?</h2>
+          <p>Each review critique is logged as its own Issue. A <strong>version number</strong> (like <code>v1.0</code>) tracks revisions over time, while a <strong>status tier</strong> tells you which level of scrutiny the paper has received. Even thorough review cannot eliminate every possible error.</p>
         </div>
         <figure class="audit-map">
-          <figcaption>When can each model see the other reviews?</figcaption>
+          <figcaption>When can each AI model see the other reviews?</figcaption>
           <div class="audit-flow">
             <b>Same draft</b>
-            <ul><li><strong>A</strong>Methods and reproducibility</li><li><strong>B</strong>Alternative explanations</li><li><strong>C</strong>Record an initial assessment</li></ul>
-            <b>C audits A and B</b>
+            <ul><li><strong>A</strong>Methods and reproducibility</li><li><strong>B</strong>Refutation &amp; alternative explanations</li><li><strong>C</strong>Record own initial reading first</li></ul>
+            <b>Then C audits A and B</b>
           </div>
-          <p>Each model first works without seeing the others’ answers. Independent human peer review is reported separately.</p>
+          <p>Model C writes its own assessment from the draft and primary sources before seeing A or B, reducing anchoring bias. Independent human peer review is always reported separately.</p>
         </figure>
         <div class="tier-steps">
           <div class="tier-step t1">
-            <p class="tier-num">TIER 4</p>
+            <p class="tier-num">TIER 4 · EARLY RECORD</p>
             <h3>Working Paper / Method Note</h3>
-              <p>The authors state the scope, assumptions and outstanding questions.</p>
+            <p>Authors state the scope, assumptions, and unverified boundaries to invite early critique.</p>
           </div>
           <div class="tier-step t2">
-            <p class="tier-num">TIER 3</p>
+            <p class="tier-num">TIER 3 · NO HUMAN PEER REVIEW</p>
             <h3>AI-Reviewed</h3>
-              <p>Three model families, Stages 0–3 and full public records. AI-Reviewed Only — No Human Peer Review.</p>
+            <p>Three AI families, Stages 0–3, and full public logs. Permanently badged <strong>AI-Reviewed Only — No Human Peer Review</strong>.</p>
           </div>
           <div class="tier-step t3">
-            <p class="tier-num">TIER 2</p>
+            <p class="tier-num">TIER 2 · EDITOR ADJUDICATION</p>
             <h3>Human–AI Validated</h3>
-              <p>Through Stage 5, including a named editor’s rulings against primary sources and author revisions.</p>
+            <p>Through Stage 5, including a named editor’s rulings against primary sources and author revisions.</p>
           </div>
           <div class="tier-step t4">
-            <p class="tier-num">TIER 1</p>
+            <p class="tier-num">TIER 1 · EXTERNAL EXPERTS</p>
             <h3>Peer-Reviewed</h3>
-              <p>At least two independent human experts and a conflict-free editorial decision.</p>
+            <p>Evaluated by at least two independent human domain experts with a conflict-free editorial decision.</p>
           </div>
         </div>
       </div>
@@ -253,41 +321,41 @@
       <div class="w">
         <div class="sec-head">
           <p class="sec-num">07 — SHARED AUTOMATED BUILD</p>
-          <h2>Five steps to release</h2>
-          <p>The proposed build checks files and prepares the publication. Editors review changes before release.</p>
+          <h2>Five automated steps before release</h2>
+          <p>In software engineering, running automated checks every time a file is updated is called <strong>CI (Continuous Integration)</strong>. PLATANON uses the same idea as a five-stage quality gate to catch mismatched numbers or broken links before a human editor approves publication.</p>
         </div>
         <div class="ci-grid">
           <div class="ci-step">
             <p class="num">STAGE 01</p>
             <h3>Compute</h3>
-              <p>Check input hashes and run the analysis in isolation to generate figures, tables and metrics.</p>
+            <p>Verify input data hashes, then run analysis scripts in an isolated environment to generate figures, tables, and <code>metrics.json</code>.</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 02</p>
             <h3>Audit</h3>
-              <p>Check registered values, citations, colors and the review record.</p>
+            <p>Automatically check that reported numbers match code outputs, citations resolve, colors meet contrast rules, and review records validate.</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 03</p>
             <h3>Compare claims</h3>
-              <p>Flag possible changes to the conclusion for editorial review before assigning a version.</p>
+            <p>Compare structured claims against the prior version to suggest whether an update is minor (<code>v1.1</code>) or major (<code>v2.0</code>).</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 04</p>
             <h3>Render</h3>
-              <p>Generate HTML, A4 PDF and JSON.</p>
+            <p>Compile the exact same source into reader HTML, archival A4 PDF, and machine-readable JSON.</p>
           </div>
           <div class="ci-step">
             <p class="num">STAGE 05</p>
             <h3>Release</h3>
-              <p>Publish only approved files and notify linked records of corrections.</p>
+            <p>Publish only after a human editor approves the diff, and notify linked knowledge graphs of any corrections.</p>
           </div>
         </div>
 
         <div class="ai-strip">
           <div>
-            <h3>Specification in JSON</h3>
-              <p>The JSON lists files, mechanisms, colors and build steps.</p>
+            <h3>Machine-Readable JSON &amp; Print PDF</h3>
+            <p>The JSON specification lists the package layout, core mechanisms, color palette, and build stages alongside the A4 print PDF.</p>
           </div>
           <div class="format-bar" style="margin-bottom:0">
             <a class="btn btn-primary" href="paper-as-code-v0.3.json">JSON Specification (v0.3)</a>
@@ -296,6 +364,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="ft">
