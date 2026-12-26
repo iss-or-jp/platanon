@@ -19,3 +19,8 @@ An independent, Diamond Open Access, AI-native journal dedicated to scientific m
 ## Local Preview
 
 Run `python3 -m http.server --bind 127.0.0.1 --directory docs 8000` from this repository, then open `http://127.0.0.1:8000/` (English) or `http://127.0.0.1:8000/ja/` (Japanese).
+
+
+## 現在の内容と履歴
+
+[概要](README.md) ｜ [作業規則](AGENTS.md) ｜ [現在の正本](SSOT.md) ｜ [経緯](LOG.md)
