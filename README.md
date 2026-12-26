@@ -12,7 +12,7 @@ An independent, Diamond Open Access, AI-native journal dedicated to scientific m
 ## Repository Structure
 
 - `docs/` — Public web portal (GitHub Pages root for `platanon.org`, English & Japanese)
-- `articles/` — Published articles (HTML, print-ready PDF, BibTeX, Scientific Knowledge Units, and open validation records)
+- `articles/` — Planned location for published articles (HTML, print-ready PDF, BibTeX, Scientific Knowledge Units, and open validation records)
 - `docs/spec/` and `docs/ja/spec/` — Paper-as-Code design specification (HTML, PDF and shared JSON)
 - `docs/editorial/` and `docs/ja/editorial/` — Public editorial charter, AI governance, COI policy, and versioning/retraction standards
 
